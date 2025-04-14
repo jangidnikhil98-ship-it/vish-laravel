@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procure Circular Marketplace</title>
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="shortcut icon" href="{{ asset('img/favicon.png') }}">
+    <title>{{ config('app.name', 'Procure') }}</title>
+    <link href="{{ asset('css/frontend/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/frontend/toastr.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/frontend/custom.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/frontend/responsive.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/frontend/developer.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/frontend/owl.carousel.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/frontend/owl.theme.default.min.css') }}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=YourFontName&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" type="text/css"
+            href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/24.7.0/build/css/intlTelInput.min.css" />
+    <script src="{{ asset('js/frontend/bootstrap.bundle.min.js') }}" defer></script>
+    <script src="{{ asset('js/frontend/jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('js/frontend/jquery.validate.min.js') }}"></script>
+    <script src="{{ asset('js/frontend/toastr.min.js') }}"></script>
+    <script src="{{ asset('js/frontend/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('js/frontend/intlTelInput.min.js') }}"></script>
+    <script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=99159612-aff5-4c96-ac67-15b4c0729191"></script>
+
+</head>
+
+
+<body>
+    @include('frontend.includes.header')
+    @include('frontend.includes.search')
+    @yield('content')
+    @yield('myjsfile')
+    @include('frontend.includes.footer')
+
+    <script>
+        function redirectToUrl(url) {
+            if (url) {
+                window.location.href = url;
+            } else {
+                console.error("URL is not provided!");
+            }
+        }
+    </script>
+
+</body>
+
+</html>
