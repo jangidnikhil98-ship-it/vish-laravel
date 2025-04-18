@@ -12,15 +12,8 @@ class HomeController extends Controller
 
     public function index(Request $request)
     {
-        if (Auth::check() && (Auth::user()->role === 'both' || Auth::user()->role === 'supplier')) {
-            return redirect()->route('frontend.supplier.home');
-        } elseif (Auth::check() && Auth::user()->role === 'buyer') {
-            return redirect()->route('frontend.buyer.home');
-        } else {
-            $input = $request->all();
-            $products = Products::with('productImage')->paginate(24);
-            return view('index', compact('products'));
-        }
+
+        return view('index');
     }
 
     // public function indexData(Request $request)
@@ -174,7 +167,7 @@ class HomeController extends Controller
             $query->where('product_name', 'like', '%' . $searchTerm . '%');
         }
 
-        $perPage = $request->has('perPage') ? (int) $request->perPage :24;
+        $perPage = $request->has('perPage') ? (int) $request->perPage : 24;
 
         $products = $query->paginate($perPage);
 

@@ -14,13 +14,12 @@ return new class extends Migration
         Schema::create('shipping_details', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->string('company_name',100)->nullable();
-            $table->string('street_name',100)->nullable();
+            $table->string('first_name',100);
+            $table->string('last_name',100);
             $table->string('address_info',100)->nullable();
             $table->string('city')->nullable();
-            $table->string('country')->nullable();
-            $table->string('postal_code',10)->nullable();
-            $table->string('country_code',5)->nullable();
+            $table->string('state')->nullable();
+            $table->string('pin_code',10)->nullable();
             $table->string('phone', 15)->nullable();
 
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');

@@ -22,25 +22,10 @@ class User extends Authenticatable
         'first_name',
         'last_name',
         'email',
-        'email_verified_at',
-        'job_title',
-        'company_name',
-        'country',
-        'city',
         'phone',
-        'country_code',
-        'agreed_to_terms',
-        'agreed_to_marketing',
         'remember_token',
         'password',
-        'is_email_verify',
-        'role',
-        'last_login_at',
-        'country_latlng',
-        'city_latlng',
-        'stripe_customer_id',
         'profile_img',
-        'xero_contact_id'
     ];
 
     /**

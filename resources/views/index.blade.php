@@ -1,970 +1,592 @@
-@extends('frontend.layouts.outer')
-@section('content')
-  <section class="slider">
-
-    <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
-      <!-- <div class="carousel-indicators">
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active"
-          aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1"
-          aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2"
-          aria-label="Slide 3"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3"
-          aria-label="Slide 4"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="4"
-          aria-label="Slide 5"></button>
-      </div> -->
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <!-- <img src=" {{ asset('img/outer_img/slider-1.png')}}" class="img-fluid" alt="slider"> -->
-          <video autoplay loop muted playsinline class="bg-video">
-              <source src="{{ asset('img/outer_img/index-video.mp4')}}" type="video/mp4">
-              Your browser does not support the video tag.
-          </video>
-          <div class="carousel-caption d-none d-md-block">
-            <h5><span>Source Low Impact material</span> to improve the sustainability footprint of end-products.</h5>
-          </div>
-        </div>
-        <!-- <div class="carousel-item">
-          <img src=" {{ asset('img/outer_img/slider-1.png')}}" class="img-fluid" alt="slider">
-          <div class="carousel-caption d-none d-md-block">
-            <h5><span>Source Low Impact material</span> to improve the sustainability footprint of end-products.</h5>
-
-          </div>
-        </div>
-        <div class="carousel-item">
-          <img src=" {{ asset('img/outer_img/slider-1.png')}}" class="img-fluid" alt="slider">
-          <div class="carousel-caption d-none d-md-block">
-            <h5><span>Source Low Impact material</span> to improve the sustainability footprint of end-products.</h5>
-
-          </div>
-        </div>
-        <div class="carousel-item">
-          <img src=" {{ asset('img/outer_img/slider-1.png')}}" class="img-fluid" alt="slider">
-          <div class="carousel-caption d-none d-md-block">
-            <h5><span>Source Low Impact material</span> to improve the sustainability footprint of end-products.</h5>
-
-          </div>
-        </div>
-        <div class="carousel-item">
-          <img src=" {{ asset('img/outer_img/slider-1.png')}}" class="img-fluid" alt="slider">
-          <div class="carousel-caption d-none d-md-block">
-            <h5><span>Source Low Impact material</span> to improve the sustainability footprint of end-products.</h5>
-
-          </div>
-        </div> -->
-      </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions"
-        data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions"
-        data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-    </div>
-
-  </section>
-
-
-  <section class="book-demobox">
-    <div class="container ">
-      <div class="row">
-        <div class="enter-prc-demo">
-          <div class="dot-repeat">
-            <div class="enter-prc-b">
-              <a href="{{route('frontend.demo.index')}}">Book A demo</a>
-
-            </div>
-          </div>
-
-          <div class="enter-prc">
-            <p>Enter the world of ProcureCircular and explore the extensive range of materials of the future and
-              environmental impact that can be achieved via the platform. Join us in becoming the change we need to
-              see in the world, today! </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <section class="search-explore">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-xxl-3 col-lg-3 col-md-5 col-10 serch-ex">
-          <div class="unlock-protect">
-            <img src=" {{ asset('img/outer_img/map-search.svg')}}" class="img-fluid" alt="search">
-            <h6>Search and Explore</h6>
-            <p>Search from hundreds of suppliers and find low-impact fabrics with ease.</p>
-          </div>
-        </div>
-
-        <div class="col-xxl-3 col-lg-3 col-md-5 col-10 serch-ex">
-          <div class="unlock-protect">
-            <img src=" {{ asset('img/outer_img/leaf.svg')}}" class="img-fluid" alt="search">
-            <h6>RFQ’s to Circular Market</h6>
-            <p>Send, receive and compare price quotations for materials. Fulfil MOQs.</p>
-          </div>
-        </div>
-
-        <div class="col-xxl-3 col-lg-3 col-md-5 col-10 digital-passport">
-          <div class="unlock-protect">
-            <img src=" {{ asset('img/outer_img/lock.svg')}}" class="img-fluid" alt="search">
-            <h6>Unlock Environmental Impact data</h6>
-            <p>Unlock environmental data for unlimited materials via our Circular Accelerator.</p>
-          </div>
-        </div>
-
-        <div class="col-xxl-3 col-lg-3 col-md-5 col-10">
-          <div class="unlock-protect">
-            <img src=" {{ asset('img/outer_img/map-search.svg')}}" class="img-fluid" alt="search">
-            <h6>Create Digital Product Passports </h6>
-            <p>Start to gather the information and data you need and create DPPs with PC. </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <section class="waste-deliverd pb-0">
-    <div class="container">
-      <div class="row align-items-start">
-        <div class="col-xxl-4 col-lg-4 col-md-6">
-
-          <div class="owl-carousel owl-theme">
-
-           <div class="what-cando">
-              <div class="item">
-                <div class="what-canprocure-mobile">
-                <div class="waste-kilo-tab">
-                  <img src=" {{ asset('img/outer_img/delivery-vehicle.svg')}}"  alt="delivery-vechile">
-                </div>
-                <div class="deliver-vehicle">
-
-                  <p>What can you do on ProcureCircular </p>
-                </div>
-                </div>
-                <div class="new-slider-left">
-                  <div class="waste-kilo">
-                    <img src=" {{ asset('img/outer_img/delivery-vehicle.svg')}}"  alt="delivery-vechile">
-                  </div>
-                  <div class="wht-deliverd">
-                    <span>Kilo of waste diverted
-                      from landfill</span>
-                    <h2>25,525</h2>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="what-cando">
-              <div class="item">
-                <div class="what-canprocure-mobile">
-                <div class="waste-kilo-tab">
-                  <img src=" {{ asset('img/outer_img/delivery-vehicle-1.svg')}}"  alt="delivery-vechile">
-                </div>
-                <div class="deliver-vehicle">
-
-                  <p>What can you do on ProcureCircular  </p>
-                </div>
-                </div>
-                <div class="new-slider-left">
-                  <div class="waste-kilo">
-                    <img src=" {{ asset('img/outer_img/delivery-vehicle-1.svg')}}"  alt="delivery-vechile">
-                  </div>
-                  <div class="wht-deliverd">
-                    <span>Megajoules of CARBON 
-                      saved per kilo of fibre</span>
-                    <h2>1,403,875</h2>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-           <div class="what-cando">
-              <div class="item">
-                <div class="what-canprocure-mobile">
-                <div class="waste-kilo-tab">
-                  <img src=" {{ asset('img/outer_img/delivery-vehicle-2.svg')}}" alt="delivery-vechile">
-                </div>
-                <div class="deliver-vehicle">
-
-                  <p>What can you do on ProcureCircular </p>
-                </div>
-                </div>
-                <div class="new-slider-left">
-                  <div class="waste-kilo">
-                    <img src=" {{ asset('img/outer_img/delivery-vehicle-2.svg')}}" alt="delivery-vechile">
-                  </div>
-                  <div class="wht-deliverd">
-                    <span>Megajoules of CARBON 
-                      saved per kilo of fibre</span>
-                    <h2>178,675,000</h2>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-           <div class="what-cando">
-              <div class="item">
-                <div class="what-canprocure-mobile">
-                <div class="waste-kilo-tab">
-                  <img src=" {{ asset('img/outer_img/delivery-vehicle-3.svg')}}"  alt="delivery-vechile">
-                </div>
-                <div class="deliver-vehicle">
-
-                  <p>What can you do on ProcureCircular </p>
-                </div>
-                </div>
-                <div class="new-slider-left">
-                  <div class="waste-kilo">
-                    <img src=" {{ asset('img/outer_img/delivery-vehicle-3.svg')}}"  alt="delivery-vechile">
-                  </div>
-                  <div class="wht-deliverd">
-                    <span>Manufacturers committed</span>
-                    <h2>11</h2>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-             <div class="what-cando">
-              <div class="item">
-                <div class="what-canprocure-mobile">
-                <div class="waste-kilo-tab">
-                  <img src=" {{ asset('img/outer_img/delivery-vehicle-4.svg')}}" alt="delivery-vechile">
-                </div>
-                <div class="deliver-vehicle">
-
-                  <p>What can you do on ProcureCircular </p>
-                </div>
-                </div>
-                <div class="new-slider-left">
-                  <div class="waste-kilo">
-                    <img src=" {{ asset('img/outer_img/delivery-vehicle-4.svg')}}" alt="delivery-vechile">
-                  </div>
-                  <div class="wht-deliverd">
-                    <span>Revenue generated</span>
-                    <h2>$182,000+</h2>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-
-            <!-- <div class="what-cando">
-              <div class="item">
-                <div class="what-canprocure-mobile">
-                <div class="waste-kilo-tab">
-                  <img src=" {{ asset('img/outer_img/delivery-vehicle.svg')}}" class="img-fluid" alt="delivery-vechile">
-                </div>
-                <div class="deliver-vehicle">
-
-                  <p>What can you do on ProcureCircular </p>
-                </div>
-                </div>
-                <div class="new-slider-left">
-                  <div class="waste-kilo">
-                    <img src=" {{ asset('img/outer_img/delivery-vehicle.svg')}}" class="img-fluid" alt="delivery-vechile">
-                  </div>
-                  <div class="wht-deliverd">
-                    <span>Kilo of waste diverted
-                      from landfill</span>
-                    <h2>25,525</h2>
-                  </div>
-                </div>
-              </div>
-            </div> -->
-
-          </div>
-        </div>
-
-        <div class="col-xxl-8 col-lg-8 col-md-6 bdr-lft">
-          <div class="parcel-descrption flex-column">
-            <p class="mb-4">
-              Play your part in reducing the environmental impact in your end-products, and report on your
-              progress.
-            </p>
-            <p>
-              ProcureCircular is a data-driven B2B SaaS procurement platform connecting buyers with accredited
-              suppliers
-              of sustainable and circular materials for their supply- chains. Material which improve the
-              traceability and
-              ‘sustainable’ / ‘circular’ footprint of end-consumer products.
-            </p>
-            <div class="read-more">
-              <a href=""> <img src=" {{ asset('img/outer_img/arrow.svg')}}" class="img-fluid" alt="arrow"> READ MORE</a>
-            </div>
-          </div>
-        </div>
-
-
-      </div>
-    </div>
-
-    </div>
-
-  </section>
-
-  <section class="location-access">
-    <div class="container-fluid p-0">
-      <div class="row g-0">
-        <div class="col-xl-6 col-lg-6 col-md-12" style="position:relative;">
-          <div class="map-frame">
-            <img src=" {{ asset('img/outer_img/map-frame.png')}}" class="img-fluid" alt="map">
-          </div>
-          <div class="loactionwith-map">
-            <img src=" {{ asset('img/outer_img/search-tab.png')}}" class="img-fluid search-tab" alt="map">
-          </div>
-        </div>
-        <div class="col-xl-6 col-lg-6 col-md-12 d-block d-lg-none">
-          <div class="loactionwith-realtime">
-
-            <div id="carouselExampleIndicators" class="carousel slide">
-              <div class="carousel-indicators">
-                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
-                  aria-current="true" aria-label="Slide 1"></button>
-                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
-                  aria-label="Slide 2"></button>
-                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
-                  aria-label="Slide 3"></button>
-              </div>
-              <div class="carousel-inner">
-                <div class="carousel-item active">
-                  <div class="what-canfind-instaaly">
-                  <div class="need-instaly">
-                    <h2><span>Find What You Need Instantly </span> with Smart Search <br>
-                      Our intuitive search feature helps you quickly locate <br> the right materials, suppliers, or
-                      orders
-                      with ease.</h2>
-                  </div>
-                  <div class="advaced-suggestions">
-                    <div class="advanced-search-feature">
-                      <div class="search-img">
-                        <img src=" {{ asset('img/outer_img/search.svg')}}" class="img-fluid" alt="search">
-                      </div>
-                      <div class="search-content">
-                        <h6>Advanced Searching</h6>
-                        <p>Hundreds of suppliers, across multiple territories across the globe.</p>
-                      </div>
-                    </div>
-
-                    <div class="advanced-search-feature">
-                      <div class="search-img">
-                        <img src=" {{ asset('img/outer_img/cpu.svg')}}" class="img-fluid" alt="search">
-                      </div>
-                      <div class="search-content">
-                        <h6>Real-Time Suggestions</h6>
-                        <p>Our AI-powered search suggests relevant results as you type, helping you discover options
-                          faster and more efficiently.</p>
-                      </div>
-                    </div>
-
-                    <div class="advanced-search-feature">
-                      <div class="search-img">
-                        <img src=" {{ asset('img/outer_img/airplay.svg')}}" class="img-fluid" alt="search">
-                      </div>
-                      <div class="search-content">
-                        <h6>Seamless Navigation</h6>
-                        <p>Easily browse through search results with smart categorization and quick-access links. Spend
-                          less time searching and more time sourcing.</p>
-                      </div>
-                    </div>
-                  </div>
-                  </div>
-
-                </div>
-                <div class="carousel-item">
-                  <div class="what-canfind-instaaly">
-                  <div class="need-instaly">
-                    <h2><span>Find What You Need Instantly </span> with Smart Search <br>
-                      Our intuitive search feature helps you quickly locate <br> the right materials, suppliers, or
-                      orders
-                      with ease.</h2>
-                  </div>
-                  <div class="advaced-suggestions">
-                    <div class="advanced-search-feature">
-                      <div class="search-img">
-                        <img src=" {{ asset('img/outer_img/search.svg')}}" class="img-fluid" alt="search">
-                      </div>
-                      <div class="search-content">
-                        <h6>Advanced Searching</h6>
-                        <p>Hundreds of suppliers, across multiple territories across the globe.</p>
-                      </div>
-                    </div>
-
-                    <div class="advanced-search-feature">
-                      <div class="search-img">
-                        <img src=" {{ asset('img/outer_img/cpu.svg')}}" class="img-fluid" alt="search">
-                      </div>
-                      <div class="search-content">
-                        <h6>Real-Time Suggestions</h6>
-                        <p>Our AI-powered search suggests relevant results as you type, helping you discover options
-                          faster and more efficiently.</p>
-                      </div>
-                    </div>
-
-                    <div class="advanced-search-feature">
-                      <div class="search-img">
-                        <img src=" {{ asset('img/outer_img/airplay.svg')}}" class="img-fluid" alt="search">
-                      </div>
-                      <div class="search-content">
-                        <h6>Seamless Navigation</h6>
-                        <p>Easily browse through search results with smart categorization and quick-access links. Spend
-                          less time searching and more time sourcing.</p>
-                      </div>
-                    </div>
-                  </div>
-                  </div>
-
-                </div>
-                <div class="carousel-item">
-                  <div class="what-canfind-instaaly">
-                  <div class="need-instaly">
-                    <h2><span>Find What You Need Instantly </span> with Smart Search <br>
-                      Our intuitive search feature helps you quickly locate <br> the right materials, suppliers, or
-                      orders
-                      with ease.</h2>
-                  </div>
-                  <div class="advaced-suggestions">
-                    <div class="advanced-search-feature">
-                      <div class="search-img">
-                        <img src=" {{ asset('img/outer_img/search.svg')}}" class="img-fluid" alt="search">
-                      </div>
-                      <div class="search-content">
-                        <h6>Advanced Searching</h6>
-                        <p>Hundreds of suppliers, across multiple territories across the globe.</p>
-                      </div>
-                    </div>
-
-                    <div class="advanced-search-feature">
-                      <div class="search-img">
-                        <img src=" {{ asset('img/outer_img/cpu.svg')}}" class="img-fluid" alt="search">
-                      </div>
-                      <div class="search-content">
-                        <h6>Real-Time Suggestions</h6>
-                        <p>Our AI-powered search suggests relevant results as you type, helping you discover options
-                          faster and more efficiently.</p>
-                      </div>
-                    </div>
-
-                    <div class="advanced-search-feature">
-                      <div class="search-img">
-                        <img src=" {{ asset('img/outer_img/airplay.svg')}}" class="img-fluid" alt="search">
-                      </div>
-                      <div class="search-content">
-                        <h6>Seamless Navigation</h6>
-                        <p>Easily browse through search results with smart categorization and quick-access links. Spend
-                          less time searching and more time sourcing.</p>
-                      </div>
-                    </div>
-                  </div>
-                  </div>
-
-                </div>
-              </div>
-              <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
-                data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-              </button>
-              <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
-                data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-              </button>
-            </div>
-
-          </div>
-        </div>
-        <div class="col-xl-6 col-lg-6 col-md-12 d-none d-lg-block">
-          <div class="loactionwith-realtime ">
-            <h2><span>Find What You Need Instantly </span> with Smart Search <br>
-              Our intuitive search feature helps you quickly locate <br> the right materials, suppliers, or orders with
-              ease.
-            </h2>
-            <div class="advanced-search-feature">
-              <div class="search-img">
-                <img src=" {{ asset('img/outer_img/search.svg')}}" class="img-fluid" alt="search">
-              </div>
-              <div class="search-content">
-                <h6>Advanced Searching</h6>
-                <p>Hundreds of suppliers, across multiple territories across the globe.</p>
-              </div>
-            </div>
-
-            <div class="advanced-search-feature">
-              <div class="search-img">
-                <img src=" {{ asset('img/outer_img/cpu.svg')}}" class="img-fluid" alt="search">
-              </div>
-              <div class="search-content">
-                <h6>Real-Time Suggestions</h6>
-                <p>Our AI-powered search suggests relevant results as you type, helping you <br> discover options faster
-                  and
-                  more efficiently.</p>
-              </div>
-            </div>
-
-            <div class="advanced-search-feature">
-              <div class="search-img">
-                <img src=" {{ asset('img/outer_img/airplay.svg')}}" class="img-fluid" alt="search">
-              </div>
-              <div class="search-content">
-                <h6>Seamless Navigation</h6>
-                <p>Easily browse through search results with smart categorization and quick-access <br> links. Spend
-                  less
-                  time searching and more time sourcing.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-
-
-
-
-
-    </div>
-
-  </section>
-
-
-
-  <section class="ourfeatures-platfrom">
-    <div class="pr-heading">
-      <img src=" {{ asset('img/outer_img/pr-image.svg')}}" class="img-fluid" alt="image">
-      <h2> <span class="blk-color"> FEATURES OF OUR  <span> &nbsp; procurement  </span> &nbsp; PLATFORM </span></h2>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-xxl-4 xol-xl-4 col-lg-4 col-md-6 col-12">
-          <div class="brokrage-platfrom">
-            <div class="brokrage-platfrom-img">
-              <img src=" {{ asset('img/outer_img/product-images.png')}}" class="img-fluid" alt="product">
-              <!-- <img src=" {{ asset('img/outer_img/product-images-tab.png')}}" class="img-fluid d-block d-lg-none" alt="product"> -->
-            </div>
-            <div class="request-content-platfrom">
-              <h6>Our Circular Brokerage Platform </h6>
-              <p>Start to simply use ProcureCircular’s brokerage platform and quickly learn how the software can work
-                for your business. Join in recirculating materials across your supply chain and our supplier network.
-              </p>
-              <a href="{{route('frontend.page.circulermarketplacee')}}">Access here</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xxl-4 xol-xl-4 col-lg-4 col-md-6 col-12">
-          <div class="brokrage-platfrom">
-            <div class="brokrage-platfrom-img">
-              <img src=" {{ asset('img/outer_img/login-image.png')}}" class="img-fluid" alt="product">
-            </div>
-            <div class="request-content-platfrom sing-sas-supp">
-              <h6>Sign-up as a Supplier </h6>
-              <p>Sign-up today as a Supplier and take ownership of your international marketplace on ProcureCircular.
-                Sell to an international audience of Brands, each one dedicated to improving sustainability credentials
-                of their product.</p>
-              <a href="{{route('frontend.page.joinSupplier') }}">Access here</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-12">
-          <div class="brokrage-platfrom">
-            <div class="brokrage-platfrom-img">
-              <img src=" {{ asset('img/outer_img/order-mangement.png')}}" class="img-fluid" alt="product">
-            </div>
-            <div class="request-content-platfrom">
-              <h6>Manage your Account as a Buyer or a Supplier, or both</h6>
-              <p>Manage your Account, as a Buyer, Supplier or as both via your PC Dashboard. Unlock additional features
-                to improve the sustainability position of your supply chain. Report on Revenue, and procurement spend in
-                parallel to environmental impact. </p>
-              <a href="{{route('frontend.auth.registration') }}">Access here</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xxl-4 xol-xl-4 col-lg-4 col-md-6 col-12">
-          <div class="brokrage-platfrom">
-            <div class="brokrage-platfrom-img">
-
-              <img src=" {{ asset('img/outer_img/request.png')}}" class="img-fluid" alt="product">
-            </div>
-            <div class="request-content-platfrom">
-              <h6>Order Management system </h6>
-              <p>Manage all your Orders as a Buyer or Supplier. Ensure proper tracking and approval of every purchase
-                order while capturing all the information your AP team needs. Add or download corresponding invoices, as
-                required. </p>
-              <a href="{{route('frontend.page.joinSupplier') }}">Access here</a>
-            </div>
-          </div>
-        </div>
-
-
-
-        <div class="col-xxl-4 xol-xl-4 col-lg-4 col-md-6 col-12">
-          <div class="brokrage-platfrom">
-            <div class="brokrage-platfrom-img">
-              <img src=" {{ asset('img/outer_img/dashboard.png')}}" class="img-fluid" alt="product">
-            </div>
-            <div class="request-content-platfrom">
-              <h6>Request management feature </h6>
-              <p>Generate RFQs as a Buyer, and Respond in real time as a Supplier. Fulfil MOQs of circular material and
-                negotiate a market price. Standardize and streamline the purchasing process from request to payment.
-              </p>
-              <a href="{{route('frontend.page.plansDetails') }}">Access here</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-12">
-          <div class="brokrage-platfrom ttgyy">
-            <div class="brokrage-platfrom-img">
-              <img src=" {{ asset('img/outer_img/lca-features.png')}}" class="img-fluid" alt="product">
-            </div>
-            <div class="request-content-platfrom">
-              <h6>Environmental LCA feature </h6>
-              <p>Generate LCA data and reports for your Materials via ProcureCircular. Procure material with this
-                environmental data, as a Buyer. Start to Measure, Track and Report the environmental impact achieved.
-              </p>
-              <a href="{{route('frontend.page.plansDetails') }}">Access here</a>
-            </div>
-          </div>
-        </div>
-
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <section class="join-procure">
-    <div class="pr-heading">
-      <img src=" {{ asset('img/outer_img/pr-image.svg')}}" class="img-fluid" alt="image">
-      <h2 style="display: inline-flex;">   <span class="start-join">  Join </span> &nbsp; <span> procure <span class="crtu">circular </span>  </span></h2>
-      
-
-
-      <div class="container">
-      <p class="start-achivement-fordesktop">Start to achieve Results via ProcureCircular for your company’s sustainability journey. We work with any
-        organisation
-        involved in the value chain of creating end-product. Enquire into how ProcureCircular can support your journey
-        today!</p>
-         <p class="start-achivement-formob">Pick the right membership Lorem ipsum dolor sit amet, consectetuer adipiscing el sed diam nonummy nibh euismod tinci  Lorem ipsum dolor.</p>
-         </div>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="col-md-6 try-manupacu">
-          <div class="brand">
-            <div class="enquire-management">
-              <h6>Brand</h6>
-              <p class="start-your-journey-desktop"> Start your journey with PC today, to source material for your end-product and calculate the
-                environmental impact of doing so. Select a subscription or start by booking a sourcing project with
-                ProcureCircular. </p>
-                <p class="start-your-journey-tab">Amet, consectetuer adipiscing el sed diam nonummy nibh euismod tinci Lorem ipsum dolor. sit amet, consectetuer adipiscing el sed diam nonummy nibh euismod tinci Lorem ipsum dolor. sit amet. </p>
-
-              <a href="{{route('frontend.page.contactUs')}}">Enquire</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="brand">
-            <div class="enquire-management">
-              <h6>Manufacturer</h6>
-              <p class="start-your-journey-desktop">Join the PC ecosystem of manufacturers and Brands all involved in the traceability of inputs across the
-                supply chain. Connect your organisation to the companies involved in making a difference. </p>
-                 <p class="start-your-journey-tab">Book a sourcing project with ProcureCircular.
-                  prices vary depending on the size of your organisation. </p>
-              <a href="{{route('frontend.auth.registration')}}">register</a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <section class="resources for-tab-carousl">
-    <div class="pr-heading">
-      <h2 class="testing-tab"> Procure<span class="d-inline-flex"><span class="start-dcty">circular </span> &nbsp; <span class="forthdisy"> Resources </span> </span> </h2>
-       <h2 class="testing-mob"> Procure<span class="start-dcty">circular </span> &nbsp; <span class="forthdisy"> Resources </span> </span> </h2>
-
-      <h5>See All</h5>
-    </div>
-
-   <div class="container for-tabing-column">
-      <div class="row">
-
-        <div class="col-md-6">
-          <div class="access-marketplace">
-            <img src=" {{ asset('img/outer_img/procument.png')}}" class="img-fluid" alt="market">
-            <h6>Circular Procurement</h6>
-            <p>September 15, 2023</p>
-            <a href="">View more</a>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="access-marketplace">
-            <img src=" {{ asset('img/outer_img/fair-bank.png')}}" class="img-fluid" alt="market">
-            <h6>CREATING A CIRCULAR PRODUCT WITH FAIRBANK TEXTILES</h6>
-            <p>September 15, 2023</p>
-            <a href="">View more</a>
-          </div>
-        </div>
-
-
-        <div class="col-md-6">
-          <div class="access-marketplace">
-            <img src=" {{ asset('img/outer_img/gap-anay.png')}}" class="img-fluid" alt="market">
-            <h6>THE CIRCULARITY GAP REPORT - AN ANALYSIS OF THE CIRCULAR </h6>
-            <p>September 15, 2023</p>
-            <a href="">View more</a>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="access-marketplace">
-            <img src=" {{ asset('img/outer_img/access-market.png')}}" class="img-fluid" alt="market">
-            <h6>CREATING A CIRCULAR PRODUCT WITH FAIRBANK TEXTILES</h6>
-            <p>September 15, 2023</p>
-            <a href="">View more</a>
-          </div>
-        </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mishti Gifts - Thoughtful Personalized Gifts</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
         
-
+        body {
+            color: #333;
+            line-height: 1.6;
+        }
         
-
-
-
-
-      </div>
-    </div>
-  </section>
-
-
-  <section class="resources for-desktop-carousl">
-    <div class="pr-heading">
-      <h2>  Procure<span class="start-dcty d-inline-flex">circular </span> <span class="creating-resou d-inline-flex">Resources </span> </h2>
-      <h5>See All</h5>
-    </div>
-    <div class="container">
-      <div class="row">
-        <div class="owl-carousel owl-theme owl-carousel3">
-          <div class="item">
-            <div class="access-marketplace">
-              <img src=" {{ asset('img/outer_img/access-market.png')}}" class="img-fluid" alt="market">
-              <h6>Access your Marketplace</h6>
-              <p>September 15, 2023</p>
-              <a href="">View more</a>
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 25px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ff6b6b;
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .header-icons a {
+            font-size: 20px;
+        }
+        
+        /* Hero section */
+        .hero {
+            position: relative;
+            height: 80vh;
+            background-color: #f9f9f9;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            color: #fff;
+            width: 100%;
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .hero-button {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .hero-button:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        /* Categories section */
+        .categories {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .category-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .category-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        /* Featured products */
+        .featured {
+            padding: 80px 5%;
+            background-color: #f9f9f9;
+        }
+        
+        .featured-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .product-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        
+        .product-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .product-price {
+            color: #ff6b6b;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 5%;
+            background-color: #ff6b6b;
+            color: white;
+            text-align: center;
+        }
+        
+        .newsletter-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .newsletter h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            margin-bottom: 30px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+        }
+        
+        .newsletter-form button {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 30px 30px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #222;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 60px 5% 30px;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            opacity: 1;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            font-size: 20px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        .social-icons a:hover {
+            opacity: 1;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+                border-radius: 30px;
+            }
+            
+            .newsletter-form button {
+                margin-top: 10px;
+                padding: 15px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="/"><img src="https://mishtigifts.com/cdn/shop/files/logo_200x.png" alt="Mishti Gifts"></a>
             </div>
-          </div>
-          <div class="item">
-            <div class="access-marketplace">
-              <img src=" {{ asset('img/outer_img/procument.png')}}" class="img-fluid" alt="market">
-              <h6>Circular Procurement</h6>
-              <p>September 15, 2023</p>
-              <a href="">View more</a>
+            <nav>
+                <ul>
+                    <li><a href="/collections/all">Shop All</a></li>
+                    <li><a href="/collections/best-sellers">Best Sellers</a></li>
+                    <li><a href="/collections/personalized-gifts">Personalized Gifts</a></li>
+                    <li><a href="/collections/by-occasion">By Occasion</a></li>
+                    <li><a href="/pages/about-us">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="/account"><i class="fas fa-user"></i></a>
+                <a href="/search"><i class="fas fa-search"></i></a>
+                <a href="/cart"><i class="fas fa-shopping-bag"></i></a>
             </div>
-          </div>
-          <div class="item">
-            <div class="access-marketplace">
-              <img src=" {{ asset('img/outer_img/fair-bank.png')}}" class="img-fluid" alt="market">
-              <h6>CREATING A CIRCULAR PRODUCT WITH FAIRBANK TEXTILES</h6>
-              <p>September 15, 2023</p>
-              <a href="">View more</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="access-marketplace">
-              <img src=" {{ asset('img/outer_img/gap-anay.png')}}" class="img-fluid" alt="market">
-              <h6>THE CIRCULARITY GAP REPORT - AN ANALYSIS OF THE CIRCULAR </h6>
-              <p>September 15, 2023</p>
-              <a href="">View more</a>
-            </div>
-          </div>
-
-          <div class="item">
-            <div class="access-marketplace">
-              <img src=" {{ asset('img/outer_img/access-market.png')}}" class="img-fluid" alt="market">
-              <h6>Access your Marketplace</h6>
-              <p>September 15, 2023</p>
-              <a href="">View more</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="access-marketplace">
-              <img src=" {{ asset('img/outer_img/procument.png')}}" class="img-fluid" alt="market">
-              <h6>Circular Procurement</h6>
-              <p>September 15, 2023</p>
-              <a href="">View more</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="access-marketplace">
-              <img src=" {{ asset('img/outer_img/fair-bank.png')}}" class="img-fluid" alt="market">
-              <h6>CREATING A CIRCULAR PRODUCT WITH FAIRBANK TEXTILES</h6>
-              <p>September 15, 2023</p>
-              <a href="">View more</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="access-marketplace">
-              <img src=" {{ asset('img/outer_img/gap-anay.png')}}" class="img-fluid" alt="market">
-              <h6>THE CIRCULARITY GAP REPORT - AN ANALYSIS OF THE CIRCULAR </h6>
-              <p>September 15, 2023</p>
-              <a href="">View more</a>
-            </div>
-          </div>
-
-
-
-
-
         </div>
-      </div>
-    </div>
-  </section>
+    </header>
 
-
-  <section class="joinnow-circular-service">
-    <div class="container">
-      <div class="join-btnupdate">
-        <h2>Join &nbsp; <span> <span>procure</span><span class="creating-cric">circular. </span> </span></h2>
-        <div class="enter-prc-b">
-          <a href="{{route('frontend.auth.registration')}}">Join now!</a>
-
+    <section class="hero">
+        <img src="https://mishtigifts.com/cdn/shop/files/homepage-banner_2000x.jpg" alt="Personalized Gifts" class="hero-image">
+        <div class="hero-content">
+            <h1>Thoughtful Personalized Gifts</h1>
+            <p>Create lasting memories with our unique, handcrafted gifts that your loved ones will cherish forever.</p>
+            <a href="/collections/all" class="hero-button">Shop Now</a>
         </div>
-      </div>
+    </section>
 
-    </div>
-  </section>
-
-  <section class="social-goverance">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-xxl-7 col-lg-7 col-md-9">
-          <div class="more-esgreport">
-            <div class="governance-social">
-              <img src=" {{ asset('img/outer_img/pr-image.svg')}}" class="img-fluid mb-4" alt="image ">
+    <section class="categories">
+        <div class="section-title">
+            <h2>Shop By Category</h2>
+        </div>
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="https://mishtigifts.com/cdn/shop/collections/for-her_300x.jpg" alt="For Her" class="category-image">
+                <div class="category-info">
+                    <h3>For Her</h3>
+                    <a href="/collections/for-her">Shop Now</a>
+                </div>
             </div>
-            <h2>Environmental, Social and Governance</h2>
-            <p>Let ProcureCircular improve the ESG rating for your supply chain. Source Low Impact material with the team.
-            </p>
-            <button class="esg-about-desktop"><img src=" {{ asset('img/outer_img/arrow.svg')}}" class="img-fluid" alt="arrow"> <span> LEARN MORE ABOUT ESG REPORTING </span>
-              </button>
-               <button class="esg-about-tab"><img src=" {{ asset('img/outer_img/arrow.svg')}}" class="img-fluid" alt="arrow"> <span> LEARN MORE ABOUT ESG </span>
-              </button>
-          </div>
+            <div class="category-card">
+                <img src="https://mishtigifts.com/cdn/shop/collections/for-him_300x.jpg" alt="For Him" class="category-image">
+                <div class="category-info">
+                    <h3>For Him</h3>
+                    <a href="/collections/for-him">Shop Now</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://mishtigifts.com/cdn/shop/collections/for-kids_300x.jpg" alt="For Kids" class="category-image">
+                <div class="category-info">
+                    <h3>For Kids</h3>
+                    <a href="/collections/for-kids">Shop Now</a>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://mishtigifts.com/cdn/shop/collections/wedding-gifts_300x.jpg" alt="Wedding Gifts" class="category-image">
+                <div class="category-info">
+                    <h3>Wedding Gifts</h3>
+                    <a href="/collections/wedding-gifts">Shop Now</a>
+                </div>
+            </div>
         </div>
-      </div>
+    </section>
 
-    </div>
-  </section>
-  <script>
-    $(document).ready(function () {
-      $(".resource-div").hover(
-        function () {
-          $(this).addClass("hovered-class"); // Add class on hover
-        },
-        function () {
-          $(this).removeClass("hovered-class"); // Remove class when not hovering
-        }
-      );
-    });
-  </script>
+    <section class="featured">
+        <div class="featured-container">
+            <div class="section-title">
+                <h2>Featured Products</h2>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://mishtigifts.com/cdn/shop/products/personalized-map-print_300x.jpg" alt="Personalized Map Print" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Personalized Map Print</h3>
+                        <div class="product-price">$39.99</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://mishtigifts.com/cdn/shop/products/custom-name-necklace_300x.jpg" alt="Custom Name Necklace" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Custom Name Necklace</h3>
+                        <div class="product-price">$49.99</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://mishtigifts.com/cdn/shop/products/engraved-watch_300x.jpg" alt="Engraved Watch" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Engraved Watch</h3>
+                        <div class="product-price">$59.99</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://mishtigifts.com/cdn/shop/products/birthstone-bracelet_300x.jpg" alt="Birthstone Bracelet" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Birthstone Bracelet</h3>
+                        <div class="product-price">$34.99</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <script>
-    $(document).ready(function () {
-      $(".circular-div").hover(
-        function () {
-          $(this).addClass("hovered-class"); // Add class on hover
-        },
-        function () {
-          $(this).removeClass("hovered-class"); // Remove class when not hovering
-        }
-      );
-    });
-  </script>
+    <section class="testimonials">
+        <div class="section-title">
+            <h2>What Our Customers Say</h2>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The personalized necklace I ordered was even more beautiful in person. My wife loved it for our anniversary!"</p>
+                <p class="testimonial-author">- Michael R.</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Excellent quality and fast delivery. The engraving on the watch was perfect. Will definitely order again."</p>
+                <p class="testimonial-author">- Sarah K.</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Such a thoughtful gift idea. The map print with our special locations brought tears to my friend's eyes."</p>
+                <p class="testimonial-author">- Jessica T.</p>
+            </div>
+        </div>
+    </section>
 
-  <script>
-    $('.owl-carousel3').owlCarousel({
-      loop: true,
-      margin: 10,
-      nav: true,
-      responsive: {
-        0: {
-          items: 1
-        },
-        600: {
-          items: 3
-        },
-        1000: {
-          items: 4
-        }
-      }
-    })
-  </script>
+    <section class="newsletter">
+        <div class="newsletter-container">
+            <h2>Join Our Newsletter</h2>
+            <p>Subscribe to get exclusive offers, gift ideas, and early access to new products.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
 
-  <script>
-    $('.owl-carousel').owlCarousel({
-      loop: true,
-      margin: 10,
-      nav: true,
-      responsive: {
-        0: {
-          items: 1
-        },
-        600: {
-          items: 1
-        },
-        1000: {
-          items: 1
-        }
-      }
-    })
-  </script>
-
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-    // Select the close icon and the navigation container
-    const closeIcon = document.querySelector(".cross-icon");
-    const navbar = document.getElementById("navbarSupportedContent");
-    const body = document.body; // Select body
-
-    // Add click event to hide the navigation when the close icon is clicked
-    closeIcon.addEventListener("click", function () {
-        navbar.classList.remove("show"); // Bootstrap class to hide the menu
-         body.classList.remove("menu-overflow"); // Properly remove class from body
-    });
-});
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const menuIcon = document.querySelector(".navbar-toggler-icon"); // Select hamburger menu icon
-    const body = document.body; // Select body
-
-    menuIcon.addEventListener("click", function () {
-        body.classList.toggle("menu-overflow"); // Toggle class on body
-    });
-});
-</script>
-
-@endsection
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="/collections/all">All Products</a></li>
+                    <li><a href="/collections/best-sellers">Best Sellers</a></li>
+                    <li><a href="/collections/new-arrivals">New Arrivals</a></li>
+                    <li><a href="/collections/sale">Sale</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="/pages/about-us">Our Story</a></li>
+                    <li><a href="/pages/faq">FAQ</a></li>
+                    <li><a href="/pages/blog">Blog</a></li>
+                    <li><a href="/pages/contact-us">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="/pages/shipping-returns">Shipping & Returns</a></li>
+                    <li><a href="/pages/privacy-policy">Privacy Policy</a></li>
+                    <li><a href="/pages/terms-conditions">Terms & Conditions</a></li>
+                    <li><a href="/pages/order-tracking">Track Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <p>Follow us on social media for the latest updates and gift ideas.</p>
+                <div class="social-icons">
+                    <a href="https://facebook.com/mishtigifts"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/mishtigifts"><i class="fab fa-instagram"></i></a>
+                    <a href="https://pinterest.com/mishtigifts"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="https://twitter.com/mishtigifts"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Mishti Gifts. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
