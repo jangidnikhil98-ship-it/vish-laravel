@@ -41,26 +41,6 @@
                         </a>
                     </li>
 
-                    {{-- <li class="sidebar-list">
-                        <i class="fa fa-thumb-tack"></i>
-                        <a class="sidebar-link sidebar-title {{ request()->is('admin/user*') ? 'active-menu' : '' }}" href="#">
-                            <svg class="stroke-icon">
-                                <use href="{{ asset('backend/svg/icon-sprite.svg#stroke-user')}}"></use>
-                            </svg>
-                            <svg class="fill-icon">
-                                <use href="{{ asset('backend/svg/icon-sprite.svg#fill-user')}}"></use>
-                            </svg>
-                            <span>Users</span>
-                            <div class="according-menu"><i class="fa fa-angle-right"></i></div>
-                        </a>
-                        <ul class="sidebar-submenu"
-                            style="{{ request()->is('admin/user/suppliers/*', 'admin/user/buyers/*', 'admin/user/buyer-supplier/*') ? 'display: block;' : '' }}">
-                            <li><a class="{{ request()->is('admin/user/suppliers/*') ? 'active-submenu' : '' }}" href="{{route('admin.suppliers-list')}}">Suppliers</a></li>
-                            <li><a class="{{ request()->is('admin/user/buyers/*') ? 'active-submenu' : '' }}" href="{{route('admin.buyers-list')}}">Buyers</a></li>
-                            <li><a class="{{ request()->is('admin/user/buyer-supplier/*') ? 'active-submenu' : '' }}" href="{{route('admin.buyer-supplier-list')}}">Both</a></li>
-                        </ul>
-                    </li> --}}
-
                     <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
                         <a class="sidebar-link sidebar-title link-nav {{ request()->is('admin/user*') ? 'active-menu' : '' }}"
                             href="{{route('admin.user.index')}}">
