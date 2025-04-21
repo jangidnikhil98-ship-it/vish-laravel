@@ -36,7 +36,7 @@
                     @endif
 
                     <div class="col-xl-12">
-                        <form class="card" method="POST" action="{{ route('admin.buyers-update',$user->id) }}">
+                        <form class="card" method="POST" action="{{ route('admin.user.updateDetails',$user->id) }}">
                             @csrf
                             <div class="card-header pb-0">
                                 <h4 class="card-title mb-0">Edit Profile</h4>
@@ -72,28 +72,6 @@
 
                                     <div class="col-sm-6 col-md-6">
                                         <div class="mb-3">
-                                            <label class="form-label">Job Title</label>
-                                            <input class="form-control @error('job_title') is-invalid @enderror" type="text" name="job_title"
-                                                value="{{ old('job_title', $user->job_title) }}" placeholder="Job Title">
-                                            @error('job_title')
-                                            <span class="text-danger">{{ $message }}</span>
-                                            @enderror
-                                        </div>
-                                    </div>
-
-                                    <div class="col-sm-6 col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label">Company</label>
-                                            <input class="form-control @error('company_name') is-invalid @enderror" type="text" name="company_name"
-                                                value="{{ old('company_name', $user->company_name) }}" placeholder="Company">
-                                            @error('company_name')
-                                            <span class="text-danger">{{ $message }}</span>
-                                            @enderror
-                                        </div>
-                                    </div>
-
-                                    <div class="col-sm-6 col-md-6">
-                                        <div class="mb-3">
                                             <label class="form-label">Phone</label>
                                             <input  id="phone" class="form-control @error('phone') is-invalid @enderror" type="text" name="phone"
                                                 value="{{ old('phone', $user->phone) }}" placeholder="Phone Number"  maxlength="15">
@@ -104,21 +82,6 @@
                                                 value="{{ old('countryCode',$user->country_code) ?: '44' }}">
                                         </div>
                                     </div>
-
-                                    <div class="col-md-6">
-                                        <div class="form-group pos-rel">
-                                            <label for="">Country</label>
-                                            {{ html()->select('country', $countryList,old('country', $countryID ?? null))
-                                            ->id('countryId')
-                                            ->class('form-select')
-                                            ->placeholder(__('Select Country'))
-                                            ->attribute('maxlength', 191) }}
-                                            @error('country')
-                                            <span class="text-danger error">{{ $message }}</span>
-                                        @enderror
-                                        </div>
-                                    </div>
-
 
                                     <div class="col-md-6">
                                         <div class="form-group pos-rel">
@@ -193,39 +156,6 @@
             $('#countryCode').val(countryCode);
         });
 
-        $('#countryId').on('change', function() {
-            let countryId = $(this).val();
-           $('#city').removeClass('error');
-           $('#city').attr('aria-invalid','flase');
-           $('#city-error').hide();
-
-            if (countryId) {
-                // Make AJAX request to fetch cities for selected country
-                $.ajax({
-                    url: '/cities-by-country/' + countryId,
-                    method: 'GET',
-                    beforeSend: function() {
-                        $(".loderClass").show();
-                    },
-                    complete: function() {
-                        $(".loderClass").hide();
-                    },
-                    success: function(response) {
-                        $('#city').empty();
-                        $('#city').append('<option value="">Select City</option>');
-                        response.forEach(function(city) {
-                            $('#city').append('<option value="' + city.id + '">' + city.name + '</option>');
-                        });
-                    },
-                    error: function(xhr, status, error) {
-                        console.error('Error fetching cities: ' + error);
-                        alert('Sorry, there was an error fetching cities.');
-                    }
-                });
-            } else {
-                $('#city').empty().append('<option value="">Select City</option>');
-            }
-        });
     });
 </script>
 

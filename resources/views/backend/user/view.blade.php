@@ -5,7 +5,7 @@
             <div class="page-title">
                 <div class="row">
                     <div class="col-xl-4 col-sm-7 box-col-3">
-                      <h3>Page Detail</h3>
+                        <h3>Buyers Profile</h3>
                     </div>
                     <div class="col-5 d-none d-xl-block">
                     </div>
@@ -16,8 +16,8 @@
                                         <use href="{{ asset('backend/svg/icon-sprite.svg#stroke-home')}}"></use>
                                     </svg></a>
                             </li>
-                            <li class="breadcrumb-item"><a href="{{route('admin.static-pages.index')}}">Static Page</a></li>
-                            <li class="breadcrumb-item active">View</li>
+                            <li class="breadcrumb-item"><a href="{{route('admin.buyers-list')}}">Users</a></li>
+                            <li class="breadcrumb-item active">Buyer</li>
                         </ol>
                     </div>
                 </div>
@@ -27,39 +27,39 @@
         <div class="container-fluid">
             <div class="row">
               <div class="col-sm-12">
-                <div class="card">                  
+                <div class="card">
+                  <div class="card-header pb-0">
+                    <h4>{{$user->first_name}} {{$user->last_name}}</h4>
+                  </div>
                   <div class="card-body">
                     <div class="table-responsive custom-scrollbar">
                         <table class="table">
                           <tbody>
-                              <tr class="border-bottom-secondary">
-                                <td><strong>Id</strong></td>
-                                <td>{{$pageDetail->id}}</td>
+                            <tr class="border-bottom-secondary">
+                              <td><strong>Email</strong></td>
+                              <td>{{$user->email}}</td>
+                            </tr>
+                            <tr class="border-bottom-secondary">
+                                <td><strong>Phone</strong></td>
+                                <td>{{$user->country_code}} {{$user->phone}}</strong></td>
                               </tr>
                               <tr class="border-bottom-secondary">
-                                <td><strong>Title</strong></td>
-                                <td>{{$pageDetail->title}}</td>
+                                <td><strong>City</strong></td>
+                                <td>{{$cityName}}</td>
                               </tr>
-                            
-                              <tr class="border-bottom-secondary">
-                                <td><strong>Content</strong></td>
-                                <td>{!! $pageDetail->content !!}</td>
-                              </tr>
-                              
                               <tr class="border-bottom-secondary">
                                 <td><strong>Status</strong></td>
                                 <td>
-                                  @if($pageDetail->is_active == '1')
-                                  <span class="badge rounded-pill badge-success p-2" data-status="{{$pageDetail->is_active}}">Active</span>
+                                  @if($user->is_active == '1')
+                                  <span class="badge rounded-pill badge-success p-2" data-status="{{$user->is_active}}">Active</span>
                                   @else
-                                  <span class="badge rounded-pill badge-danger p-2" data-status="{{$pageDetail->is_active}}">Inactive</span>
+                                  <span class="badge rounded-pill badge-danger p-2" data-status="{{$user->is_active}}">Inactive</span>
                                   @endif
                                 </td>
                               </tr>
-
                               <tr class="border-bottom-secondary">
-                                <td><strong>Created At</strong></td>
-                                <td>{{$pageDetail->created_at}}</td>
+                                <td><strong>Last Login</strong></td>
+                                <td>{{$user->last_login_at}}</td>
                               </tr>
                           </tbody>
                         </table>
@@ -69,6 +69,7 @@
               </div>
             </div>
           </div>
+
 @endsection
 
 

@@ -30,7 +30,7 @@ class UserRepository extends BaseRepository
      * @return mixed
      */
 
-    public function getActivePaginated($paged, $sort = 'DESC', $keyword = null, $userType): LengthAwarePaginator
+    public function getActivePaginated($paged, $sort = 'DESC', $keyword = null): LengthAwarePaginator
     {
         $query = $this->model->newQuery();
 
@@ -44,16 +44,6 @@ class UserRepository extends BaseRepository
                     ->orWhere(DB::raw("concat(first_name, ' ', last_name)"), 'like', '%' . $keyword . '%');
             });
         }
-
-        // Filter by userType
-        if ($userType == 'both') {
-            $query->where('role', 'both');
-        } elseif ($userType == 'supplier') {
-            $query->where('role', 'supplier');
-        } elseif ($userType == 'buyer') {
-            $query->where('role', 'buyer');
-        }
-
         // Order by ID and paginate
         return $query->orderBy('id', $sort)->paginate($paged);
     }
