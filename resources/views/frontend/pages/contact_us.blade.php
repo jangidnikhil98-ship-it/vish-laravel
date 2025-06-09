@@ -1,248 +1,80 @@
 @extends('frontend.layouts.app')
 @section('content')
-<section class="dashboard dashboardpage">
-  <div class="container-fluid px-3 px-xl-4">
-    <div class="product-searchpage">
-      @include('frontend.includes.sidebar')
-      <div class="right-products pt-4 pt-xl-5">
-        <div class="cric-market">
-          <div class="cricualr-menu">
-            <div class="cric">
-              <div class="d-flex align-items-center mb-2">
-                <h3 class="mb-2">CONTACT US</h3>
-              </div>
-              <p>We’re here to help! Whether you have questions, need assistance, or want to learn more about our sustainable
-                <br> products, reach out to us through any of the options below. </p>
-            </div>
-
+<div class="container contact-wrapper">
+  <div class="row g-5">
+    <!-- Info Boxes -->
+    <div class="col-lg-6">
+      <div class="row g-4">
+        <div class="col-6">
+          <div class="box">
+            <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+            <h4>Office Address</h4>
+            <p>25/B Milford Elm Drive Road,<br>New York, USA</p>
           </div>
-
         </div>
-
-        <div class="row">
-          <div class="col-md-7 order-2 order-md-1 order-sm-2">
-            <div class="contactus-getintouch">
-              <h1>How would you like to <span>get in touch</span> with us?</h1>
-            </div>
-            <div class="contat-form">
-              <div class="callto-us">
-                <h6>Call Us </h6>
-                <p>Speak to us directly. Click the button below to copy our number to your clipboard or start a call.</p>
-                <a href="tel:+1234567890">Call Us</a>
-              </div>
-              <div class="callto-us">
-                <h6>Contact form </h6>
-                <p>Fill out our contact form and we'll get back to you shortly. Click the button below to start.</p>
-                <a data-bs-toggle="modal" href="#contactModal">Contact Us</a>
-              </div>
-            </div>
-
-            <div class="contat-form">
-              <div class="callto-us">
-                <h6>Email Us </h6>
-                <p>Reach out to us via email. Click the button below to open your email client with our address pre-filled.
-                </p>
-                <a href="mailto:jordannamarshall@gmail.com?subject=Inquiry&body=Hello, I would like to inquire about..." >Email</a>
-              </div>
-              <div class="callto-us">
-                <h6>Live chat </h6>
-                <p>Chat with our support team for immediate assistance. Click the button below to start a live chat.</p>
-                <a href="#">Start Chat</a>
-              </div>
-            </div>
-
-
-            <div class="contat-form ">
-              <div class="callto-us faq-contact">
-                <h6>FAQ </h6>
-                <p>Have questions? Our FAQ section is here to help! </p>
-                <a data-bs-toggle="modal" href="#faqModal">Explore FAQs</a>
-              </div>
-              <div class="callto-us venturs-count">
-                <h6>Address </h6>
-                <p id='addressLat'>Sustainable Ventures, County Hall, Belvedere Road, London.SE1 7PB</p>
-                <div class="world-tllfree sust-contactdata">
-                  <p>Office phone number:</p>
-                  <a href="tel:+1234567890">+44 (0) 20 80 64 0327</a>
-                  <p>Mon-Sat 9:00AM to 5:30PM (BST)</p>
-                </div>
-              </div>
-            </div>
+        <div class="col-6">
+          <div class="box">
+            <div class="icon-circle"><i class="fas fa-headset"></i></div>
+            <h4>Call Us</h4>
+            <p>+2 123 4565 788<br>+2 123 4565 789</p>
           </div>
-
-          <div class="col-md-5 order-1 order-md-1 order-sm-1">
-            <div class="map-product mt-5">
-              <div id="map" style="height: 100vh; width: 100%;"></div>
-            </div>
+        </div>
+        <div class="col-6">
+          <div class="box">
+            <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+            <h4>Email Us</h4>
+            <p>info@example.com<br>support</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="box">
+            <div class="icon-circle"><i class="fas fa-clock"></i></div>
+            <h4>Open Time</h4>
+            <p>Mon - Sat (10AM - 05PM)<br>Sunday - <span class="closed">Closed</span></p>
           </div>
         </div>
       </div>
     </div>
-  </div>
-
-</section>
-
-<section class="contact-popup">
-  <div class="modal fade" id="contactModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
-    tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="product-modal">
-        <div class="modal-content">
-          <div class="modal-header">
-            <div class="refund-heading">
-              <h2>Contact form</h2>
-            </div>
-
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><img
-                src="/img/frontend/close-cross.svg" alt=""></button>
+    <!-- Contact Form -->
+    <div class="col-lg-6 contact-form">
+      <h2>Get In Touch</h2>
+      <p>It is a long established fact that a reader will be distracted by the readable content of a page...</p>
+      <form>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <input type="text" class="form-control" placeholder="Your Name">
           </div>
-          <div class="response-message"></div>
-          <form id="contactForm" method="POST" enctype="multipart/form-data">
-            @csrf
-            <div class="modal-body">
-              <div class="how-canassist">
-                <h6>How can we assist you today?</h6>
-                <p>Have questions or need help? Fill out the form below with your details and a brief message. <br>Our
-                  team will get back to you shortly.</p>
-              </div>
-              <div class="pty-details">
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class=" produc-type">
-                      <label for="exampleInputPassword1" class="form-label">Name</label>
-                      <input type="text" name="first_name" class="form-control" id="firstName" placeholder="John">
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class=" produc-type">
-                      <label for="exampleInputPassword1" class="form-label">Surname </label>
-                      <input type="text" name="last_name" class="form-control" id="lastName" placeholder="Wilson">
-                    </div>
-                  </div>
-                </div>
-
-
-                <div class="row">
-                  <div class="col-md-8">
-                    <div class=" produc-type">
-                      <label for="exampleInputPassword1" class="form-label">Email address</label>
-                      <input type="text" name="email" class="form-control" id="email" placeholder="Email address">
-                    </div>
-                  </div>
-                  <div class="col-md-4">
-                    <div class=" produc-type">
-                      <label for="exampleInputPassword1" class="form-label">Phone no. (optional) </label>
-                      <input type="text" name="phone" class="form-control" id="phone" placeholder="Phone no. (optional)">
-                    </div>
-                  </div>
-                </div>
-
-                <div class="row">
-                  <div class="col-md-12">
-                    <div class="produc-type appearnc-arrow">
-                      <label for="exampleInputEmail1" class="form-label">Reason for contact</label>
-                      <select name="reason_for_contact" class="form-select" id="reasonForContact">
-                        <option value="" selected disabled>Reason for contact</option>
-                        @foreach(config('constant.EnquiryReason') as $key => $type)
-                        <option value="{{ $type }}">{{ $type }}</option>
-                        @endforeach
-                      </select>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="row">
-                  <div class="produc-type">
-                    <label for="exampleInputPassword1" class="form-label">Message </label>
-                    <textarea name="message" class="form-control" id="message" rows="3" placeholder="Write your message"></textarea>
-                  </div>
-                </div>
-
-                <!-- Hidden File Input -->
-                <input type="file" id="fileInput" name="image" style="display: none;" />
-
-                <div class="contact-image-preview">
-                  <div class="paperclip" onclick="triggerFileInput()">
-                    <img src="{{ asset('img/frontend/paperclip.svg')}}" class="img-fluid" alt="paperclip">
-                  </div>
-
-                  <div id="filePreview" style="margin-top: 10px;">
-                    <p id="fileName" style="font-weight: bold;"></p>
-                    <img id="imagePreview" src="#" alt="Preview" style="display: none; max-width: 100px; max-height: 100px;" />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="modal-footer">
-              <a href="#" class="cancel" data-bs-dismiss="modal">Cancel</a>
-              <button type="submit" class="stck-ftr">Send message</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="contact-popup faq">
-  <div class="modal fade" id="faqModal" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="product-modal">
-        <div class="modal-content">
-          <div class="modal-header">
-            <div class="refund-heading">
-              <h2>FAQ</h2>
-            </div>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><img
-                src="/img/frontend/close-cross.svg" alt=""></button>
-          </div>
-          <div class="modal-body">
-            <div class="how-canassist">
-              <p>Find answers to common questions about ProcureCircular. Click on a question below to see the answer. If
-                you need more help, reach out through our other contact options.</p>
-            </div>
-            <div class="pty-details">
-              <div class="accordion">
-                @foreach($faqs as $key=>$faq)
-                <div class="accordion-item" id="accordion-item-{{$key}}">
-                  <input type="checkbox" id="item-{{$key}}">
-                  <label class="accordion-header" for="item-{{$key}}">
-                    <span class="arrow"></span>
-                    {{$faq->question}}
-
-                  </label>
-                  <div class="accordion-content" style="max-height: 0px;">
-                    <p>{!!$faq->answer!!}</p>
-                  </div>
-                </div>
-                @endforeach
-              </div>
-            </div>
+          <div class="col-md-6">
+            <input type="email" class="form-control" placeholder="Your Email">
           </div>
         </div>
-      </div>
+        <div class="mb-3">
+          <input type="text" class="form-control" placeholder="Your Subject">
+        </div>
+        <div class="mb-3">
+          <textarea class="form-control" rows="5" placeholder="Write Your Message"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+      </form>
     </div>
   </div>
-</section>
+</div>
 
 <div class="loaded loderClass" style="display:none">
-    <div id="loader-wrapper" style="visibility: visible;">
-      <div id="loader"></div>
-      <div class="loader-section section-left"></div>
-      <div class="loader-section section-right"></div>
-    </div>
+  <div id="loader-wrapper" style="visibility: visible;">
+    <div id="loader"></div>
+    <div class="loader-section section-left"></div>
+    <div class="loader-section section-right"></div>
   </div>
+</div>
 
 
 
 
 
-<script src="https://maps.googleapis.com/maps/api/js?key=<?php echo env('GOOGLE_MAP_API_KEY') ?>" defer ></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?php echo env('GOOGLE_MAP_API_KEY') ?>" defer></script>
 <script>
-
-$(document).ready(function () {
+  $(document).ready(function () {
     $('.accordion-header').on('click', function () {
         const parentItem = $(this).closest('.accordion-item');
 
@@ -278,9 +110,6 @@ $(document).ready(function () {
 
 
 <script>
-
-
-
   // Trigger file input when paperclip is clicked
 function triggerFileInput() {
     document.getElementById('fileInput').click();

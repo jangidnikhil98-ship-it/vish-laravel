@@ -1,35 +1,24 @@
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-
-@php $currentUrl = request()->segment(1) @endphp
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Procure Circular Marketplace</title>
+    <title>Vishwakarma Gifts</title>
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{ asset('img/favicon.png') }}">
-    <title>{{ config('app.name', 'Greener Dentistry Global') }}</title>
+    <title>{{ config('app.name', 'Vishwakarma Gifts') }}</title>
     <link href="{{ asset('css/frontend/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/toastr.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/select2.min.css') }}" rel="stylesheet">
 
-    @if($currentUrl === 'login' || $currentUrl === 'registration' || $currentUrl === 'contact-us' || $currentUrl ===
-    'forgot-password' || $currentUrl === 'plans-details' || $currentUrl === 'book-demo'|| $currentUrl ===
-    'circular-marketplace' || $currentUrl === 'product-details' || $currentUrl === 'reset-password' || $currentUrl === 'account-verify' || $currentUrl === 'circular-marketplace')
-    <link href="{{ asset('css/frontend/custom.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/frontend/responsive.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/frontend/developer.css') }}" rel="stylesheet">
-    @else
+
     <link href="{{ asset('css/outer/custom.css') }}" rel="stylesheet">
     
     <link href="{{ asset('css/outer/tab.css') }}" rel="stylesheet">
     <link href="{{ asset('css/outer/responsive.css') }}" rel="stylesheet">
     <link href="{{ asset('css/outer/mobile.css') }}" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel/slick/slick.css" />   
-    
-    @endif
-    
     
     <link href="{{ asset('css/frontend/owl.carousel.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/owl.theme.default.min.css') }}" rel="stylesheet">
@@ -49,13 +38,10 @@
 </head>
 
 <body>
-    @include('frontend.includes.outer_header')
+    @include('frontend.includes.header')
     @yield('content')
     @yield('myjsfile')
-    @if($currentUrl === 'login' || $currentUrl === 'registration' || $currentUrl === 'contact-us' || $currentUrl === 'book-demo' || $currentUrl === 'forgot-password'|| $currentUrl === 'circular-marketplace' || $currentUrl === 'plans-details' || $currentUrl ==='product-details' || $currentUrl === 'reset-password' || $currentUrl === 'account-verify' || $currentUrl === 'circular-marketplace')
-    @else
-    @include('frontend.includes.outer_footer')
-    @endif
+    @include('frontend.includes.footer')
 </body>
 
 </html>

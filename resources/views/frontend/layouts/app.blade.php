@@ -11,9 +11,7 @@
     <title>{{ config('app.name', 'Procure') }}</title>
     <link href="{{ asset('css/frontend/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/toastr.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/frontend/custom.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/frontend/responsive.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/frontend/developer.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/frontend/style.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/owl.carousel.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/owl.theme.default.min.css') }}" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=YourFontName&display=swap" rel="stylesheet">
@@ -34,7 +32,6 @@
 
 <body>
     @include('frontend.includes.header')
-    @include('frontend.includes.search')
     @yield('content')
     @yield('myjsfile')
     @include('frontend.includes.footer')

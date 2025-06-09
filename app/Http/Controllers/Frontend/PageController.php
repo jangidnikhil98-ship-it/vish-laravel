@@ -75,7 +75,7 @@ class PageController extends Controller
         $addLatLong = getLatLong($address);
 
 
-        return view('frontend.pages.contact_us_without_login', compact('faqs', 'addLatLong', 'address'));
+        return view('frontend.pages.contact_us', compact('faqs', 'addLatLong', 'address'));
     }
 
 
