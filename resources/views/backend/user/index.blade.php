@@ -5,7 +5,7 @@
     <div class="page-title">
         <div class="row">
             <div class="col-xl-4 col-sm-7 box-col-3">
-                <h3>Buyers</h3>
+                <h3>Users</h3>
             </div>
             <div class="col-5 d-none d-xl-block">
             </div>
@@ -16,7 +16,7 @@
                                 <use href="{{ asset('backend/svg/icon-sprite.svg#stroke-home')}}"></use>
                             </svg></a>
                     </li>
-                    <li class="breadcrumb-item active">Buyers</li>
+                    <li class="breadcrumb-item active">Users</li>
                 </ol>
             </div>
         </div>

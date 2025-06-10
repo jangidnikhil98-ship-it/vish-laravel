@@ -27,17 +27,6 @@
             <input type="text" placeholder="Search here...">
           </div>
         </li>
-        <li class="onhover-dropdown"> 
-          <div class="notification-box">
-            <svg> 
-              <use href="{{ asset('backend/svg/icon-sprite.svg#Bell')}}"></use>
-            </svg>
-          </div>
-          <div class="onhover-show-div notification-dropdown"> 
-            <h6 class="f-18 mb-0 dropdown-title">Notifications</h6>
-          
-          </div>
-        </li> 
         <li class="profile-nav onhover-dropdown pe-0 py-0">
           <div class="d-flex align-items-center profile-media">
             <div class="flex-grow-1 user"><span>{{Auth::user()->first_name}} {{Auth::user()->last_name}}</span>

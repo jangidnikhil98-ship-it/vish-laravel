@@ -124,9 +124,6 @@
                                         href="{{ route('admin.orders.view', $data->id) }}">View</a>
                                     <a class="btn btn-pill btn-secondary btn-air-secondary btn-air-secondary btn-sm"
                                         href="javascript:void(0)">Edit</a>
-                                    {{-- <a class="btn btn-pill btn-danger btn-air-danger btn-sm delete-btn deleteRecord"
-                                        data-id="{{ $data->id }}"
-                                        href="{{route('admin.products.delete',$data->id)}}">Delete</a> --}}
                                 </td>
                             </tr>
                             @endforeach
@@ -155,53 +152,9 @@
 
 <script>
     $(document).ready(function() {
-        $(document).on('click','.verifyChange',function(){
-            let statusValue =$(this).attr('data-status');
-            let userID = $(this).closest('tr').find('.userID').data('userid');
-            let statuUpdate =0;
-            let that = $(this);
-            if(statusValue == 1){
-                statuUpdate =0;
-            }else{
-                statuUpdate =1;
-            }
-
-            $.ajax({
-                url: "{{ route('admin.update-verification-status') }}",
-                type: "POST",
-                data: {
-                    "userID":userID,
-                    "statusValue":statuUpdate
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                beforeSend: function() {
-                    $(".loderClass").show();
-                },
-                complete: function() {
-                    $(".loderClass").hide();
-                },
-                success: function(response) {
-                    if (response.status ==true) {
-                        if (statusValue == 1) {
-                            that.removeClass('badge-success').addClass('badge-danger').text('Unverified').attr('data-status', '0');
-                        } else {
-                            that.removeClass('badge-danger').addClass('badge-success').text('Verified').attr('data-status', '1');
-                        }
-                    }
-                },
-                error: function(xhr) {
-                    console.error('An error occurred:', xhr);
-                }
-            });
-        });
-
         $('.orderStatus').each(function () {
                 updateSelectBoxClass(this);
         });
-
-
         $(document).on('change', '.orderStatus', function () {
                 var orderId = $(this).data('id');
                 var status = $(this).val();
@@ -240,6 +193,4 @@
         }
     });
 </script>
-
-
 @endsection

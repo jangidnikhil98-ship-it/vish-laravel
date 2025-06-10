@@ -16,8 +16,8 @@
                                         <use href="{{ asset('backend/svg/icon-sprite.svg#stroke-home')}}"></use>
                                     </svg></a>
                             </li>
-                            <li class="breadcrumb-item"><a href="{{route('admin.buyers-list')}}">Users</a></li>
-                            <li class="breadcrumb-item active">Buyer</li>
+                            <li class="breadcrumb-item"><a href="{{route('admin.user.index')}}">Users</a></li>
+                            <li class="breadcrumb-item active">User Details</li>
                         </ol>
                     </div>
                 </div>

@@ -26,6 +26,7 @@ class User extends Authenticatable
         'remember_token',
         'password',
         'profile_img',
+        'city'
     ];
 
     /**

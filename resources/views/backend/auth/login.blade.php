@@ -44,7 +44,6 @@
                                 <div class="checkbox p-0">
                                     <input id="checkbox1" type="checkbox">
                                 </div>
-                                <a class="link" href="forget-password.html">Forgot password?</a>
                                 <div class="text-end mt-3">
                                     <button class="btn btn-primary btn-block w-100" type="submit">Sign in</button>
                                 </div>

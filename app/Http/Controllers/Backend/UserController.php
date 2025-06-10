@@ -62,6 +62,36 @@ class UserController extends Controller
         return view('backend.user.edit', compact('user', 'countryList', 'countryID', 'cityList', 'cityID'));
     }
 
+    public function getCitiesByCountry($countryId)
+    {
+        $mappedCities = DB::table('cities')
+            ->where('country_id', $countryId)
+            ->select('id', 'name')
+            ->get();
+
+        if ($mappedCities->isNotEmpty()) {
+
+            $cities = $mappedCities->pluck('name', 'id')->toArray();
+
+            $uniqueCities = [];
+            foreach ($cities as $id => $name) {
+                if (!in_array($name, $uniqueCities)) {
+                    $uniqueCities[$id] = $name;
+                }
+            }
+            asort($uniqueCities);
+        } else {
+
+            $countryName = DB::table('countries')->where('id', $countryId)->value('name');
+            if ($countryName) {
+                $uniqueCities = [$countryId => $countryName];
+            } else {
+                $uniqueCities = [];
+            }
+        }
+
+        return $uniqueCities;
+    }
     public function updateDetails(Request $request, $id)
     {
         $user = User::find($id);
@@ -73,12 +103,8 @@ class UserController extends Controller
         $validator = Validator::make($request->all(), [
             'first_name' => 'required|regex:/^\S*$/u',
             'last_name' => 'required|regex:/^\S*$/u',
-            'job_title' => 'required|regex:/^[a-zA-Z0-9]+(?: [a-zA-Z0-9]+)*$/u',
-            'company_name' => 'required|regex:/^[a-zA-Z0-9]+(?: [a-zA-Z0-9]+)*$/u',
             'phone' => 'required|regex:/^\S*$/u|min:8',
-            "countryCode" => 'required',
-            'country' => 'required',
-            'city' => 'required|string|max:191',
+            'city' => 'required',
         ]);
         if ($validator->fails()) {
             return redirect()->back()
@@ -89,11 +115,7 @@ class UserController extends Controller
         $dataUpdate = [
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
-            'job_title' => $request->job_title,
-            'company_name' => $request->company_name,
             'phone' => $request->phone,
-            "country_code" => $request->countryCode,
-            'country' => $request->country,
             'city' => $request->city,
         ];
 

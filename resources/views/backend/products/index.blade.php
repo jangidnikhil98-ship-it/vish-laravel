@@ -91,7 +91,7 @@
                                 <td>{{$data->sku}}</td>
                                 <td style="width: 20%">{{$data->material_type}}</td>
                                 <td>{{$data->stock_quantity}}</td>
-                                <td class="project-state" style="width: 10%">
+                                {{-- <td class="project-state" style="width: 10%">
                                     <select class="form-select form-select-lg  badge rounded-pill p-2 productStatus" name="productStatus" data-id="{{ $data->id }}"  maxlength="191">
                                         <option value="">Select Status</option>
                                         <option value="APPROVED" @if($data->status == 'APPROVED') selected @endif class="badge-success">APPROVED</option>
@@ -99,6 +99,19 @@
                                         <option value="VERIFIED" @if($data->status == 'VERIFIED') selected @endif class="badge-primary">VERIFIED</option>
                                         <option value="WAITING FOR APPROVAL" @if($data->status == 'WAITING FOR APPROVAL') selected @endif class="badge-info">WAITING FOR APPROVAL</option>
                                     </select>
+                                </td> --}}
+                                <td class="project-state" style="width: 10%">
+                                    @if($data->is_active == 1)
+                                    <a class="badge rounded-pill badge-success p-2 changeStatuss" 
+                                       data-id="{{ $data->id}}" data-table="users" data-status="0">
+                                       Active
+                                    </a>
+                                    @else
+                                    <a class="badge rounded-pill badge-danger p-2 changeStatuss" 
+                                       data-id="{{ $data->id}}" data-table="users" data-status="1">
+                                       Inactive
+                                    </a>
+                                    @endif
                                 </td>
                                 <td class="jsgrid-cell jsgrid-control-field jsgrid-align-center">
                                     <a class="btn btn-pill btn-info btn-air-info btn-air-info btn-sm"
@@ -133,93 +146,52 @@
       <div class="loader-section section-right"></div>
     </div>
   </div>
-
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-    $(document).ready(function() {
-        $(document).on('click','.verifyChange',function(){
-            let statusValue =$(this).attr('data-status');
-            let userID = $(this).closest('tr').find('.userID').data('userid');
-            let statuUpdate =0;
-            let that = $(this);
-            if(statusValue == 1){
-                statuUpdate =0;
-            }else{
-                statuUpdate =1;
-            }
-
-            $.ajax({
-                url: "{{ route('admin.update-verification-status') }}",
-                type: "POST",
-                data: {
-                    "userID":userID,
-                    "statusValue":statuUpdate
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                beforeSend: function() {
-                    $(".loderClass").show();
-                },
-                complete: function() {
-                    $(".loderClass").hide();
-                },
-                success: function(response) {
-                    if (response.status ==true) {
-                        if (statusValue == 1) {
-                            that.removeClass('badge-success').addClass('badge-danger').text('Unverified').attr('data-status', '0');
-                        } else {
-                            that.removeClass('badge-danger').addClass('badge-success').text('Verified').attr('data-status', '1');
-                        }
+$(document).ready(function() {
+    $(document).on('click', '.changeStatuss', function(e) {
+        e.preventDefault();
+        
+        var element = $(this);
+        var id = element.data('id');
+        var table = element.data('table');
+        var status = element.data('status');
+        var url = "{{ route('admin.products.changeStatus') }}"; // Defined URL here
+        
+        $.ajax({
+            url: url, // Using the defined route
+            type: "POST",
+            data: {
+                _token: "{{ csrf_token() }}",
+                id: id,
+                table: table,
+                status: status
+            },
+            success: function(response) {
+                if (response.success) {
+                    // Toggle the status and update the UI
+                    if (status == 1) {
+                        element.removeClass('badge-danger').addClass('badge-success');
+                        element.data('status', 0);
+                        element.text('Active');
+                    } else {
+                        element.removeClass('badge-success').addClass('badge-danger');
+                        element.data('status', 1);
+                        element.text('Inactive');
                     }
-                },
-                error: function(xhr) {
-                    console.error('An error occurred:', xhr);
+                    
+                    // Optional: Reload the page or specific section
+                    // location.reload();
+                } else {
+                    alert(response.message || 'Failed to update status.');
                 }
-            });
-        });
-
-        $('.productStatus').each(function () {
-                updateSelectBoxClass(this);
-        });
-
-
-        $(document).on('change', '.productStatus', function () {
-                var productId = $(this).data('id');
-                var status = $(this).val();
-
-                if(status !=''){
-                    updateSelectBoxClass(this);
-                    $.ajax({
-                        url: "{{ route('admin.products.changeStatus') }}",
-                        type: "POST",
-                        data: {
-                            _token: "{{ csrf_token() }}",
-                            id: productId,
-                            status: status
-                        },
-                        success: function (response) {
-                            if (response.success) {
-                                //alert(response.message);
-                            } else {
-                                alert('Failed to update status.');
-                            }
-                        },
-                        error: function () {
-                            alert('Something went wrong.');
-                        }
-                    });
-                }
-            });
-
-        function updateSelectBoxClass(selectBox) {
-            var selectedOption = $(selectBox).find('option:selected');
-            var selectedClass = selectedOption.attr('class');
-            $(selectBox).removeClass('badge-success badge-danger badge-primary badge-info');
-            if (selectedClass) {
-                $(selectBox).addClass(selectedClass);
+            },
+            error: function(xhr) {
+                alert('Error: ' + (xhr.responseJSON?.message || 'Something went wrong.'));
             }
-        }
+        });
     });
+});
 </script>
 
 

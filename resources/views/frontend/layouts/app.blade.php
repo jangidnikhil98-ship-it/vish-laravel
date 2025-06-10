@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Procure Circular Marketplace</title>
+    <title>Vishwakarma Gifts</title>
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{ asset('img/favicon.png') }}">
@@ -26,6 +26,7 @@
     <script src="{{ asset('js/frontend/owl.carousel.min.js') }}"></script>
     <script src="{{ asset('js/frontend/intlTelInput.min.js') }}"></script>
     <script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=99159612-aff5-4c96-ac67-15b4c0729191"></script>
+    
 
 </head>
 

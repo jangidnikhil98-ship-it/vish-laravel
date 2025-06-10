@@ -34,7 +34,8 @@
             </div>
             <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="700">
                 <div class="category-item">
-                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Wedding & Anniversary" class="img-fluid mb-2" />
+                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Wedding & Anniversary"
+                        class="img-fluid mb-2" />
                     <p>Wedding & Anniversary</p>
                 </div>
             </div>
@@ -302,10 +303,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -322,10 +323,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -338,10 +339,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -354,10 +355,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -370,10 +371,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -386,10 +387,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -402,10 +403,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -418,10 +419,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -743,10 +744,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -763,10 +764,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -779,10 +780,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -795,10 +796,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -811,10 +812,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -827,10 +828,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -843,10 +844,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -859,10 +860,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -885,10 +886,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -905,10 +906,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -921,10 +922,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -937,10 +938,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -953,10 +954,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -969,10 +970,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -985,10 +986,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -1001,10 +1002,10 @@
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}" class="default-img"
-                        alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}" class="hover-img"
-                        alt="Wooden Frame Hover">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
+                        class="default-img" alt="Wooden Frame">
+                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
+                        class="hover-img" alt="Wooden Frame Hover">
                 </div>
                 <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
                 <p class="price">
@@ -1057,120 +1058,87 @@
         </div>
     </div>
 </section>
-
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="assets/js/bootstrap.bundle.min.js"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="assets/js/owl.carousel.min.js"></script>
-
 <script>
-    AOS.init();
-</script>
+    // Wait for the document to be fully loaded
+    $(document).ready(function() {
+        AOS.init();
+        
+        $('.owl-carousel5').owlCarousel({
+            loop:true,
+            margin:10,
+            nav:true,
+            responsive:{
+                0:{ items:1 },
+                600:{ items:3 },
+                1000:{ items:4 }
+            }
+        });
+        
+        $('.owl-carousel2').owlCarousel({
+            loop:true,
+            margin:10,
+            nav:true,
+            responsive:{
+                0:{ items:1 },
+                600:{ items:3 },
+                1000:{ items:3 }
+            }
+        });
+        
+        $('.owl-carousel').owlCarousel({
+            loop:true,
+            margin:10,
+            nav:true,
+            responsive:{
+                0:{ items:1 },
+                600:{ items:3 },
+                1000:{ items:1 }
+            }
+        });
+        
+        // Menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function () {
+            document.getElementById('nav').classList.toggle('show');
+        });
+    });
 
-
-<script>
+    // Typewriter effect (can stay outside as it uses DOMContentLoaded)
     const text = "Choose Perfect\nGifts From Us";
-  const target = document.querySelector(".typewriter-text");
-  let index = 0;
-  let isDeleting = false;
+    const target = document.querySelector(".typewriter-text");
+    let index = 0;
+    let isDeleting = false;
 
-  function typeWriter() {
-    if (!isDeleting) {
-      // Typing mode
-      const char = text.charAt(index);
-      target.innerHTML += char === "\n" ? "<br>" : char;
-      index++;
+    function typeWriter() {
+        if (!isDeleting) {
+            const char = text.charAt(index);
+            target.innerHTML += char === "\n" ? "<br>" : char;
+            index++;
 
-      if (index <= text.length) {
-        setTimeout(typeWriter, 80);
-      } else {
-        // Pause before deleting
-        setTimeout(() => {
-          isDeleting = true;
-          typeWriter();
-        }, 1500);
-      }
-
-    } else {
-      // Deleting mode
-      const currentText = target.innerText;
-      target.innerHTML = currentText.slice(0, -1).replace("\n", "<br>");
-      
-      if (index > 0) {
-        index--;
-        setTimeout(typeWriter, 50);
-      } else {
-        // Restart typing
-        isDeleting = false;
-        setTimeout(typeWriter, 500);
-      }
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', typeWriter);
-</script>
-<script>
-    $('.owl-carousel5').owlCarousel({
-    loop:true,
-    margin:10,
-    nav:true,
-    responsive:{
-        0:{
-            items:1
-        },
-        600:{
-            items:3
-        },
-        1000:{
-            items:4
+            if (index <= text.length) {
+                setTimeout(typeWriter, 80);
+            } else {
+                setTimeout(() => {
+                    isDeleting = true;
+                    typeWriter();
+                }, 1500);
+            }
+        } else {
+            const currentText = target.innerText;
+            target.innerHTML = currentText.slice(0, -1).replace("\n", "<br>");
+            
+            if (index > 0) {
+                index--;
+                setTimeout(typeWriter, 50);
+            } else {
+                isDeleting = false;
+                setTimeout(typeWriter, 500);
+            }
         }
     }
-})
-</script>
 
-<script>
-    $('.owl-carousel2').owlCarousel({
-    loop:true,
-    margin:10,
-    nav:true,
-    responsive:{
-    0:{
-    items:1
-    },
-    600:{
-    items:3
-    },
-    1000:{
-    items:3
-    }
-    }
-    })
+    window.addEventListener('DOMContentLoaded', typeWriter);
 </script>
-<script>
-    $('.owl-carousel').owlCarousel({
-    loop:true,
-    margin:10,
-    nav:true,
-    responsive:{
-    0:{
-    items:1
-    },
-    600:{
-    items:3
-    },
-    1000:{
-    items:1
-    }
-    }
-    })
-</script>
-
-
-<script>
-    document.getElementById('menu-toggle').addEventListener('click', function () {
-    document.getElementById('nav').classList.toggle('show');
-  });
-</script>
-
 @endsection
