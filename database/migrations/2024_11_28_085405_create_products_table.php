@@ -22,6 +22,7 @@ return new class extends Migration
             $table->integer('discount')->default(0)->comment('%');
             $table->integer('width')->nullable();
             $table->string('height')->nullable();
+            $table->integer('stock_quantity')->nullable();
             $table->enum('status', ['active', 'inactive'])->default('inactive');
             $table->softDeletes();
             $table->timestamps();

@@ -49,6 +49,10 @@ Route::group(["middleware" => ["auth", "role:admin"]], function () {
         Route::post('/change-status', [ProductsController::class, 'changeStatus'])->name('products.changeStatus');
         Route::get('/view/{id}', [ProductsController::class, 'view'])->name('products.view');
         Route::get('/delete/{id}', [ProductsController::class, 'deleteProduct'])->name('products.delete');
+        Route::get('/edit/{id}', [ProductsController::class, 'editProduct'])->name('products.editProduct');
+        Route::get('/add-Product', [ProductsController::class, 'addProduct'])->name('products.addProduct');
+        Route::post('/product-update/{id}', [ProductsController::class, 'update'])->name('products.update');
+        Route::post('/product-store', [ProductsController::class, 'store'])->name('products.store');
     });
 
     //===================orders Routes================================

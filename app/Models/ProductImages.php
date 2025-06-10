@@ -12,6 +12,7 @@ class ProductImages extends Model
     protected $fillable = [
         'product_id',
         'image_url',
+        'image_type',
     ];
     protected $hidden = [];
     protected $casts = [];

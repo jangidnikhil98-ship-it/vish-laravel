@@ -65,6 +65,12 @@
                             </div>
                             {{ html()->form()->close() }}
                         </div>
+                        <div class="col-md-6">
+                            <div class="card-tools">
+                                <a class="btn btn-pill btn-success btn-air-success btn-air-success create-btn"
+                                    href="{{ route('admin.products.addProduct') }}">Add Product</a>
+                            </div>
+                        </div>
                     </div>
 
 
@@ -76,8 +82,10 @@
                                 <th scope="col">S.No</th>
                                 <th scope="col">Product Name</th>
                                 <th scope="col">SKU</th>
-                                <th scope="col">Material Type</th>
+                                <th scope="col">price</th>
+                                <th scope="col">discount</th>
                                 <th scope="col">Stock Quantity</th>
+                                <th scope="col">Image</th>
                                 <th scope="col">Status</th>
                                 <th scope="col">Actions</th>
                             </tr>
@@ -87,29 +95,31 @@
                             @foreach($productsList as $key => $data)
                             <tr class="border-bottom-secondary jsgrid ">
                                 <th scope="row">{{$key+1}}</th>
-                                <td class="userID" data-userID="{{$data->id}}" style="width: 20%">{{$data->product_name}}</td>
-                                <td>{{$data->sku}}</td>
-                                <td style="width: 20%">{{$data->material_type}}</td>
-                                <td>{{$data->stock_quantity}}</td>
-                                {{-- <td class="project-state" style="width: 10%">
-                                    <select class="form-select form-select-lg  badge rounded-pill p-2 productStatus" name="productStatus" data-id="{{ $data->id }}"  maxlength="191">
-                                        <option value="">Select Status</option>
-                                        <option value="APPROVED" @if($data->status == 'APPROVED') selected @endif class="badge-success">APPROVED</option>
-                                        <option value="DECLINED" @if($data->status == 'DECLINED') selected @endif class="badge-danger">DECLINED</option>
-                                        <option value="VERIFIED" @if($data->status == 'VERIFIED') selected @endif class="badge-primary">VERIFIED</option>
-                                        <option value="WAITING FOR APPROVAL" @if($data->status == 'WAITING FOR APPROVAL') selected @endif class="badge-info">WAITING FOR APPROVAL</option>
-                                    </select>
-                                </td> --}}
-                                <td class="project-state" style="width: 10%">
+                                <td class="userID" data-userID="{{$data->id}}" style="width: 10%">
+                                    {{$data->product_name}}</td>
+                                <td  style="width: 10%" >{{$data->sku}}</td>
+                                <td style="width: 10%">{{$data->price}}</td>
+                                <td>{{$data->discount}}</td>
+                                <td style="width: 10%">{{$data->stock_quantity}}</td>
+                                <td style="width: 10%">
+                                    @if($data->mainImage) {{-- Check if main image exists --}}
+                                    <img src="{{ asset('storage/' . $data->mainImage->image_url) }}"
+                                        alt="{{ $data->product_name }}" width="100" height="100"
+                                        style="object-fit: cover;">
+                                    @else
+                                    <span class="text-muted">No Image</span>
+                                    @endif
+                                </td>
+                                <td class="project-state" style="width: 5%">
                                     @if($data->is_active == 1)
-                                    <a class="badge rounded-pill badge-success p-2 changeStatuss" 
-                                       data-id="{{ $data->id}}" data-table="users" data-status="0">
-                                       Active
+                                    <a class="badge rounded-pill badge-success p-2 changeStatuss"
+                                        data-id="{{ $data->id}}" data-table="users" data-status="0">
+                                        Active
                                     </a>
                                     @else
-                                    <a class="badge rounded-pill badge-danger p-2 changeStatuss" 
-                                       data-id="{{ $data->id}}" data-table="users" data-status="1">
-                                       Inactive
+                                    <a class="badge rounded-pill badge-danger p-2 changeStatuss"
+                                        data-id="{{ $data->id}}" data-table="users" data-status="1">
+                                        Inactive
                                     </a>
                                     @endif
                                 </td>
@@ -117,7 +127,7 @@
                                     <a class="btn btn-pill btn-info btn-air-info btn-air-info btn-sm"
                                         href="{{ route('admin.products.view', $data->id) }}">View</a>
                                     <a class="btn btn-pill btn-secondary btn-air-secondary btn-air-secondary btn-sm"
-                                        href="javascript:void(0)">Edit</a>
+                                        href="{{ route('admin.products.editProduct', $data->id) }}">Edit</a>
                                     <a class="btn btn-pill btn-danger btn-air-danger btn-sm delete-btn deleteRecord"
                                         data-id="{{ $data->id }}"
                                         href="{{route('admin.products.delete',$data->id)}}">Delete</a>
@@ -141,14 +151,14 @@
 </div>
 <div class="loaded loderClass" style="display:none">
     <div id="loader-wrapper" style="visibility: visible;">
-      <div id="loader"></div>
-      <div class="loader-section section-left"></div>
-      <div class="loader-section section-right"></div>
+        <div id="loader"></div>
+        <div class="loader-section section-left"></div>
+        <div class="loader-section section-right"></div>
     </div>
-  </div>
+</div>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-$(document).ready(function() {
+    $(document).ready(function() {
     $(document).on('click', '.changeStatuss', function(e) {
         e.preventDefault();
         

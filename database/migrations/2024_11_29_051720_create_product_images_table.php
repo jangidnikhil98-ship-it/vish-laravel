@@ -15,9 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('product_id')->nullable();
             $table->string('image_url')->nullable();
-
+            $table->tinyInteger('image_type')->default(1)->comment("1 - main image, 2 - additional image");
             $table->timestamps();
-
             $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
         });
     }

@@ -27,7 +27,7 @@
                         </div>
                     </li>
 
-                    <li class="sidebar-list"><i class="fa fa-thumb-tack"></i><a
+                    <li class="sidebar-list"><a
                             class="sidebar-link sidebar-title link-nav {{ request()->routeIs('admin.dashboard') ? 'active-menu' : '' }}"
                             href="{{route('admin.dashboard')}}">
                             <svg class="stroke-icon">
@@ -41,7 +41,7 @@
                         </a>
                     </li>
 
-                    <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
+                    <li class="sidebar-list">
                         <a class="sidebar-link sidebar-title link-nav {{ request()->is('admin/user*') ? 'active-menu' : '' }}"
                             href="{{route('admin.user.index')}}">
                             <svg class="stroke-icon">
@@ -54,7 +54,7 @@
                         </a>
                     </li>
 
-                    <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
+                    <li class="sidebar-list">
                         <a class="sidebar-link sidebar-title link-nav {{ request()->is('admin/products*') ? 'active-menu' : '' }}"
                             href="{{route('admin.products.index')}}">
                             <svg class="stroke-icon">
@@ -67,7 +67,7 @@
                         </a>
                     </li>
 
-                    <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
+                    <li class="sidebar-list">
                         <a class="sidebar-link sidebar-title link-nav {{ request()->is('admin/orders*') ? 'active-menu' : '' }}"
                             href="{{route('admin.orders.index')}}">
                             <svg class="stroke-icon">
@@ -80,7 +80,7 @@
                         </a>
                     </li>
 
-                    <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
+                    <li class="sidebar-list">
                         <a class="sidebar-link sidebar-title link-nav {{ request()->is('admin/transaction*') ? 'active-menu' : '' }}"
                             href="{{route('admin.transactions.index')}}">
                             <svg class="stroke-icon">
@@ -93,7 +93,7 @@
                         </a>
                     </li>
 
-                    <li class="sidebar-list"><i class="fa fa-thumb-tack"></i>
+                    <li class="sidebar-list">
                         <a class="sidebar-link sidebar-title link-nav {{ request()->is('admin/news*') ? 'active-menu' : '' }}"
                             href="{{route('admin.news.index')}}">
                             <svg class="stroke-icon">

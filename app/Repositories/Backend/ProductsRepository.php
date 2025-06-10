@@ -32,10 +32,10 @@ class ProductsRepository extends BaseRepository
     public function getActivePaginated($paged, $sort = 'DESC', $keyword = null): LengthAwarePaginator
     {
         return $this->model
+            ->with('mainImage')
             ->where(function ($q) use ($keyword) {
                 $q->where('product_name', 'LIKE', '%' . $keyword . '%');
                 $q->orWhere('sku', 'LIKE', '%' . $keyword . '%');
-                $q->orWhere('material_type', 'LIKE', '%' . $keyword . '%');
             })
             ->orderBy('id', $sort)
             ->paginate($paged);
