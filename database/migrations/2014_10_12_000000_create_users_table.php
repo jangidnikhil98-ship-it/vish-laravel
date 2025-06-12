@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('profile_img',255)->nullable();
             $table->string('phone', 15)->nullable();
             $table->unsignedTinyInteger('is_active')->default(1);
+            $table->unsignedTinyInteger('is_email_verify')->default(1);
             $table->timestamp('last_login_at')->nullable();
             $table->rememberToken();
             $table->softDeletes();

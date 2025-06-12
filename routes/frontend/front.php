@@ -3,8 +3,6 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\Auth\LoginController;
-use App\Http\Controllers\Frontend\ProductDetailController;
-use App\Http\Controllers\Frontend\UserController;
 use App\Http\Controllers\Frontend\Auth\RegisterController;
 use App\Http\Controllers\Frontend\Auth\ForgotPasswordController;
 use App\Http\Controllers\Frontend\supplierController;
@@ -16,10 +14,7 @@ use App\Http\Controllers\Frontend\Supplier\SupplierCircularMarketPlaceController
 use App\Http\Controllers\Frontend\Buyer\BuyerCircularMarketPlaceController;
 use App\Http\Controllers\Frontend\Buyer\BuyerDashboardController;
 use App\Http\Controllers\Frontend\Buyer\BuyerOrderManagementController;
-use App\Http\Controllers\Frontend\Buyer\BuyerBasketController;
 use App\Http\Controllers\Frontend\PaymentController;
-use App\Http\Controllers\Frontend\BookDemoController;
-use App\Http\Controllers\Frontend\SubscriptionController;
 use App\Http\Controllers\Frontend\StripeWebhooksController;
 use App\Http\Controllers\Frontend\Buyer\BuyerRequestManagementController;
 use App\Http\Controllers\Frontend\Supplier\SupplierRequestManagementController;
@@ -49,22 +44,15 @@ Route::post('/login-check', [LoginController::class, 'loginCheck'])->name('auth.
 Route::get('/logout', [LoginController::class, 'logout'])->name('auth.logout');
 
 
-Route::get('/search', [ProductDetailController::class, 'searchPage'])->name('search');
-
-
 Route::get('/contact-us', [PageController::class, 'contactUs'])->name('page.contactUs');
-Route::get('/book-demo', [BookDemoController::class, 'index'])->name('demo.index');
-Route::post('/create-book-demo', [BookDemoController::class, 'createDemo'])->name('demo.createDemo');
-Route::post('/contact-us', [PageController::class, 'submitEnquiry'])->name('page.submitEnquiry');
-Route::get('/product-details', [PageController::class, 'productDetailWithoutLogin'])->name('page.productDetailWithoutLogin');
-Route::get('/plans-details', [PageController::class, 'plansDetails'])->name('page.plansDetails');
-
-Route::post('/search-history', [UserController::class, 'searchHistory'])->name('user.searchHistory');
-Route::post('/search-data', [UserController::class, 'searchData'])->name('user.searchData');
-Route::post('/clear-search-history', [UserController::class, 'clearSearchHistory'])->name('user.clearSearchHistory');
-Route::post('/favorite-product', [UserController::class, 'favoriteProduct'])->name('user.favoriteProduct');
-
-Route::get('/search-suggestions', [UserController::class, 'getSuggestions'])->name('user.searchSuggestions');
+Route::get('/about-us', [PageController::class, 'aboutUs'])->name('page.aboutUs');
+Route::get('/shipping-policy', [PageController::class, 'shippingPolicy'])->name('page.shippingPolicy');
+Route::get('/terms-and-service', [PageController::class, 'termsAndService'])->name('page.termsAndService');
+Route::get('/returns-Policy', [PageController::class, 'returnsPolicy'])->name('page.returnsPolicy');
+Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('page.privacyPolicy');
+Route::get('/blogs', [PageController::class, 'blogsPage'])->name('page.blogsPage');
+Route::get('/inner-blog', [PageController::class, 'innerBlog'])->name('page.innerBlog');
+Route::get('/dashboard', [PageController::class, 'dashboard'])->name('page.dashboard');
 
 Route::get('/fetch-products', [HomeController::class, 'fetchProducts'])->name('user.fetchProducts');
 Route::get('/circular-freemium', [PageController::class, 'circularMarketplace'])->name('page.circularMarketplace');
@@ -87,7 +75,6 @@ Route::get('/get-latlong', function (Request $request) {
 
 // Buyer Routes
 Route::group(["prefix" => "buyer", "middleware" => ["auth", "role:buyer"]], function () {
-    Route::get('/home', [UserController::class, 'buyerHome'])->name('buyer.home');
     Route::get('/circular-market-place', [BuyerCircularMarketPlaceController::class, 'circularMarketPlace'])->name('buyer.circularMarketPlace');
     Route::get('/order-management', [BuyerOrderManagementController::class, 'orderManagement'])->name('buyer.orderManagement');
     Route::post('/order-management-data', [BuyerOrderManagementController::class, 'orderManagementData'])->name('buyer.orderManagementData');
@@ -102,28 +89,6 @@ Route::group(["prefix" => "buyer", "middleware" => ["auth", "role:buyer"]], func
     Route::get('/dashboard', [BuyerDashboardController::class, 'dashboard'])->name('buyer.dashboard');
     Route::get('/product-detail', [BuyerDashboardController::class, 'buyerProductDetails'])->name('buyer.buyerProductDetails');
     Route::get('/contact-us', [PageController::class, 'buyerContactUs'])->name('page.buyerContactUs');
-    Route::delete('/basket', [BuyerBasketController::class, 'destroy'])->name('basket.destroy');
-    Route::post('/add-to-basket', [BuyerBasketController::class, 'addToBasket'])->name('basket.addToBasket');
-    Route::post('/update-basket', [BuyerBasketController::class, 'updateBasket'])->name('basket.updateBasket');
-    Route::post('/remove-basket-item', [BuyerBasketController::class, 'removeBasketItem'])->name('basket.removeBasketItem');
-    Route::get('/basket-detail', [BuyerBasketController::class, 'basketDetail'])->name('basket.basketDetail');
-    Route::get('/basket-detail-buy-now', [BuyerBasketController::class, 'basketDetail'])->name('basket.basketDetailBuyNow');
-    Route::get('/basket-detail-sample-order-now', [BuyerBasketController::class, 'basketDetail'])->name('basket.basketDetailSampleOrderNow');
-    Route::post('/add-address', [BuyerBasketController::class, 'addAddress'])->name('basket.addAddress');
-    Route::post('/add-billing-address', [BuyerBasketController::class, 'addBillingAddress'])->name('basket.addBillingAddress');
-    Route::post('/delete-address', [BuyerBasketController::class, 'deleteAddress'])->name('basket.deleteAddress');
-    Route::post('/delete-billing-address', [BuyerBasketController::class, 'deleteBillingAddress'])->name('basket.deleteBillingAddress');
-    Route::post('/update-address', [BuyerBasketController::class, 'updateAddress'])->name('basket.updateAddress');
-    Route::post('/update-billing-address', [BuyerBasketController::class, 'updateBillingAddress'])->name('basket.updateBillingAddress');
-    Route::post('/update-basket-address', [BuyerBasketController::class, 'updateBasketAddress'])->name('basket.updateBasketAddress');
-    Route::get('/favourites', [UserController::class, 'favourites'])->name('user.favourites');
-    Route::post('/favourite-product-delete', [UserController::class, 'favouriteProductDelete'])->name('user.favouriteProductDelete');
-    Route::get('/profile', [UserController::class, 'profile'])->name('buyer.profile');
-    Route::post('/profile/update/', [UserController::class, 'updateBuyerProfileUpdate'])->name('buyer.profileUpdate');
-    Route::post('/profile/password-update/', [UserController::class, 'updateBuyerPasswordUpdate'])->name('buyer.profilePasswordUpdate');
-    Route::post('/profile/company-update/', [UserController::class, 'updateBuyerCompanyUpdate'])->name('buyer.companyUpdate');
-    Route::post('/profile/billing-update/', [UserController::class, 'updateBuyerBillingUpdate'])->name('buyer.billingUpdate');
-    Route::get('/subscription', [SubscriptionController::class, 'paymentPage'])->name('buyer.paymentPage');
     Route::get('/request-to-marketplace', [BuyerRequestManagementController::class, 'requestManagement'])->name('buyer.requestManagement');
 
     Route::get('/create-request-to-marketplace', [BuyerRequestManagementController::class, 'createRequest'])->name('buyer.createRequest');
@@ -134,7 +99,6 @@ Route::group(["prefix" => "buyer", "middleware" => ["auth", "role:buyer"]], func
     Route::post('/billing-address',[BuyerRequestManagementController::class,'billingAddress'])->name('buyer.billingAddress');
 
     Route::post('/marketplace-request-data', [BuyerRequestManagementController::class, 'marketplaceRequestData'])->name('buyer.marketplaceRequestData');
-    Route::post('/make-payment', [SubscriptionController::class, 'makePayment'])->name('buyer.makepayment');
 
     Route::get('/marketplace-request-detail', [BuyerRequestManagementController::class, 'marketplaceRequestDetail'])->name('buyer.marketplaceRequestDetail');
     Route::get('/marketplace-request-detail-offer', [BuyerRequestManagementController::class, 'marketplaceRequestDetailOffer'])->name('buyer.marketplaceRequestDetailOffer');
@@ -160,7 +124,6 @@ Route::group(["prefix" => "buyer", "middleware" => ["auth", "role:buyer"]], func
 
 // Supplier Routes
 Route::group(["prefix" => "supplier", "middleware" => ["auth", "role:supplier"]], function () {
-    Route::get('/home', [UserController::class, 'supplierHome'])->name('supplier.home');
     Route::get('/circular-market-place', [SupplierCircularMarketPlaceController::class, 'circularMarketPlace'])->name('supplier.circularMarketPlace');
     Route::post('/circular-market-place-data', [SupplierCircularMarketPlaceController::class, 'circularMarketPlaceData'])->name('supplier.circularMarketPlaceData');
     Route::get('/circular-market-place-product-details', [SupplierCircularMarketPlaceController::class, 'productDetails'])->name('supplier.productDetails');
@@ -204,19 +167,6 @@ Route::group(["prefix" => "supplier", "middleware" => ["auth", "role:supplier"]]
     Route::delete('/delete-product-images', [ManageStocklistController::class, 'deleteProductImage'])->name('supplier.deleteProductImage');
     Route::delete('/media/delete', [ManageStocklistController::class, 'mediaDestroy'])->name('supplier.mediaDestroy');
 
-
-    Route::get('/subscription', [SubscriptionController::class, 'paymentPage'])->name('supplier.paymentPage');
-    Route::post('/make-payment', [SubscriptionController::class, 'makePayment'])->name('supplier.makepayment');
-
-
-    Route::get('profile', [UserController::class, 'profile'])->name('supplier.profile');
-
-    Route::post('/profile/update/', [UserController::class, 'updateBuyerProfileUpdate'])->name('supplier.profileUpdate');
-    Route::post('/profile/password-update/', [UserController::class, 'updateBuyerPasswordUpdate'])->name('supplier.profilePasswordUpdate');
-    Route::post('/profile/company-update/', [UserController::class, 'updateBuyerCompanyUpdate'])->name('supplier.companyUpdate');
-    Route::post('/profile/billing-update/', [UserController::class, 'updateBuyerBillingUpdate'])->name('supplier.billingUpdate');
-
-
     Route::get('/marketplace-requests', [SupplierRequestManagementController::class, 'marketplaceRequests'])->name('supplier.marketplaceRequests');
     Route::post('/marketplace-requests-data', [SupplierRequestManagementController::class, 'marketplaceRequestsData'])->name('supplier.marketplaceRequestsData');
 
@@ -247,23 +197,12 @@ Route::post('/select-card', [PaymentController::class, 'selectCard'])->name('sel
 Route::get('payment-cancelled', [PaymentController::class, 'failedForProduct']);
 Route::get('buyer/thank-you', [PaymentController::class, 'thankYouPage'])->name('thankYouPage');
 Route::get('buyer/thank-you-buyer', [PaymentController::class, 'thankYouPageBuyer'])->name('thankYouPageBuyer');
-Route::get('success', [SubscriptionController::class, 'success']);
 Route::post('stripe/webhook', [StripeWebhooksController::class, 'handleWebhook']);
 
 Route::get('/registration', [RegisterController::class, 'registration'])->name('auth.registration');
 Route::post('/registration-create', [RegisterController::class, 'create'])->name('auth.create');
 Route::get('/account-verify/{token}', [RegisterController::class, 'accountVerify'])->name('auth.accountVerify');
-Route::get('/cities-by-country/{countryId}', [RegisterController::class, 'getCitiesByCountry']);
-Route::get('/regions-by-country/{countryId}', [RegisterController::class, 'getRegionsByCountry']);
-
-
-
 Route::get('/forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('auth.showLinkRequestForm');
 Route::post('/forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('auth.forgetpasswords.post');
 Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('auth.passwords.get');
 Route::post('/reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('auth.resetpasswords.post');
-
-Route::get('/callback', [InvoicesController::class, 'handleCallback'])->name('xero.handleCallback');
-
-
-Route::get('/xero/organizations', [InvoicesController::class, 'getOrganizations']);

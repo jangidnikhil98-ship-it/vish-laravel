@@ -6,26 +6,14 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use App\Services\XeroService;
-use Illuminate\Support\Facades\Cookie;
-use App\Models\TemporaryBasket;
-use App\Models\Basket;
-use App\Models\Address;
 
 class LoginController extends Controller
 {
-    protected $xeroService;
-
-    public function __construct(XeroService $xeroService)
-    {
-        $this->xeroService = $xeroService;
-    }
-
     public function loginForm()
     {
         return view('frontend.auth.loginForm');
     }
-    public function loginCheck(Request $request, XeroService $xeroService)
+    public function loginCheck(Request $request)
     {
         // Validate request data
         $validator = Validator::make($request->all(), [
@@ -55,90 +43,20 @@ class LoginController extends Controller
                 ], 404);
             }
             $user->update(['last_login_at' => now()]);
-            // if (empty(Auth::user()->xero_contact_id)) {
-            //     try {
-            //         if (Auth::user()->role === 'both' || Auth::user()->role === 'supplier') {
-            //             $contactData = [
-            //                 'Contacts' => [
-            //                     [
-            //                         'Name' => Auth::user()->first_name . ' ' . Auth::user()->last_name,
-            //                         'EmailAddress' => Auth::user()->email,
-            //                     ]
-            //                 ]
-            //             ];
-            //         } elseif (Auth::user()->role === 'buyer')
-            //             $contactData = [
-            //                 'Contacts' => [
-            //                     [
-            //                         'Name' => Auth::user()->first_name . ' ' . Auth::user()->last_name,
-            //                         'EmailAddress' => Auth::user()->email,
-            //                         'IsCustomer' => true,
-            //                     ]
-            //                 ]
-            //             ];
-            //         $newContact = $xeroService->createContact($contactData);
-            //         if (null !== $newContact->getContacts()[0]->getContactId()) {
-            //             $contactId = $newContact->getContacts()[0]->getContactId();
-            //             $user = Auth::user();
-            //             $user->xero_contact_id = $contactId;
-            //             $user->save();
-            //         }
-            //     } catch (\Exception $e) {
-            //         return response()->json([
-            //             'success' => false,
-            //             'message' => 'Error syncing with Xero: ' . $e->getMessage()
-            //         ], 500);
-            //     }
-            // }
 
-            $guest_id = Cookie::get('guest_id');
-            if ($guest_id) {
-                $guestItems = TemporaryBasket::where('guest_id', $guest_id)->get();
-                if ($guestItems && $guestItems->isNotEmpty() && Auth::check()) {
-                $userDefaultAddress = Address::where('user_id', Auth::user()->id)
-                ->where('is_primary', '1')
-                ->first();
-
-                foreach ($guestItems as $item) {
-                Basket::create([
-                    'user_id' => Auth::user()->id,
-                    'product_id' => $item->product_id,
-                    'quantity' => $item->quantity,
-                    'amount' => $item->amount,
-                    'trade_amount' => $item->trade_amount,
-                    'product_mode' => 'buy_now',
-                    'address_id' => $userDefaultAddress['id'] ?? null,
-                ]);
-                    $item->delete();
-                     
-                }
-            }
+            return response()->json([
+                'success' => true,
+                'redirect' => route('frontend.supplier.home'),
+            ]);
         }
 
-
-            session()->flash('loginScucessMessage', "Login successful!");
-            if ($user->role === 'buyer') {
-                return response()->json([
-                    'success' => true,
-                    'redirect' => route('frontend.buyer.home'),
-                ]);
-            } else if ($user->role === 'supplier') {
-                return response()->json([
-                    'success' => true,
-                    'redirect' => route('frontend.supplier.home'),
-                ]);
-            } else if ($user->role === 'both') {
-                return response()->json([
-                    'success' => true,
-                    'redirect' => route('frontend.supplier.home'),
-                ]);
-            }
-        }
+        // If authentication fails
         return response()->json([
             'success' => false,
             'message' => 'Invalid credentials, please try again.'
         ], 401);
     }
+
 
     public function logout()
     {

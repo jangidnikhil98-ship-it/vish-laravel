@@ -19,15 +19,9 @@ class StoreRegistrationRequest extends FormRequest
     public function rules()
     {
         return [
-            'firstName' => ['required', 'string'],
-            'lastName' => ['required', 'string'],
-            'jobTitle' => ['required', 'string'],
-            'companyName' => ['required', 'string'],
-            'phone' => ['required'],
-            'countryId' => ['required'],
-            'city' => ['required', 'string'],
-            'password' => ['required', 'string'],
-            'countryId' => ['required', 'string'],
+            'first_name' => ['required'],
+            'last_name' => ['required'],
+            'password' => ['required'],
             'email' => ['required']
 
         ];

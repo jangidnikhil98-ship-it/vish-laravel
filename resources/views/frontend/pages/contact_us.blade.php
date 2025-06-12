@@ -1,373 +1,160 @@
 @extends('frontend.layouts.app')
 @section('content')
-<div class="container contact-wrapper">
-  <div class="row g-5">
-    <!-- Info Boxes -->
-    <div class="col-lg-6">
-      <div class="row g-4">
-        <div class="col-6">
-          <div class="box">
-            <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
-            <h4>Office Address</h4>
-            <p>25/B Milford Elm Drive Road,<br>New York, USA</p>
-          </div>
-        </div>
-        <div class="col-6">
-          <div class="box">
-            <div class="icon-circle"><i class="fas fa-headset"></i></div>
-            <h4>Call Us</h4>
-            <p>+2 123 4565 788<br>+2 123 4565 789</p>
-          </div>
-        </div>
-        <div class="col-6">
-          <div class="box">
-            <div class="icon-circle"><i class="fas fa-envelope"></i></div>
-            <h4>Email Us</h4>
-            <p>info@example.com<br>support</p>
-          </div>
-        </div>
-        <div class="col-6">
-          <div class="box">
-            <div class="icon-circle"><i class="fas fa-clock"></i></div>
-            <h4>Open Time</h4>
-            <p>Mon - Sat (10AM - 05PM)<br>Sunday - <span class="closed">Closed</span></p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Contact Form -->
-    <div class="col-lg-6 contact-form">
-      <h2>Get In Touch</h2>
-      <p>It is a long established fact that a reader will be distracted by the readable content of a page...</p>
-      <form>
-        <div class="row mb-3">
-          <div class="col-md-6">
-            <input type="text" class="form-control" placeholder="Your Name">
-          </div>
-          <div class="col-md-6">
-            <input type="email" class="form-control" placeholder="Your Email">
-          </div>
-        </div>
-        <div class="mb-3">
-          <input type="text" class="form-control" placeholder="Your Subject">
-        </div>
-        <div class="mb-3">
-          <textarea class="form-control" rows="5" placeholder="Write Your Message"></textarea>
-        </div>
-        <button type="submit" class="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
-      </form>
-    </div>
-  </div>
-</div>
-
-<div class="loaded loderClass" style="display:none">
-  <div id="loader-wrapper" style="visibility: visible;">
-    <div id="loader"></div>
-    <div class="loader-section section-left"></div>
-    <div class="loader-section section-right"></div>
-  </div>
-</div>
-
-
-
-
-
-<script src="https://maps.googleapis.com/maps/api/js?key=<?php echo env('GOOGLE_MAP_API_KEY') ?>" defer></script>
-<script>
-  $(document).ready(function () {
-    $('.accordion-header').on('click', function () {
-        const parentItem = $(this).closest('.accordion-item');
-
-        // If the clicked item already has the class, remove it
-        if (parentItem.hasClass('active-line')) {
-            parentItem.removeClass('active-line');
-        } else {
-            // Otherwise, remove the class from all items and add it to the clicked one
-            $('.accordion-item').removeClass('active-line');
-            parentItem.addClass('active-line');
-        }
-    });
-});
-
-
-
-
-  document.querySelectorAll('.accordion-header').forEach(button => {
-    button.addEventListener('click', () => {
-        const accordionContent = button.nextElementSibling;
-
-        button.classList.toggle('active');
-
-        if (button.classList.contains('active')) {
-            accordionContent.style.maxHeight = accordionContent.scrollHeight + "px";
-        } else {
-            accordionContent.style.maxHeight = 0;
-        }
-    });
-});
-</script>
-
-
-
-<script>
-  // Trigger file input when paperclip is clicked
-function triggerFileInput() {
-    document.getElementById('fileInput').click();
-}
-
-// Handle file input change
-document.getElementById('fileInput').addEventListener('change', function (event) {
-    const file = event.target.files[0]; // Get the selected file
-
-    if (file) {
-        // Display file name
-        document.getElementById('fileName').textContent = `Selected File: ${file.name}`;
-
-        // Display image preview if the file is an image
-        if (file.type.startsWith('image/')) {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const imagePreview = document.getElementById('imagePreview');
-                imagePreview.src = e.target.result;
-                imagePreview.style.display = 'block';
-            };
-            reader.readAsDataURL(file);
-        } else {
-            document.getElementById('imagePreview').style.display = 'none';
-        }
-    } else {
-        // Clear preview if no file is selected
-        document.getElementById('fileName').textContent = '';
-        document.getElementById('imagePreview').style.display = 'none';
+<style>
+    /* Contact Us specific styles */
+    .contact-hero {
+        background: #feedf7;
+        padding: 80px 0;
+        text-align: center;
     }
-});
 
-
-  $("#contactForm").validate({
-    rules: {
-        first_name: {
-            required: true,
-            minlength: 2
-        },
-        last_name: {
-            required: true,
-            minlength: 2
-        },
-        email: {
-            required: true,
-            email: true
-        },
-        phone: {
-            required: false,
-            minlength: 8,
-            maxlength: 16,
-            digits: true
-        },
-        reason_for_contact: {
-            required: true
-        },
-        message: {
-            required: true,
-            minlength: 10
-        },
-        image: {
-          required: false,
-          extension: "jpg|jpeg|png|pdf", // Allowed file extensions
-          filesize: 5 * 1024 * 1024 // Max file size: 5MB
-        }
-    },
-    messages: {
-        first_name: {
-            required: "Please enter your first name.",
-            minlength: "Your first name must be at least 2 characters long."
-        },
-        last_name: {
-            required: "Please enter your last name.",
-            minlength: "Your last name must be at least 2 characters long."
-        },
-        email: {
-            required: "Please enter your email address.",
-            email: "Please enter a valid email address."
-        },
-        phone: {
-            minlength: "The phone number must be at least 8 digits long.",
-            maxlength: "The phone number cannot exceed 16 digits.",
-            digits: "Please enter only numeric values."
-        },
-        reason_for_contact: {
-            required: "Please select a reason for contact."
-        },
-        message: {
-            required: "Please enter your message.",
-            minlength: "Your message must be at least 10 characters long."
-        },
-        image: {
-            extension: "Only JPG, PNG, or PDF files are allowed.",
-            filesize: "File size must be less than 5MB."
-        }
-    },
-    submitHandler: function (form) {
-        // Form is valid, perform AJAX submission
-        const formData = new FormData(form);
-        $("button[type='submit']").prop("disabled", true);
-        $.ajax({
-            url: "{{ route('frontend.page.submitEnquiry') }}",
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function () {
-             $(".loderClass").show();
-            },
-            success: function (response) {
-                if (response.success) {
-                    // Show success message
-                    $(".response-message").html(`
-                        <div class="alert alert-success">
-                            Your enquiry has been submitted successfully!
-                        </div>
-                    `);
-
-                    // Clear form fields after successful submission
-                    $(form)[0].reset();
-
-                    // Clear the image preview
-                    document.getElementById('fileName').textContent = '';
-                    const imagePreview = document.getElementById('imagePreview');
-                    imagePreview.src = '';
-                    imagePreview.style.display = 'none';
-
-                    // Close modal after delay
-                    setTimeout(function () {
-                        $('#contactModal').modal('hide');
-                        $(".response-message").html("");
-
-                    }, 3000);
-                } else {
-                    $(".response-message").html(`
-                        <div class="alert alert-danger">
-                            Failed to submit enquiry. Please try again.
-                        </div>
-                    `);
-
-                }
-            },
-            error: function () {
-                $(".response-message").html(`
-                    <div class="alert alert-danger">
-                        An error occurred while submitting the enquiry. Please try again later.
-                    </div>
-                `);
-            },
-            complete: function () {
-                $("button[type='submit']").prop("disabled", false);
-                $(".loderClass").hide();
-            }
-        });
+    .contact-hero h1 {
+        color: #160e4b;
+        font-size: 46px;
+        margin-bottom: 15px;
     }
-});
 
-$(document).ready(function(){
-    let location =@json($addLatLong);
-    let address =@json($address);
+    .contact-hero p {
+        color: #757f95;
+        font-size: 18px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
 
-    initMap(location);
+    .contact-container {
+        display: flex;
+        gap: 30px;
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
 
-    function initMap(location) {
-    const mapOptions = {
-        center: { lat: location.lat, lng: location.lng },
-        zoom: 10,
-        styles: [
-            {
-                "elementType": "geometry",
-                "stylers": [{ "color": "#f5f5f5" }]
-            },
-            {
-                "elementType": "labels.icon",
-                "stylers": [{ "visibility": "off" }]
-            },
-            {
-                "elementType": "labels.text.fill",
-                "stylers": [{ "color": "#616161" }]
-            },
-            {
-                "elementType": "labels.text.stroke",
-                "stylers": [{ "color": "#f5f5f5" }]
-            },
-            {
-                "featureType": "road",
-                "elementType": "geometry",
-                "stylers": [{ "color": "#ffffff" }]
-            },
-            {
-                "featureType": "road.local",
-                "elementType": "labels.text.fill",
-                "stylers": [{ "color": "#9e9e9e" }]
-            },
-        ],
-    };
+    /* Left side contact info */
+    .contact-info {
+        flex: 1;
+    }
 
-    const map = new google.maps.Map(document.getElementById("map"), mapOptions);
-    let ReCenterIcon = "{{ asset('img/frontend/recenter-map.svg') }}";
+    .contact-box {
+        background: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
 
-    const centerControlDiv = document.createElement("div");
+    .contact-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
 
-        const centerControl = document.createElement("button");
-        centerControl.innerHTML = '<img src="'+ReCenterIcon+'"" width="50px">';
-        centerControl.style.backgroundColor = "#fff";
-        centerControl.style.border = "2px solid #ccc";
-        centerControl.style.borderRadius = "3px";
-        centerControl.style.margin = "10px";
-        centerControl.style.padding = "15px";
-        centerControl.style.cursor = "pointer";
-        centerControl.style.boxShadow = "0 2px 6px rgba(0,0,0,0.3)";
-        centerControl.title = "Click to recenter the map";
+    .contact-box i {
+        font-size: 30px;
+        color: #f82ba9;
+        margin-bottom: 15px;
+    }
 
-        centerControlDiv.appendChild(centerControl);
+    .contact-box h3 {
+        font-size: 20px;
+        color: #160e4b;
+        margin-bottom: 5px;
+    }
 
-        map.controls[google.maps.ControlPosition.BOTTOM_LEFT].push(centerControlDiv);
+    .contact-box p {
+        color: #757f95;
+        font-size: 16px;
+    }
 
-        centerControl.addEventListener("click", () => {
-            map.setCenter({ lat: location.lat, lng: location.lng });
-            map.setZoom(12);
-        });
+    /* Right side contact form */
+    .contact-form {
+        flex: 2;
+        background: #fff;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
 
-    let MarkerIcon = "{{ asset('img/frontend/map-marker.svg') }}";
-    const marker = new google.maps.Marker({
-        position: { lat: location.lat, lng: location.lng },
-        map: map,
-        title: location.title,
-        icon: {
-            url: MarkerIcon,
-            scaledSize: new google.maps.Size(100, 100),
-        },
-    });
-    const infoWindowContent = `
-        <div class="info-window-marker">
-            <div class="info-window-section">
-                <p class="info-window-value">${address}</p>
-            </div>
+    .contact-form input, .contact-form textarea {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 16px;
+        color: #757f95;
+    }
+
+    .contact-form textarea {
+        resize: none;
+        height: 150px;
+    }
+
+    .contact-form button {
+        background: #f82ba9;
+        color: #fff;
+        font-size: 16px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .contact-form button:hover {
+        background: #e22594;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 768px) {
+        .contact-container {
+            flex-direction: column;
+        }
+
+        .contact-info, .contact-form {
+            width: 100%;
+        }
+    }
+</style>
+
+<!-- Contact Hero Section -->
+<section class="contact-hero">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you. Fill out the form below or reach out to us directly via phone, email, or WhatsApp.</p>
+    </div>
+</section>
+
+<!-- Contact Content -->
+<div class="contact-container">
+    <!-- Left Column: Contact Info -->
+    <div class="contact-info">
+        <div class="contact-box">
+            <i class="fas fa-phone-alt"></i>
+            <h3>Call Us</h3>
+            <p>+1-234-567-890</p>
         </div>
-    `;
+        <div class="contact-box">
+            <i class="fas fa-envelope"></i>
+            <h3>Email Us</h3>
+            <p>contact@company.com</p>
+        </div>
+        <div class="contact-box">
+            <i class="fab fa-whatsapp"></i>
+            <h3>WhatsApp</h3>
+            <p>+1-987-654-3210</p>
+        </div>
+    </div>
 
-    const infoWindow = new google.maps.InfoWindow({
-        content: infoWindowContent,
-    });
-
-    marker.addListener("click", () => {
-        infoWindow.open(map, marker);
-    });
-}
-
-
-
-})
-
-
-</script>
-
-
+    <!-- Right Column: Contact Form -->
+    <div class="contact-form">
+        <form action="/submit-contact-form" method="POST">
+            @csrf
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</div>
 @endsection

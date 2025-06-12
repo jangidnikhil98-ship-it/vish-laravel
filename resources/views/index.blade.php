@@ -882,139 +882,34 @@
     <h2 class="mb-4">Birthday Special</h2>
     <div class="row g-4">
         <!-- Product Card -->
+        @if($products->count() > 0)
+        @foreach ($products as $product)
         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
+                    <img src="{{ asset('storage/' .$product->productImage[0]->image_url) }}" class="default-img"
+                        alt="{{ $product->name }}">
+                    <img src="{{ asset('storage/' .$product->productImage[1]->image_url) }}" class="hover-img"
+                        alt="{{ $product->name }} Hover">
                 </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
+                <h4>{{ $product->product_name }}</h4>
                 <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
+                    @if (isset($product->price) && isset($product->discount))
+                    @php
+                    $discountPrice = $product->price - ($product->price * $product->discount_percentage / 100);
+                    @endphp
+                    <span class="discounted">Rs. {{ number_format($discountPrice, 2) }}</span>
+                    <span class="original">Rs. {{ number_format($product->price, 2) }}</span>
+                    @else
+                    <span class="price">Rs. {{ number_format($product->price, 2) }}</span>
+                    @endif
                 </p>
             </div>
         </div>
-        <!-- Repeat Product Cards -->
-        <!-- You can duplicate and change the content as needed -->
-        <!-- Example for second product -->
+        @endforeach
+        @endif
 
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <!-- Continue duplicating for other products... -->
     </div>
     <div class="view-all-wrapper mt-5">
         <button class="view-all-btn">View all</button>
