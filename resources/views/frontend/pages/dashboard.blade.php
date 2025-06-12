@@ -50,7 +50,8 @@
         transition: background 0.3s ease;
     }
 
-    .dashboard-sidebar ul li a:hover, .dashboard-sidebar ul li a.active {
+    .dashboard-sidebar ul li a:hover,
+    .dashboard-sidebar ul li a.active {
         background: #f82ba9;
         color: #fff;
     }
@@ -101,7 +102,8 @@
             flex-direction: column;
         }
 
-        .dashboard-sidebar, .dashboard-content {
+        .dashboard-sidebar,
+        .dashboard-content {
             width: 100%;
         }
     }
@@ -122,7 +124,7 @@
             <li><a href="#account-details" class="active">Account Details</a></li>
             <li><a href="#order-history">Order History</a></li>
             <li><a href="#address">View Address</a></li>
-            <li><a href="/logout" class="logout-button">Logout</a></li>
+            <li><a href="{{route('frontend.auth.logout')}}" class="logout-button">Logout</a></li>
         </ul>
     </div>
 

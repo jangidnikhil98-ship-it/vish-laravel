@@ -46,7 +46,7 @@ class LoginController extends Controller
 
             return response()->json([
                 'success' => true,
-                'redirect' => route('frontend.supplier.home'),
+                'redirect' => route('frontend.page.dashboard'),
             ]);
         }
 

@@ -74,14 +74,14 @@ class RegisterController extends Controller
         );
 
 
-        $user->notify(new RegistraionEmail($registrationArr));
-        $user->notify(new RegistraionVerifyEmail($emilArr));
-        Notification::route('mail', env('ADMIN_EMAIL'))
-            ->notify(new RegistraionEmailAdmin($registrationArrAdmin));
-        return response()->json([
-            'status' => 'success',
-            'redirect' => route('frontend.auth.loginForm')
-        ]);
+        // $user->notify(new RegistraionEmail($registrationArr));
+        // $user->notify(new RegistraionVerifyEmail($emilArr));
+        // Notification::route('mail', env('ADMIN_EMAIL'))
+        //     ->notify(new RegistraionEmailAdmin($registrationArrAdmin));
+        // return response()->json([
+        //     'status' => 'success',
+        //     'redirect' => route('frontend.auth.loginForm')
+        // ]);
     }
     public function accountVerify($token)
     {
