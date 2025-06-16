@@ -13,8 +13,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-BlackItalic.woff2") format("woff2"),
-    url("../fonts/Lato-BlackItalic.woff") format("woff");
+  src: url("../../fonts/Lato-BlackItalic.woff2") format("woff2"),
+    url("../../fonts/Lato-BlackItalic.woff") format("woff");
   font-weight: 900;
   font-style: italic;
   font-display: swap;
@@ -22,7 +22,7 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-Black.woff2") format("woff2"),
+  src: url("../../fonts/Lato-Black.woff2") format("woff2"),
     url("Lato-Black.woff") format("woff");
   font-weight: 900;
   font-style: normal;
@@ -31,8 +31,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-Bold.woff2") format("woff2"),
-    url("../fonts/Lato-Bold.woff") format("woff");
+  src: url("../../fonts/Lato-Bold.woff2") format("woff2"),
+    url("../../fonts/Lato-Bold.woff") format("woff");
   font-weight: bold;
   font-style: normal;
   font-display: swap;
@@ -40,8 +40,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-BoldItalic.woff2") format("woff2"),
-    url("../fonts/Lato-BoldItalic.woff") format("woff");
+  src: url("../../fonts/Lato-BoldItalic.woff2") format("woff2"),
+    url("../../fonts/Lato-BoldItalic.woff") format("woff");
   font-weight: bold;
   font-style: italic;
   font-display: swap;
@@ -49,7 +49,7 @@ a {
 
 @font-face {
   font-family: "Lato Hairline";
-  src: url("../fonts/Lato-Hairline.woff2") format("woff2"),
+  src: url("../../fonts/Lato-Hairline.woff2") format("woff2"),
     url("Lato-Hairline.woff") format("woff");
   font-weight: 300;
   font-style: normal;
@@ -58,7 +58,7 @@ a {
 
 @font-face {
   font-family: "Lato Hairline";
-  src: url("../fonts/Lato-HairlineItalic.woff2") format("woff2"),
+  src: url("../../fonts/Lato-HairlineItalic.woff2") format("woff2"),
     url("Lato-HairlineItalic.woff") format("woff");
   font-weight: 300;
   font-style: italic;
@@ -67,8 +67,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-Heavy.woff2") format("woff2"),
-    url("../fonts/Lato-Heavy.woff") format("woff");
+  src: url("../../fonts/Lato-Heavy.woff2") format("woff2"),
+    url("../../fonts/Lato-Heavy.woff") format("woff");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -76,8 +76,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-HeavyItalic.woff2") format("woff2"),
-    url("../fonts/Lato-HeavyItalic.woff") format("woff");
+  src: url("../../fonts/Lato-HeavyItalic.woff2") format("woff2"),
+    url("../../fonts/Lato-HeavyItalic.woff") format("woff");
   font-weight: 900;
   font-style: italic;
   font-display: swap;
@@ -85,8 +85,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-Italic.woff2") format("woff2"),
-    url("../fonts/Lato-Italic.woff") format("woff");
+  src: url("../../fonts/Lato-Italic.woff2") format("woff2"),
+    url("../../fonts/Lato-Italic.woff") format("woff");
   font-weight: normal;
   font-style: italic;
   font-display: swap;
@@ -94,8 +94,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-Light.woff2") format("woff2"),
-    url("../fonts/Lato-Light.woff") format("woff");
+  src: url("../../fonts/Lato-Light.woff2") format("woff2"),
+    url("../../fonts/Lato-Light.woff") format("woff");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -103,8 +103,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-LightItalic.woff2") format("woff2"),
-    url("../fonts/Lato-LightItalic.woff") format("woff");
+  src: url("../../fonts/Lato-LightItalic.woff2") format("woff2"),
+    url("../../fonts/Lato-LightItalic.woff") format("woff");
   font-weight: 300;
   font-style: italic;
   font-display: swap;
@@ -112,8 +112,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-Medium.woff2") format("woff2"),
-    url("../fonts/Lato-Medium.woff") format("woff");
+  src: url("../../fonts/Lato-Medium.woff2") format("woff2"),
+    url("../../fonts/Lato-Medium.woff") format("woff");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -121,8 +121,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-MediumItalic.woff2") format("woff2"),
-    url("../fonts/Lato-MediumItalic.woff") format("woff");
+  src: url("../../fonts/Lato-MediumItalic.woff2") format("woff2"),
+    url("../../fonts/Lato-MediumItalic.woff") format("woff");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
@@ -130,8 +130,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-Regular.woff2") format("woff2"),
-    url("../fonts/Lato-Regular.woff") format("woff");
+  src: url("../../fonts/Lato-Regular.woff2") format("woff2"),
+    url("../../fonts/Lato-Regular.woff") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -139,8 +139,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-Semibold.woff2") format("woff2"),
-    url("../fonts/Lato-Semibold.woff") format("woff");
+  src: url("../../fonts/Lato-Semibold.woff2") format("woff2"),
+    url("../../fonts/Lato-Semibold.woff") format("woff");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -148,8 +148,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-SemiboldItalic.woff2") format("woff2"),
-    url("../fonts/Lato-SemiboldItalic.woff") format("woff");
+  src: url("../../fonts/Lato-SemiboldItalic.woff2") format("woff2"),
+    url("../../fonts/Lato-SemiboldItalic.woff") format("woff");
   font-weight: 600;
   font-style: italic;
   font-display: swap;
@@ -157,8 +157,8 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-Thin.woff2") format("woff2"),
-    url("../fonts/Lato-Thin.woff") format("woff");
+  src: url("../../fonts/Lato-Thin.woff2") format("woff2"),
+    url("../../fonts/Lato-Thin.woff") format("woff");
   font-weight: 100;
   font-style: normal;
   font-display: swap;
@@ -166,12 +166,192 @@ a {
 
 @font-face {
   font-family: "Lato";
-  src: url("../fonts/Lato-ThinItalic.woff2") format("woff2"),
+  src: url("../../fonts/Lato-ThinItalic.woff2") format("woff2"),
     url("../fonts/Lato-ThinItalic.woff") format("woff");
   font-weight: 100;
   font-style: italic;
   font-display: swap;
 }
+/* login**/
+
+.login-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 200px);
+      background: linear-gradient(to bottom right, #f9f7fc, #ffffff);
+      padding: 20px;
+    position: relative;
+    background: url(../../img/frontend/testimonails.png) no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: auto;
+    padding: 50px 0px;
+    }
+
+.login-container {
+    background: #ffffff;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+    .login-container h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #160e4b;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+      position: relative;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      color: #160e4b;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    .error {
+    color: red !important;
+    font-size: 13px !important;
+}
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #f82ba9;
+      box-shadow: 0 0 6px rgba(248, 43, 169, 0.3);
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 45px;
+      right: 15px;
+      cursor: pointer;
+      color: #888;
+    }
+
+    .password-toggle:hover {
+      color: #f82ba9;
+    }
+
+    .login-btn {
+      background-color: #f82ba9;
+      color: #ffffff;
+      font-size: 16px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+
+    .login-btn:hover {
+      background-color: #d81c91;
+    }
+
+   .forgot-password {
+    font-size: 14px;
+    margin-top: 10px;
+    display: flex
+;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.register-section .login-container{
+  max-width: 600px;
+}
+
+.register-section .register-form {
+    display: flex;
+    justify-content: space-between;
+    column-gap: 15px;
+}
+.privacy-content h1 {
+    color: #f82ba9;
+    font-size: 37px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+.privacy-policy-section p{
+    color: #000;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.blog-content h3 a {
+    color: #160e4b;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.privacy-policy-section ul{
+  padding: 0px;
+  margin: 0px;
+}
+
+.privacy-policy-section ul li {
+    list-style: none;
+    margin-left: 20px;
+    color: #000;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.privacy-content p {
+    color: #160e4b;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+
+.privacy-content p {
+    color: #160e4b;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.register-section .register-form .form-group{
+  width: 100%;
+}
+
+.rember-password {
+    display: flex
+;
+    align-items: center;
+    column-gap: 10px;
+    justify-content: flex-start;
+}
+
+    .forgot-password a {
+      color: #f82ba9;
+      text-decoration: none;
+    }
+
+    .forgot-password a:hover {
+      text-decoration: underline;
+    }
 
 .our-store{
 	background: #feedf7;
@@ -342,6 +522,35 @@ header.header {
     flex-wrap: wrap;
     gap: 40px;
     text-align: center;
+    position: relative;
+    top: -60px;
+}
+.category-section .row{
+  position: relative;
+  z-index: 888;
+}
+.category-section:after {
+    content: "";
+    position: absolute;
+    top: -25px;
+    left: 0px;
+    background: url(../../img/frontend/graphic-in.png) no-repeat center;
+    width: 799px;
+    height: 601px;
+    pointer-events: none;
+    opacity: 0.1;
+}
+
+.category-section:before {
+    content: "";
+    position: absolute;
+    top: -25px;
+    right: 0px;
+    background: url(../../img/frontend/graphic-in.png) no-repeat center;
+    width: 799px;
+    height: 601px;
+    pointer-events: none;
+    opacity: 0.1;
 }
 .category-item {
     width: 100%;
@@ -870,13 +1079,15 @@ header.header {
 
 .proud-premium h2{
   color: #160e4b;
-  font-size: 40px
+  font-size: 40px;
   margin-bottom:24px;
   font-weight: 600;
 }
 
 .best-service {
     padding: 50px 0px;
+    position: relative;
+    z-index: 9999;
 }
 
 .there-many{
@@ -1090,11 +1301,6 @@ header.header {
 }
 
 
-
-body {
-  margin: 0;
-  font-family: sans-serif;
-}
 
 /* Top bar */
 .topbar {
@@ -1328,9 +1534,9 @@ nav#nav {
         transform: scale(1.05);
     }
     
-    .blog-content {
-        padding: 25px;
-    }
+  .blog-content {
+    padding: 20px;
+}
     
     .blog-meta {
         display: flex;
@@ -1362,12 +1568,143 @@ nav#nav {
         margin-bottom: 20px;
     }
     
-    .read-more {
-        color: #f82ba9;
-        font-weight: 600;
-        display: inline-flex;
-        align-items: center;
+ .read-more {
+    color: #f82ba9;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    column-gap: 6px;
+}
+
+.inner-banner {
+    background: url(../../img/frontend/inner-banner.jpg) no-repeat;
+    background-size: cover;
+    height: 250px;
+    width: 100%;
+    display: flex
+;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+}
+
+
+   .blog-single-hero {
+        background: #feedf7;
+        padding: 60px 0;
+        text-align: center;
     }
+
+    .blog-single-hero h1 {
+        color: #160e4b;
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .blog-single-hero p {
+        color: #757f95;
+        font-size: 18px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .blog-single-container {
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    .blog-single-content img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .blog-meta-single {
+        color: #757f95;
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+
+    .blog-meta-single span {
+        margin-right: 15px;
+    }
+
+    .blog-meta-single i {
+        color: #f82ba9;
+        margin-right: 5px;
+    }
+
+    .blog-text-single h1 {
+    color: #000;
+    font-size: 33px;
+    margin-bottom: 20px;
+    font-weight: 600;  
+
+    }
+
+    .blog-single-content h2 {
+        color: #160e4b;
+        font-size: 28px;
+        margin-top: 20px;
+        margin-bottom: 15px;
+    }
+
+    .blog-single-content p {
+        color: #757f95;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    .blog-share {
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .blog-share a {
+        color: #f82ba9;
+        font-size: 18px;
+        margin: 0 10px;
+        transition: color 0.3s ease;
+    }
+
+    .blog-share a:hover {
+        color: #160e4b;
+    }
+.blog-single-content {
+    display: flex
+;
+    align-items: start;
+    column-gap: 26px;
+}
+
+
+.inner-banner .row{
+  position: relative;
+  z-index: 999;
+}
+.inner-banner:after {
+    position: absolute;
+    top: 0px;
+    background: rgb(248 43 169 / 18%);
+    content: "";
+    width: 100%;
+    height: 100%;
+    left: 0px;
+}
+.inner-banner h2 {
+    color: #f82ba9;
+    font-size: 37px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.inner-banner p {
+    color: #757f95;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
     
     .read-more i {
         margin-left: 5px;

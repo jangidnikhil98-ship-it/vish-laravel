@@ -52,4 +52,8 @@ class PageController extends Controller
     {
         return view('frontend.pages.cricular_starter');
     }
+    public function productInnerPage(Request $request)
+    {
+        return view('frontend.pages.product_inner_page');
+    }
 }

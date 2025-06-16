@@ -1,14 +1,15 @@
 @extends('frontend.layouts.app')
 @section('content')
 <!-- Blog Hero Section -->
-<section class="blog-hero">
-    <div class="container">
-        <h1>Our Blog</h1>
-        <p>Discover the latest trends, tips, and inspiration from our team of experts in fashion and lifestyle.</p>
-    </div>
-</section>
+
 
 <!-- Blog Content -->
+
+<section class="inner-banner">
+    <h2>Our Blog
+</h2>
+    <p>Stay updated with our latest posts on fashion, lifestyle, and more.</p>
+    </section>
 <div class="blog-container">
     <div class="blog-grid">
         <!-- Blog Post 1 -->
@@ -117,4 +118,6 @@
         <a href="#"><i class="fas fa-chevron-right"></i></a>
     </div>
 </div>
+
+
 @endsection

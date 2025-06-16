@@ -1,95 +1,11 @@
 @extends('frontend.layouts.app')
 @section('content')
-<section class="registration-section">
-  <style>
-    /* Styling for registration section */
-    .registration-section {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: calc(100vh - 200px);
-      background: linear-gradient(to bottom right, #f9f7fc, #ffffff);
-      padding: 20px;
-    }
-
-    .registration-container {
-      background: #ffffff;
-      padding: 40px 30px;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 400px;
-      text-align: center;
-    }
-
-    .registration-container h1 {
-      font-size: 28px;
-      margin-bottom: 20px;
-      color: #160e4b;
-      font-weight: 600;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-      text-align: left;
-      position: relative;
-    }
-
-    .form-group label {
-      font-size: 14px;
-      color: #160e4b;
-      font-weight: 500;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 12px 15px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-size: 16px;
-      color: #333;
-    }
-
-    .form-group input:focus {
-      outline: none;
-      border-color: #f82ba9;
-      box-shadow: 0 0 6px rgba(248, 43, 169, 0.3);
-    }
-
-    .password-toggle {
-      position: absolute;
-      top: 45px;
-      right: 15px;
-      cursor: pointer;
-      color: #888;
-    }
-
-    .password-toggle:hover {
-      color: #f82ba9;
-    }
-
-    .register-btn {
-      background-color: #f82ba9;
-      color: #ffffff;
-      font-size: 16px;
-      padding: 12px 20px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-
-    .register-btn:hover {
-      background-color: #d81c91;
-    }
-  </style>
-
-  <div class="registration-container">
+<section class="login-section register-section">
+  <div class="login-container">
     <h1>Register</h1>
     <form id="registrationForm" action="#" method="post">
       @csrf
+      <div class="register-form">
       <div class="form-group">
         <label for="first_name">First Name</label>
         <input type="text" id="first_name" name="first_name" placeholder="Enter your first name">
@@ -97,6 +13,7 @@
       <div class="form-group">
         <label for="last_name">Last Name</label>
         <input type="text" id="last_name" name="last_name" placeholder="Enter your last name">
+      </div>
       </div>
       <div class="form-group">
         <label for="email">Email Address</label>
@@ -109,7 +26,7 @@
           <i id="toggleIcon" class="fas fa-eye"></i>
         </span>
       </div>
-      <button type="submit" class="register-btn">Register</button>
+      <button type="submit" class="login-btn">Register</button>
     </form>
   </div>
   <script>
