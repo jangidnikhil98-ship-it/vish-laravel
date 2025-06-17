@@ -15,6 +15,7 @@ class Blogs extends Model
         'image',
         'published_date',
         'is_active',
+        'slug',
     ];
     protected $hidden = [];
     protected $casts = [];

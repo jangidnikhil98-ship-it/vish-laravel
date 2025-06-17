@@ -39,7 +39,7 @@ Route::get('/terms-and-service', [PageController::class, 'termsAndService'])->na
 Route::get('/returns-Policy', [PageController::class, 'returnsPolicy'])->name('page.returnsPolicy');
 Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('page.privacyPolicy');
 Route::get('/blogs', [PageController::class, 'blogsPage'])->name('page.blogsPage');
-Route::get('/inner-blog', [PageController::class, 'innerBlog'])->name('page.innerBlog');
+Route::get('blogs/{slug}', [PageController::class, 'innerBlog'])->name('page.innerBlog');
 Route::get('/products-inner-page', [PageController::class, 'productInnerPage'])->name('page.productInnerPage');
 Route::get('/dashboard', [PageController::class, 'dashboard'])->name('page.dashboard')->middleware('auth');
 

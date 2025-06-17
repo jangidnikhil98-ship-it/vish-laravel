@@ -8,7 +8,7 @@
 <section class="inner-banner">
     <h2>Our Blog
     </h2>
-    <p>Stay updated with our latest posts on fashion, lifestyle, and more.</p>
+    <p>Stay updated with our latest posts.</p>
 </section>
 <div class="blog-container">
     <div class="blog-grid">
@@ -17,7 +17,7 @@
         @foreach ($blogs as $blogData)
         <article class="blog-card">
             <div class="blog-image">
-                <img src="{{ asset($blogData->image) }}" alt="Blog Post">
+                <a href="{{ route('frontend.page.innerBlog',$blogData->slug)}}"><img src="{{ asset($blogData->image) }}" alt="Blog Post"></a>
             </div>
             <div class="blog-content">
                 <div class="blog-meta">
@@ -26,16 +26,14 @@
                         {{ \Carbon\Carbon::parse($blogData->published_date)->format('F j, Y') }}
                     </span>
                 </div>
-                <h3><a href="blog-single.html">{{$blogData->title}}</a></h3>
+                <h3><a href="{{ route('frontend.page.innerBlog',$blogData->slug)}}">{{$blogData->title}}</a></h3>
                 <p>{{ strip_tags($blogData->description) }}</p>
-                <a href="blog-single.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                <a href="{{ route('frontend.page.innerBlog',$blogData->slug)}}" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
             </div>
         </article>
         @endforeach
         @endif
     </div>
-
-
     <!-- Pagination -->
     <div class="pagination">
        {{ $blogs->links('pagination::bootstrap-4') }}

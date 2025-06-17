@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Blogs;
 use Illuminate\Http\Request;
 use App\Repositories\Backend\BlogsRepository;
+use Illuminate\Support\Str;
 
 class BlogsController extends Controller
 {
@@ -27,7 +28,6 @@ class BlogsController extends Controller
         return view('backend.blogs.create');
     }
 
-    // Store a newly created News
     public function store(Request $request)
     {
         // Validate form data, including the image
@@ -41,22 +41,21 @@ class BlogsController extends Controller
             'is_active' => 'status',
             'image' => 'image', // Alias for image field
         ]);
-
+    
+        $data = $request->all();
+        $data['slug'] = Str::slug($request->title);
+        $data['published_date'] = $request->published_at;
+    
         // Handle image upload
         if ($request->hasFile('image')) {
-
             $image = $request->file('image');
             $imageName = 'blogs-' . time() . '.' . $image->getClientOriginalExtension();
-
             $image->storeAs('public/blogs', $imageName);
-
-            $data = $request->all();
             $data['image'] = 'storage/blogs/' . $imageName;
-            $data['published_date'] =  $request->published_at; // Assuming you want to store the published date
-            Blogs::create($data);
-        } else {
-            Blogs::create($request->all());
         }
+    
+        Blogs::create($data);
+    
         return redirect()->route('admin.blogs.index')->with('success', 'Blog created successfully.');
     }
 

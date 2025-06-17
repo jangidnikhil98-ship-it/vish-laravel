@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('title')->nullable();
             $table->text('description')->nullable();
             $table->string('image')->nullable();
+            $table->string('slug')->nullable();
             $table->date('published_date')->nullable();
             $table->unsignedTinyInteger('is_active')->default(1);
             $table->timestamps();

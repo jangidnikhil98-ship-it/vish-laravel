@@ -33,12 +33,13 @@ class PageController extends Controller
 
     public function blogsPage()
     {
-        $blogs =Blogs::where('is_active', 1)->orderBy('id', 'DESC')->paginate(1);
-        return view('frontend.pages.blogs',compact('blogs'));
+        $blogs = Blogs::where('is_active', 1)->orderBy('id', 'DESC')->paginate(1);
+        return view('frontend.pages.blogs', compact('blogs'));
     }
-    public function innerBlog(Request $request)
+    public function innerBlog(Request $request, $slug)
     {
-        return view('frontend.pages.blogs_inner_page');
+        $innerblog = Blogs::where('slug', $slug)->first();
+        return view('frontend.pages.blogs_inner_page', compact('innerblog'));
     }
 
     public function contactUs(Request $request)
