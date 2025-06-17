@@ -6,7 +6,7 @@
             <div class="page-title">
                 <div class="row">
                     <div class="col-xl-4 col-sm-7 box-col-3">
-                        <h3>Create News</h3>
+                        <h3>Create blogs</h3>
                     </div>
                     <div class="col-5 d-none d-xl-block">
                     </div>
@@ -17,7 +17,7 @@
                                         <use href="{{ asset('backend/svg/icon-sprite.svg#stroke-home')}}"></use>
                                     </svg></a>
                             </li>
-                            <li class="breadcrumb-item"><a href="{{route('admin.news.index')}}">News</a></li>
+                            <li class="breadcrumb-item"><a href="{{route('admin.blogs.index')}}">Blogs</a></li>
                             <li class="breadcrumb-item active">Create</li>
                         </ol>
                     </div>
@@ -30,7 +30,7 @@
                 <div class="col-sm-12">
                     <div class="card">
                         <div class="card-body add-post">
-                            <form action="{{ route('admin.news.store')}}" method="POST" class="row needs-validation" novalidate="" enctype="multipart/form-data">
+                            <form action="{{ route('admin.blogs.store')}}" method="POST" class="row needs-validation" novalidate="" enctype="multipart/form-data">
                                 @csrf
                                 <div class="col-sm-12">
                                     <div class="mb-3">
@@ -53,15 +53,6 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label>Author:</label>
-                                        <input class="form-control @error('author') is-invalid @enderror" type="text" placeholder="Author" name="author"
-                                            id="author" value="{{ old('author') }}" required>
-                                        @error('author')
-                                        <div class="text-danger">{{ $message }}</div>
-                                        @enderror
                                     </div>
 
                                    <div class="mb-3">

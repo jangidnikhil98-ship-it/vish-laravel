@@ -24,21 +24,10 @@ class LoginController extends Controller
 
         // Attempt to authenticate the user
         if (Auth::attempt($request->only('email', 'password'))) {
-            $user = Auth::user();
-
-            // Check if the user role is admin (role 1)
-            if ($user->role == 'super_admin') {
-                return response()->json([
-                    'success' => true,
-                    'redirect_url' => route('admin.dashboard'),
-                    'message' => 'You are logged in as Admin!'
-                ]);
-            }
-
-            // Handle other roles or logic if needed
             return response()->json([
-                'success' => false,
-                'message' => 'Access restricted to administrators.'
+                'success' => true,
+                'redirect_url' => route('admin.dashboard'),
+                'message' => 'You are logged in as Admin!'
             ]);
         }
 

@@ -5,7 +5,7 @@
     <div class="page-title">
         <div class="row">
             <div class="col-xl-4 col-sm-7 box-col-3">
-                <h3>News</h3>
+                <h3>Blogs</h3>
             </div>
             <div class="col-5 d-none d-xl-block">
             </div>
@@ -16,7 +16,7 @@
                                 <use href="{{ asset('backend/svg/icon-sprite.svg#stroke-home')}}"></use>
                             </svg></a>
                     </li>
-                    <li class="breadcrumb-item active">News</li>
+                    <li class="breadcrumb-item active">Blogs</li>
                 </ol>
             </div>
         </div>
@@ -36,7 +36,7 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col-md-6">
-                            {{ html()->form('GET', route('admin.news.index'))->class('form-horizontal')->open() }}
+                            {{ html()->form('GET', route('admin.blogs.index'))->class('form-horizontal')->open() }}
                             <div class="input-group serch-data">
                                 {{
                                 html()->text('keyword',app('request')->query('keyword'))->class('form-control
@@ -47,7 +47,7 @@
                                         <i class="fa fa-search"></i>
                                     </button>
                                 </span>
-                                <a href="{{ route('admin.news.index') }}" class="ml-1">
+                                <a href="{{ route('admin.blogs.index') }}" class="ml-1">
                                     <span class="input-group-btn">
                                         <button class="btn btn-danger btn-pill" type="button" title="Refresh page">
                                             <i class="fa fa-repeat"></i>
@@ -60,7 +60,7 @@
                         <div class="col-md-6">
                             <div class="card-tools">
                                 <a class="btn btn-pill btn-success btn-air-success btn-air-success create-btn"
-                                    href="{{ route('admin.news.create') }}">Create</a>
+                                    href="{{ route('admin.blogs.create') }}">Create</a>
                             </div>
                         </div>
                     </div>
@@ -74,34 +74,33 @@
                                 <th scope="col">S.No</th>
                                 <th scope="col">Title</th>
                                 <th scope="col">Description</th>
-                                <th scope="col">Author</th>
                                 <th scope="col">Image</th>
+                                <th scope="col">Published Date</th>
                                 <th scope="col">Status</th>
                                 <th scope="col">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @if($newsList->count() > 0)
-                            @foreach($newsList as $key => $data)
+                            @if($blogsList->count() > 0)
+                            @foreach($blogsList as $key => $data)
                             <tr class="border-bottom-secondary jsgrid ">
                                 <th scope="row">{{$key+1}}</th>
                                 <th scope="row">{{$data->title}}</th>
                                 <td style="width: 20%">{!! Str::limit($data->description, 200, '...') !!}</td>
-                                <td>{{$data->author}}</td>
                                 <td>
-                                    <img src="{{ asset($data->image) }}" alt="News Image" width="80" height="80">
+                                    <img src="{{ asset($data->image) }}" alt="Blogs Image" width="80" height="80">
                                 </td>
-
+                                <td>{{$data->published_date}}</td>
                                 <td class="project-state" style="width: 10%">
                                     @if( $data->is_active == 1)
                                     <a class="badge rounded-pill badge-success p-2 statusChange changeStatus"
-                                        data-id="{{ $data->id}}" data-table="news" data-status="0"
+                                        data-id="{{ $data->id}}" data-table="Blogs" data-status="0"
                                         href="{{ route('admin.common.changeStatus', ['id' => $data->id]) }}">
                                         Active
                                     </a>
                                     @else
                                     <a class="badge rounded-pill badge-danger p-2 statusChange cursorPointer changeStatus"
-                                        data-id="{{ $data->id}}" data-table="news" data-status="1"
+                                        data-id="{{ $data->id}}" data-table="Blogs" data-status="1"
                                         href="{{ route('admin.common.changeStatus', ['id' => $data->id]) }}">
                                         Inactive
                                     </a>
@@ -109,12 +108,12 @@
                                 </td>
                                 <td class="jsgrid-cell jsgrid-control-field jsgrid-align-center">
                                     <a class="btn btn-pill btn-info btn-air-info btn-air-info btn-sm"
-                                        href="{{ route('admin.news.view', $data->id) }}">View</a>
+                                        href="{{ route('admin.blogs.view', $data->id) }}">View</a>
                                     <a class="btn btn-pill btn-secondary btn-air-secondary btn-air-secondary btn-sm"
-                                        href="{{route('admin.news.edit',$data->id)}}">Edit</a>
+                                        href="{{route('admin.blogs.edit',$data->id)}}">Edit</a>
                                     <a class="btn btn-pill btn-danger btn-air-danger btn-sm delete-btn deleteRecord"
                                         data-id="{{ $data->id }}"
-                                        href="{{route('admin.news.delete',$data->id)}}">Delete</a>
+                                        href="{{route('admin.blogs.delete',$data->id)}}">Delete</a>
                                 </td>
                             </tr>
                             @endforeach
@@ -126,7 +125,7 @@
                         </tbody>
                     </table>
                     <div class="pagination">
-                        {!! $newsList->appends($_GET)->links('backend.includes.partials.pagination') !!}
+                        {!! $blogsList->appends($_GET)->links('backend.includes.partials.pagination') !!}
                     </div>
                 </div>
             </div>

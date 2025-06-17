@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Blogs;
 
 class PageController extends Controller
 {
@@ -32,7 +33,8 @@ class PageController extends Controller
 
     public function blogsPage()
     {
-        return view('frontend.pages.blogs');
+        $blogs =Blogs::where('is_active', 1)->orderBy('id', 'DESC')->paginate(1);
+        return view('frontend.pages.blogs',compact('blogs'));
     }
     public function innerBlog(Request $request)
     {

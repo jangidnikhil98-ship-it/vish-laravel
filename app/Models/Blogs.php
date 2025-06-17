@@ -12,10 +12,8 @@ class Blogs extends Model
     protected $fillable = [
         'title',
         'description',
-        'author',
         'image',
-        'published_at',
-        'date',
+        'published_date',
         'is_active',
     ];
     protected $hidden = [];

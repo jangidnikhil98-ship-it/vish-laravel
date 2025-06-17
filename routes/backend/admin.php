@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Backend\DashboardController;
 use App\Http\Controllers\Backend\Auth\LoginController;
 use App\Http\Controllers\Backend\UserController;
-use App\Http\Controllers\Backend\NewsController;
+use App\Http\Controllers\Backend\BlogsController;
 use App\Http\Controllers\Backend\CommonController;
 use App\Http\Controllers\Backend\ProductsController;
 use App\Http\Controllers\Backend\OrdersController;
@@ -32,15 +32,15 @@ Route::group(["middleware" => ["auth", "role:admin"]], function () {
 
     Route::post('admin/change-status', [CommonController::class, 'changeStatus'])->name('common.changeStatus');
     //===================News Routes================================
-    Route::prefix('news')->group(function () {
-        Route::get('/', [NewsController::class, 'index'])->name('news.index');
-        Route::get('/create', [NewsController::class, 'create'])->name('news.create');
-        Route::get('/view/{id}', [NewsController::class, 'view'])->name('news.view');
-        Route::get('/edit/{id}', [NewsController::class, 'edit'])->name('news.edit');
-        Route::post('/update/{id}', [NewsController::class, 'update'])->name('news.update');
-        Route::post('/store', [NewsController::class, 'store'])->name('news.store');
-        Route::get('/{id}', [NewsController::class, 'delete'])->name('news.delete');
-        Route::get('/search', [NewsController::class, 'searchNews'])->name('news.searchNews');
+    Route::prefix('blogs')->group(function () {
+        Route::get('/', [BlogsController::class, 'index'])->name('blogs.index');
+        Route::get('/create', [BlogsController::class, 'create'])->name('blogs.create');
+        Route::get('/view/{id}', [BlogsController::class, 'view'])->name('blogs.view');
+        Route::get('/edit/{id}', [BlogsController::class, 'edit'])->name('blogs.edit');
+        Route::post('/update/{id}', [BlogsController::class, 'update'])->name('blogs.update');
+        Route::post('/store', [BlogsController::class, 'store'])->name('blogs.store');
+        Route::get('/{id}', [BlogsController::class, 'delete'])->name('blogs.delete');
+        Route::get('/search', [BlogsController::class, 'searchNews'])->name('blogs.searchNews');
     });
 
     //===================Produts Routes================================

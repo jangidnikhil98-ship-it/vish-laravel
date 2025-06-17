@@ -94,14 +94,14 @@
                     </li>
 
                     <li class="sidebar-list">
-                        <a class="sidebar-link sidebar-title link-nav {{ request()->is('admin/news*') ? 'active-menu' : '' }}"
-                            href="{{route('admin.news.index')}}">
+                        <a class="sidebar-link sidebar-title link-nav {{ request()->is('admin/blogs*') ? 'active-menu' : '' }}"
+                            href="{{route('admin.blogs.index')}}">
                             <svg class="stroke-icon">
                                 <use href="{{ asset('backend/svg/icon-sprite.svg#stroke-editors')}}"></use>
                             </svg>
                             <svg class="fill-icon">
                                 <use href="{{ asset('backend/svg/icon-sprite.svg#stroke-editors')}}"></use>
-                            </svg><span>News</span>
+                            </svg><span>Blogs</span>
                             <div class="according-menu"><i class="fa fa-angle-right"></i></div>
                         </a>
                     </li>

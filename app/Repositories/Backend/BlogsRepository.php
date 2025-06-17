@@ -2,21 +2,21 @@
 
 namespace App\Repositories\Backend;
 
-use App\Models\News;
+use App\Models\Blogs;
 use App\Repositories\BaseRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
  * Class ResourcesRepository.
  */
-class NewsRepository extends BaseRepository
+class BlogsRepository extends BaseRepository
 {
     /**
      * BlogsRepository constructor.
      *
      * @param Blogs $model
      */
-    public function __construct(News $model)
+    public function __construct(Blogs $model)
     {
         $this->model = $model;
     }
@@ -35,7 +35,6 @@ class NewsRepository extends BaseRepository
             ->where(function ($q) use ($keyword) {
                 $q->where('title', 'LIKE', '%' . $keyword . '%');
                 $q->orWhere('description', 'LIKE', '%' . $keyword . '%');
-                $q->orWhere('author', 'LIKE', '%' . $keyword . '%');
             })
             ->orderBy('id', $sort)
             ->paginate($paged);

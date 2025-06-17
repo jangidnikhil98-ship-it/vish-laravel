@@ -6,7 +6,7 @@
             <div class="page-title">
                 <div class="row">
                     <div class="col-xl-4 col-sm-7 box-col-3">
-                        <h3>Edit News</h3>
+                        <h3>Edit Blog</h3>
                     </div>
                     <div class="col-5 d-none d-xl-block">
                     </div>
@@ -17,7 +17,7 @@
                                         <use href="{{ asset('backend/svg/icon-sprite.svg#stroke-home')}}"></use>
                                     </svg></a>
                             </li>
-                            <li class="breadcrumb-item"><a href="{{route('admin.news.index')}}">News</a></li>
+                            <li class="breadcrumb-item"><a href="{{route('admin.blogs.index')}}">Blogs</a></li>
                             <li class="breadcrumb-item active">Edit</li>
                         </ol>
                     </div>
@@ -30,7 +30,7 @@
                 <div class="col-sm-12">
                     <div class="card">
                         <div class="card-body add-post">
-                            <form action="{{ route('admin.news.update', ['id' => $news->id]) }}" method="POST" class="row needs-validation"
+                            <form action="{{ route('admin.blogs.update', ['id' => $blogs->id]) }}" method="POST" class="row needs-validation"
                                 enctype="multipart/form-data" novalidate="">
                                 @csrf
                                 <!-- Use PUT for updates -->
@@ -39,7 +39,7 @@
                                     <div class="mb-3">
                                         <label for="title">Title:</label>
                                         <input class="form-control @error('title') is-invalid @enderror" type="text" placeholder="Title"
-                                            name="title" id="title" value="{{ old('title', $news->title) }}" >
+                                            name="title" id="title" value="{{ old('title', $blogs->title) }}" >
                                         @error('title')
                                         <div class="text-danger">{{ $message }}</div>
                                         @enderror
@@ -50,28 +50,18 @@
                                         <label for="description">Description:</label>
                                         <textarea id="text-box" name="description"
                                             class="form-control @error('description') is-invalid @enderror" cols="10" rows="4"
-                                            required>{{ old('description', $news->description) }}</textarea>
+                                            required>{{ old('description', $blogs->description) }}</textarea>
                                         @error('description')
                                         <div class="text-danger">{{ $message }}</div>
                                         @enderror
                                     </div>
-                            
-                                    <!-- Author -->
-                                    <div class="mb-3">
-                                        <label for="author">Author:</label>
-                                        <input class="form-control @error('author') is-invalid @enderror" type="text" placeholder="Author"
-                                            name="author" id="author" value="{{ old('author', $news->author) }}" >
-                                        @error('author')
-                                        <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                            
+
                                     <!-- Published Date -->
                                     <div class="mb-3">
                                         <label for="published_at">Published Date:</label>
                                         <input class="form-control @error('published_at') is-invalid @enderror" type="date" name="published_at"
                                             id="published_at"
-                                            value="{{ old('published_at', \Carbon\Carbon::parse($news->published_at)->format('Y-m-d')) }}">
+                                            value="{{ old('published_at', \Carbon\Carbon::parse($blogs->published_date)->format('Y-m-d')) }}">
                                         @error('published_at')
                                         <div class="text-danger">{{ $message }}</div>
                                         @enderror
@@ -83,8 +73,8 @@
                                         <select class="form-select @error('is_active') is-invalid @enderror" name="is_active" id="is_active"
                                             >
                                             <option selected disabled value="">Choose...</option>
-                                            <option value="1" {{ old('is_active', $news->is_active)=='1' ? 'selected' : '' }}>Active</option>
-                                            <option value="0" {{ old('is_active', $news->is_active)=='0' ? 'selected' : '' }}>Inactive</option>
+                                            <option value="1" {{ old('is_active', $blogs->is_active)=='1' ? 'selected' : '' }}>Active</option>
+                                            <option value="0" {{ old('is_active', $blogs->is_active)=='0' ? 'selected' : '' }}>Inactive</option>
                                         </select>
                                         @error('is_active')
                                         <div class="text-danger">{{ $message }}</div>
@@ -98,9 +88,9 @@
                                         @error('image')
                                         <div class="text-danger">{{ $message }}</div>
                                         @enderror
-                                        @if($news->image)
+                                        @if($blogs->image)
                                         <div class="mt-2">
-                                            <img src="{{ asset($news->image) }}" alt="Current Image" width="150">
+                                            <img src="{{ asset($blogs->image) }}" alt="Current Image" width="150">
                                         </div>
                                         @endif
                                     </div>
