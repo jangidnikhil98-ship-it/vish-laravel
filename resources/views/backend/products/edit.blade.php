@@ -104,6 +104,19 @@
                                         @enderror
                                     </div>
 
+                                    {{-- {{dd($products->product_type);}} --}}
+                                    <div class="mb-3">
+                                        <select name="product_type" class="form-control" required>
+                                        <option value="">Select Product Type</option>
+                                        @foreach(config('constant.product_type') as $key => $type)
+                                            <option value="{{ $key }}" {{ (old('product_type', $products->product_type ?? '') == $key) ? 'selected' : '' }}>
+                                                {{ $type }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+
+                                    </div>
+
                                    <div class="mb-3">
                                         <label for="formFile" class="form-label">Image</label>
                                     

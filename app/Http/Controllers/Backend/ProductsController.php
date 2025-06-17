@@ -143,6 +143,7 @@ class ProductsController extends Controller
         $validated = $request->validate([
             'productName' => 'required|string|max:255',
             'description' => 'required|string',
+            'product_type' => 'required|string',
             'weight' => 'required|numeric|min:0',
             'price' => 'required|numeric|min:0',
             'discount' => 'required|numeric|min:0|max:100',
@@ -167,6 +168,8 @@ class ProductsController extends Controller
                 'height' => $validated['height'],
                 'stock_quantity' => $validated['stock_quantity'],
                 'is_active' => $validated['is_active'],
+                'product_type' => $validated['product_type'],
+
             ]);
 
             // Handle main image upload

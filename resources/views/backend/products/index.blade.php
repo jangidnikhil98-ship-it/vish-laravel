@@ -85,6 +85,7 @@
                                 <th scope="col">price</th>
                                 <th scope="col">discount</th>
                                 <th scope="col">Stock Quantity</th>
+                                <th scope="col">Product Type</th>
                                 <th scope="col">Image</th>
                                 <th scope="col">Status</th>
                                 <th scope="col">Actions</th>
@@ -101,6 +102,7 @@
                                 <td style="width: 10%">{{$data->price}}</td>
                                 <td>{{$data->discount}}</td>
                                 <td style="width: 10%">{{$data->stock_quantity}}</td>
+                                <td style="width: 5%">{{$data->product_type ?? ''}}</td>
                                 <td style="width: 10%">
                                     @if($data->mainImage) {{-- Check if main image exists --}}
                                     <img src="{{ asset('storage/' . $data->mainImage->image_url) }}"

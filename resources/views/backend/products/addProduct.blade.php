@@ -103,6 +103,14 @@
                                         <div class="text-danger">{{ $message }}</div>
                                         @enderror
                                     </div>
+                                    <div class="mb-3">
+                                        <select name="product_type" class="form-control" required>
+                                            <option value="">Select Product Type</option>
+                                           @foreach(config('constant.product_type') as $key => $type)
+                                                <option value="{{ $key }}">{{ $type }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
 
                                     <!-- Main Image -->
                                     <div class="mb-3">
