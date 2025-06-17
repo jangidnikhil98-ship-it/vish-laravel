@@ -196,58 +196,23 @@
     </div>
     <div class="container">
         <div class="row">
+            @if($latestProducts->count() > 0)
+                @foreach ($latestProducts as $latestProduct)
             <div class="col-md-3" data-aos="fade-up" data-aos-duration="500">
                 <div class="gift-confirm">
                     <div class="image-wrapper">
-
-                        <img src="{{ asset('img/frontend/latest-gift.jpg')}}" class="img-fluid" alt="gift">
+                          <img src="{{ asset('storage/' .$latestProduct->productImage[0]->image_url) }}" class="default-img"
+                        alt="{{ $latestProduct->name }}">
                         <div class="overlay"></div>
                     </div>
 
                 </div>
             </div>
-            <div class="col-md-3" data-aos="fade-up" data-aos-duration="700">
-                <div class="gift-confirm">
-                    <div class="image-wrapper">
-
-                        <img src="{{ asset('img/frontend/latest-gift.jpg')}}" class="img-fluid" alt="gift">
-                        <div class="overlay"></div>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="col-md-3" data-aos="fade-up" data-aos-duration="900">
-                <div class="gift-confirm">
-                    <div class="image-wrapper">
-
-                        <img src="{{ asset('img/frontend/latest-gift.jpg')}}" class="img-fluid" alt="gift">
-                        <div class="overlay"></div>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="col-md-3" data-aos="fade-up" data-aos-duration="1100">
-                <div class="gift-confirm">
-                    <div class="image-wrapper">
-
-                        <img src="{{ asset('img/frontend/latest-gift.jpg')}}" class="img-fluid" alt="gift">
-                        <div class="overlay"></div>
-                    </div>
-
-                </div>
-            </div>
-
-
-
-
+            @endforeach
+            @endif
         </div>
     </div>
 </section>
-
-
-
 
 <section class="trending-items">
     <div class="container">
@@ -257,34 +222,16 @@
         </div>
         <div class="row" data-aos="fade-up" data-aos-duration="1000">
             <div class="owl-carousel owl-theme owl-carousel5">
+                @if($weddingProducts->count() > 0)
+                @foreach ($weddingProducts as $weddingProduct)
                 <div class="item">
-                    <img src="{{ asset('img/frontend/trend-img.jpg')}}" class="img-fluid" alt="trend">
+                    <img src="{{ asset('storage/' .$weddingProduct->productImage[0]->image_url) }}" class="default-img"
+                        alt="{{ $weddingProduct->name }}">
                 </div>
-
-                <div class="item">
-                    <img src="{{ asset('img/frontend/trend-img.jpg')}}" class="img-fluid" alt="trend">
-                </div>
-                <div class="item">
-                    <img src="{{ asset('img/frontend/trend-img.jpg')}}" class="img-fluid" alt="trend">
-                </div>
-                <div class="item">
-                    <img src="{{ asset('img/frontend/trend-img.jpg')}}" class="img-fluid" alt="trend">
-                </div>
-                <div class="item">
-                    <img src="{{ asset('img/frontend/trend-img.jpg')}}" class="img-fluid" alt="trend">
-                </div>
-                <div class="item">
-                    <img src="{{ asset('img/frontend/trend-img.jpg')}}" class="img-fluid" alt="trend">
-                </div>
-                <div class="item">
-                    <img src="{{ asset('img/frontend/trend-img.jpg')}}" class="img-fluid" alt="trend">
-                </div>
-                <div class="item">
-                    <img src="{{ asset('img/frontend/trend-img.jpg')}}" class="img-fluid" alt="trend">
-                </div>
+                @endforeach
+                @endif
             </div>
         </div>
-
     </div>
 </section>
 
@@ -292,162 +239,43 @@
 
 <section class="product-section container">
     <div class="trending-heading">
-
         <h2 class="site-title">All Time Bestsellers</h2>
-
     </div>
-
     <div class="row g-4">
-        <!-- Product Card -->
+        @if($bestsellers->count() > 0)
+        @foreach ($bestsellers as $bestsellersProduct)
         <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1000">
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
+                    <img src="{{ asset('storage/' .$bestsellersProduct->productImage[0]->image_url) }}"
+                        class="default-img" alt="{{ $bestsellersProduct->name }}">
+                    <img src="{{ asset('storage/' .$bestsellersProduct->productImage[1]->image_url) }}"
+                        class="hover-img" alt="{{ $bestsellersProduct->name }} Hover">
                 </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
+                <h4>{{ $bestsellersProduct->product_name }}</h4>
                 <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
+                    @if (isset($bestsellersProduct->price) && isset($bestsellersProduct->discount))
+                    @php
+                    $discountPrice = $bestsellersProduct->price - ($bestsellersProduct->price *
+                    $bestsellersProduct->discount_percentage / 100);
+                    @endphp
+                    <span class="discounted">Rs. {{ number_format($discountPrice, 2) }}</span>
+                    <span class="original">Rs. {{ number_format($bestsellersProduct->price, 2) }}</span>
+                    @else
+                    <span class="price">Rs. {{ number_format($bestsellersProduct->price, 2) }}</span>
+                    @endif
                 </p>
             </div>
         </div>
-        <!-- Repeat Product Cards -->
-        <!-- You can duplicate and change the content as needed -->
-        <!-- Example for second product -->
+        @endforeach
+        @endif
 
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1200">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1400">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1400">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1600">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1800">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1600">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1700">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <!-- Continue duplicating for other products... -->
     </div>
     <div class="view-all-wrapper mt-5">
         <button class="view-all-btn">View all</button>
     </div>
 </section>
-
-
-
-
-
-
-
-
-
-
-
 
 <section class="testimonails secP">
     <div class="premium-domainheading mb-2">
@@ -740,138 +568,33 @@
     </div>
     <div class="row g-4">
         <!-- Product Card -->
+        @if($weddingProducts->count() > 0)
+        @foreach ($weddingProducts as $weddingProduct)
         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="product-card">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
+                    <img src="{{ asset('storage/' .$weddingProduct->productImage[0]->image_url) }}" class="default-img"
+                        alt="{{ $weddingProduct->name }}">
+                    <img src="{{ asset('storage/' .$weddingProduct->productImage[1]->image_url) }}" class="hover-img"
+                        alt="{{ $weddingProduct->name }} Hover">
                 </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
+                <h4>{{ $product->product_name }}</h4>
                 <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
+                    @if (isset($product->price) && isset($product->discount))
+                    @php
+                    $discountPrice = $product->price - ($product->price * $product->discount_percentage / 100);
+                    @endphp
+                    <span class="discounted">Rs. {{ number_format($discountPrice, 2) }}</span>
+                    <span class="original">Rs. {{ number_format($product->price, 2) }}</span>
+                    @else
+                    <span class="price">Rs. {{ number_format($product->price, 2) }}</span>
+                    @endif
                 </p>
             </div>
         </div>
-        <!-- Repeat Product Cards -->
-        <!-- You can duplicate and change the content as needed -->
-        <!-- Example for second product -->
-
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary.jpg')}}"
-                        class="default-img" alt="Wooden Frame">
-                    <img src="{{ asset('img/frontend/PersonalizedWoodenSlicePhotoFrame-WeddingAnniversary-2.jpg')}}"
-                        class="hover-img" alt="Wooden Frame Hover">
-                </div>
-                <h4>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h4>
-                <p class="price">
-                    <span class="discounted">Rs. 690.00</span>
-                    <span class="original">Rs. 1,380.00</span>
-                </p>
-            </div>
-        </div>
+        @endforeach
+        @endif
         <!-- Continue duplicating for other products... -->
     </div>
     <div class="view-all-wrapper mt-5">
@@ -882,8 +605,8 @@
     <h2 class="mb-4">Birthday Special</h2>
     <div class="row g-4">
         <!-- Product Card -->
-        @if($products->count() > 0)
-        @foreach ($products as $product)
+        @if($birthdayProducts->count() > 0)
+        @foreach ($birthdayProducts as $product)
         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="product-card">
                 <div class="product-image">

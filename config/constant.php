@@ -12,6 +12,7 @@ return [
         'Bestsellers Products' => 'Bestsellers Products',
         'Frames Products' => 'Frames Products',
         'Slices Products' => 'Slices Products',
+        'Latest Products' => 'Latest Products',
     ],
 
 ];
