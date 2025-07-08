@@ -17,39 +17,6 @@
         </div>
     </div>
 </section>
-<section class="category-section py-5">
-    <div class="container">
-        <div class="row text-center justify-content-center g-4">
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
-                <div class="category-item">
-                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid mb-2" />
-                    <p>Birthday</p>
-                </div>
-            </div>
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="600">
-                <div class="category-item">
-                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Father's Day" class="img-fluid mb-2" />
-                    <p>Father's Day</p>
-                </div>
-            </div>
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="700">
-                <div class="category-item">
-                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Wedding & Anniversary"
-                        class="img-fluid mb-2" />
-                    <p>Wedding & Anniversary</p>
-                </div>
-            </div>
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="800">
-                <div class="category-item">
-                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Mother's Day" class="img-fluid mb-2" />
-                    <p>Mother's Day</p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
 
 <section class="best-service">
     <div class="container">
@@ -112,6 +79,42 @@
     </div>
 </section>
 
+<section class="category-section py-5">
+    <div class="container">
+        <div class="row text-center justify-content-center g-4">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+                <div class="category-item">
+                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid mb-2" />
+                    <p>Birthday</p>
+                </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="600">
+                <div class="category-item">
+                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Father's Day" class="img-fluid mb-2" />
+                    <p>Father's Day</p>
+                </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="700">
+                <div class="category-item">
+                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Wedding & Anniversary"
+                        class="img-fluid mb-2" />
+                    <p>Wedding & Anniversary</p>
+                </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="800">
+                <div class="category-item">
+                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Mother's Day" class="img-fluid mb-2" />
+                    <p>Mother's Day</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
 
 
 <section class="why-chooseus">
@@ -166,10 +169,7 @@
                 </div>
             </div>
 
-
-
             <div class="col-md-4" data-aos="fade-up" data-aos-duration="900">
-
                 <div class="trusted-partner">
                     <div class="trusted-logo">
                         <img src="{{ asset('img/frontend/delivery.svg')}}" class="img-fluid" alt="svg')}}">
@@ -183,8 +183,6 @@
                     </div>
                 </div>
             </div>
-
-
         </div>
     </div>
 </section>
@@ -198,6 +196,7 @@
         <div class="row">
             @if($latestProducts->count() > 0)
                 @foreach ($latestProducts as $latestProduct)
+                {{-- {{dd($latestProduct->productImage[0]->image_url);}} --}}
             <div class="col-md-3" data-aos="fade-up" data-aos-duration="500">
                 <div class="gift-confirm">
                     <div class="image-wrapper">
@@ -253,7 +252,7 @@
                     <img src="{{ asset('storage/' .$bestsellersProduct->productImage[1]->image_url) }}"
                         class="hover-img" alt="{{ $bestsellersProduct->name }} Hover">
                 </div>
-                <h4>{{ $bestsellersProduct->product_name }}</h4>
+                <h4>{{ $bestsellersProduct->product_name}}</h4>
                 <p class="price">
                     @if (isset($bestsellersProduct->price) && isset($bestsellersProduct->discount))
                     @php
@@ -528,40 +527,6 @@
     </div>
 </section>
 
-
-<section class="stats-section container">
-    <div class="row justify-content-center text-center g-4">
-        <div class="col-6 col-sm-4 col-md-3">
-            <div class="stat-item">
-                <img src="https://cdn-icons-png.flaticon.com/512/2583/2583369.png" alt="Happy Customers" />
-                <h3>Free Delivery</h3>
-                <p>Across India</p>
-            </div>
-        </div>
-        <div class="col-6 col-sm-4 col-md-3">
-            <div class="stat-item">
-                <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Cities Covered" />
-                <h3>Responsive</h3>
-                <p>Customer Support</p>
-            </div>
-        </div>
-        <div class="col-6 col-sm-4 col-md-3">
-            <div class="stat-item">
-                <img src="https://cdn-icons-png.flaticon.com/512/197/197419.png" alt="Made in India" />
-                <h3>Data Privacy</h3>
-                <p>100% Guaranteed</p>
-            </div>
-        </div>
-        <div class="col-6 col-sm-4 col-md-3">
-            <div class="stat-item">
-                <img src="https://cdn-icons-png.flaticon.com/512/1048/1048318.png" alt="On-Time Delivery" />
-                <h3>Product</h3>
-                <p>Personalization</p>
-            </div>
-        </div>
-    </div>
-</section>
-
 <section class="product-section container">
     <div class="trending-heading">
         <h2 class="site-title">Anniversary Special</h2>
@@ -579,16 +544,16 @@
                     <img src="{{ asset('storage/' .$weddingProduct->productImage[1]->image_url) }}" class="hover-img"
                         alt="{{ $weddingProduct->name }} Hover">
                 </div>
-                <h4>{{ $product->product_name }}</h4>
+                <h4>{{ $weddingProduct->product_name }}</h4>
                 <p class="price">
-                    @if (isset($product->price) && isset($product->discount))
+                    @if (isset($weddingProduct->price) && isset($product->discount))
                     @php
-                    $discountPrice = $product->price - ($product->price * $product->discount_percentage / 100);
+                    $discountPrice = $weddingProduct->price - ($weddingProduct->price * $weddingProduct->discount_percentage / 100);
                     @endphp
                     <span class="discounted">Rs. {{ number_format($discountPrice, 2) }}</span>
-                    <span class="original">Rs. {{ number_format($product->price, 2) }}</span>
+                    <span class="original">Rs. {{ number_format($weddingProduct->price, 2) }}</span>
                     @else
-                    <span class="price">Rs. {{ number_format($product->price, 2) }}</span>
+                    <span class="price">Rs. {{ number_format($weddingProduct->price, 2) }}</span>
                     @endif
                 </p>
             </div>

@@ -1,40 +1,3 @@
-    
-    <style>
-      /* Default transparent header */
-.main-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background: transparent;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  z-index: 1000;
-}
-
-.main-header.scrolled {
-  background: white;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-
-/* Additional styles for header content */
-.nav-list a {
-  color: black;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.main-header.scrolled .nav-list a {
-  color: black;
-}
-
-.menu-toggle,
-.donate-btn {
-  color: black;
-}
-
-    </style>
-
-
 <script>
   document.addEventListener("DOMContentLoaded", function () {
   const header = document.querySelector(".main-header");
@@ -52,7 +15,7 @@
     
     <header class="main-header">
   <div class="logo">
-    <img src="assets/img/logo-sq-copy_png.png" class="logo-img" alt="Logo" />
+    <img src="{{ asset('img/frontend/logo.png')}}" class="logo-img" alt="Logo" />
   </div>
 
   <div class="menu-toggle" id="menu-toggle">&#9776;</div>
