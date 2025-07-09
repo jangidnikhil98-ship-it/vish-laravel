@@ -40,7 +40,7 @@ Route::get('/returns-Policy', [PageController::class, 'returnsPolicy'])->name('p
 Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('page.privacyPolicy');
 Route::get('/blogs', [PageController::class, 'blogsPage'])->name('page.blogsPage');
 Route::get('blogs/{slug}', [PageController::class, 'innerBlog'])->name('page.innerBlog');
-Route::get('product/product-details', [PageController::class, 'productInnerPage'])->name('page.productInnerPage');
+Route::get('product/product-details/{id}', [PageController::class, 'productDetails'])->name('page.productDetails');
 Route::get('/dashboard', [PageController::class, 'dashboard'])->name('page.dashboard')->middleware('auth');
 
 Route::get('/fetch-products', [HomeController::class, 'fetchProducts'])->name('user.fetchProducts');

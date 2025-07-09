@@ -2548,3 +2548,11 @@ a.gobasket{
      color: rgba(22, 42, 38, 1);
      line-height: 20px;
  }
+
+ .prtyuj {
+    display: flex;
+    align-items: self-start;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}

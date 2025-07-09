@@ -244,13 +244,15 @@
         @foreach ($bestsellers as $bestsellersProduct)
         <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1000">
             <div class="product-card">
+                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->id)}}">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
                     <img src="{{ asset('storage/' .$bestsellersProduct->productImage[0]->image_url) }}"
                         class="default-img" alt="{{ $bestsellersProduct->name }}">
                     <img src="{{ asset('storage/' .$bestsellersProduct->productImage[1]->image_url) }}"
                         class="hover-img" alt="{{ $bestsellersProduct->name }} Hover">
-                </div>
+                </div></a>
+                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->id)}}">
                 <h4>{{ $bestsellersProduct->product_name}}</h4>
                 <p class="price">
                     @if (isset($bestsellersProduct->price) && isset($bestsellersProduct->discount))
@@ -264,6 +266,7 @@
                     <span class="price">Rs. {{ number_format($bestsellersProduct->price, 2) }}</span>
                     @endif
                 </p>
+                </a>
             </div>
         </div>
         @endforeach
@@ -533,13 +536,15 @@
         @foreach ($birthdayProducts as $product)
         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="product-card">
+                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->id)}}">
                 <div class="product-image">
                     <span class="sale-badge">Sale</span>
                     <img src="{{ asset('storage/' .$product->productImage[0]->image_url) }}" class="default-img"
                         alt="{{ $product->name }}">
                     <img src="{{ asset('storage/' .$product->productImage[1]->image_url) }}" class="hover-img"
                         alt="{{ $product->name }} Hover">
-                </div>
+                </div></a>
+                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->id)}}">
                 <h4>{{ $product->product_name }}</h4>
                 <p class="price">
                     @if (isset($product->price) && isset($product->discount))
@@ -552,6 +557,7 @@
                     <span class="price">Rs. {{ number_format($product->price, 2) }}</span>
                     @endif
                 </p>
+                </a>
             </div>
         </div>
         @endforeach

@@ -56,9 +56,10 @@ class PageController extends Controller
     {
         return view('frontend.pages.cricular_starter');
     }
-    public function productInnerPage(Request $request)
+    public function productDetails(Request $request,$id)
     {
-        return view('frontend.pages.product_inner_page');
+        $productDtails = Products::with('productImage')->where('id', $id)->first();
+        return view('frontend.pages.product_details',compact('productDtails'));
     }
     public function products(Request $request)
     {
