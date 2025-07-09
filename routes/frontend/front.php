@@ -40,17 +40,12 @@ Route::get('/returns-Policy', [PageController::class, 'returnsPolicy'])->name('p
 Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('page.privacyPolicy');
 Route::get('/blogs', [PageController::class, 'blogsPage'])->name('page.blogsPage');
 Route::get('blogs/{slug}', [PageController::class, 'innerBlog'])->name('page.innerBlog');
-Route::get('/products-inner-page', [PageController::class, 'productInnerPage'])->name('page.productInnerPage');
+Route::get('/products-details', [PageController::class, 'productInnerPage'])->name('page.productInnerPage');
 Route::get('/dashboard', [PageController::class, 'dashboard'])->name('page.dashboard')->middleware('auth');
 
 Route::get('/fetch-products', [HomeController::class, 'fetchProducts'])->name('user.fetchProducts');
-Route::get('/circular-freemium', [PageController::class, 'circularMarketplace'])->name('page.circularMarketplace');
-Route::get('/lca', [PageController::class, 'lca'])->name('page.lca');
-Route::get('/esg', [PageController::class, 'esg'])->name('page.esg');
-Route::get('/join-supplier', [PageController::class, 'joinSupplier'])->name('page.joinSupplier');
-Route::get('/circuler-freemium', [PageController::class, 'circulerFreemium'])->name('page.circulerFreemium');
-Route::get('/circular-marketplace', [PageController::class, 'circulermarketplacee'])->name('page.circulermarketplacee');
-Route::get('/why-procurecircular', [PageController::class, 'whyProcure'])->name('page.whyProcure');
+Route::get('/products', [PageController::class, 'products'])->name('page.products');
+Route::post('/search', [HomeController::class, 'search'])->name('search');
 
 Route::get('/get-latlong', function (Request $request) {
     return response()->json(getLatLong($request->query('country')));

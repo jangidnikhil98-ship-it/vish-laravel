@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Blogs;
+use App\Models\Products;
 
 class PageController extends Controller
 {
@@ -58,5 +59,12 @@ class PageController extends Controller
     public function productInnerPage(Request $request)
     {
         return view('frontend.pages.product_inner_page');
+    }
+    public function products(Request $request)
+    {
+        $allProducts = Products::with('productImage')
+        ->orderBy('created_at', 'desc')
+        ->paginate(16);
+        return view('frontend.pages.all_products',compact('allProducts'));
     }
 }

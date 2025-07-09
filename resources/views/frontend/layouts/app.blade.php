@@ -14,23 +14,17 @@
     <link href="{{ asset('css/frontend/style.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/owl.carousel.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/owl.theme.default.min.css') }}" rel="stylesheet">
-    <link rel="stylesheet" type="text/css"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-        <link rel="stylesheet" type="text/css"
-            href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/24.7.0/build/css/intlTelInput.min.css" />
-
-
-                <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/24.7.0/build/css/intlTelInput.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
 
     <script src="{{ asset('js/frontend/bootstrap.bundle.min.js') }}" defer></script>
     <script src="{{ asset('js/frontend/jquery-3.6.0.min.js') }}"></script>
     <script src="{{ asset('js/frontend/jquery.validate.min.js') }}"></script>
     <script src="{{ asset('js/frontend/toastr.min.js') }}"></script>
     <script src="{{ asset('js/frontend/owl.carousel.min.js') }}"></script>
-    <script src="{{ asset('js/frontend/intlTelInput.min.js') }}"></script>
-    <script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key=99159612-aff5-4c96-ac67-15b4c0729191"></script>
     
 
 </head>

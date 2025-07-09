@@ -217,7 +217,6 @@
     <div class="container">
         <div class="trending-heading">
             <h2 class="site-title">Trending Items</h2>
-            <a href="#">View More</a>
         </div>
         <div class="row" data-aos="fade-up" data-aos-duration="1000">
             <div class="owl-carousel owl-theme owl-carousel5">
@@ -526,48 +525,8 @@
 
     </div>
 </section>
-
 <section class="product-section container">
-    <div class="trending-heading">
-        <h2 class="site-title">Anniversary Special</h2>
-    </div>
-    <div class="row g-4">
-        <!-- Product Card -->
-        @if($weddingProducts->count() > 0)
-        @foreach ($weddingProducts as $weddingProduct)
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('storage/' .$weddingProduct->productImage[0]->image_url) }}" class="default-img"
-                        alt="{{ $weddingProduct->name }}">
-                    <img src="{{ asset('storage/' .$weddingProduct->productImage[1]->image_url) }}" class="hover-img"
-                        alt="{{ $weddingProduct->name }} Hover">
-                </div>
-                <h4>{{ $weddingProduct->product_name }}</h4>
-                <p class="price">
-                    @if (isset($weddingProduct->price) && isset($product->discount))
-                    @php
-                    $discountPrice = $weddingProduct->price - ($weddingProduct->price * $weddingProduct->discount_percentage / 100);
-                    @endphp
-                    <span class="discounted">Rs. {{ number_format($discountPrice, 2) }}</span>
-                    <span class="original">Rs. {{ number_format($weddingProduct->price, 2) }}</span>
-                    @else
-                    <span class="price">Rs. {{ number_format($weddingProduct->price, 2) }}</span>
-                    @endif
-                </p>
-            </div>
-        </div>
-        @endforeach
-        @endif
-        <!-- Continue duplicating for other products... -->
-    </div>
-    <div class="view-all-wrapper mt-5">
-        <button class="view-all-btn">View all</button>
-    </div>
-</section>
-<section class="product-section container">
-    <h2 class="mb-4">Birthday Special</h2>
+    <h2 class="mb-4">Birthday And Anniversary Special</h2>
     <div class="row g-4">
         <!-- Product Card -->
         @if($birthdayProducts->count() > 0)
