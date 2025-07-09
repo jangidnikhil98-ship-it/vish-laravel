@@ -8,7 +8,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{ asset('img/favicon.png') }}">
-    <title>{{ config('app.name', 'Procure') }}</title>
+    <title>{{ config('app.name', 'vishwakarmagifts') }}</title>
     <link href="{{ asset('css/frontend/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/toastr.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/style.css') }}" rel="stylesheet">

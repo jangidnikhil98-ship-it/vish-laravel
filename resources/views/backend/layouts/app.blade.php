@@ -11,7 +11,7 @@
         content="admin template, Zono admin template, dashboard template, flat admin template, responsive admin template, web app">
     <meta name="author" content="pixelstrap">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Procure Admin</title>
+    <title>Vishwakarma Gifts Admin</title>
     <!-- Google font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="shortcut icon" href="{{ asset('img/favicon.png') }}">

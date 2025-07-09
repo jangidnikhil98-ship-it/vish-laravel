@@ -40,7 +40,7 @@ Route::get('/returns-Policy', [PageController::class, 'returnsPolicy'])->name('p
 Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('page.privacyPolicy');
 Route::get('/blogs', [PageController::class, 'blogsPage'])->name('page.blogsPage');
 Route::get('blogs/{slug}', [PageController::class, 'innerBlog'])->name('page.innerBlog');
-Route::get('/products-details', [PageController::class, 'productInnerPage'])->name('page.productInnerPage');
+Route::get('product/product-details', [PageController::class, 'productInnerPage'])->name('page.productInnerPage');
 Route::get('/dashboard', [PageController::class, 'dashboard'])->name('page.dashboard')->middleware('auth');
 
 Route::get('/fetch-products', [HomeController::class, 'fetchProducts'])->name('user.fetchProducts');
@@ -53,15 +53,10 @@ Route::get('/get-latlong', function (Request $request) {
 
 // Supplier Routes
 Route::post('/basket-data-save', [TemporaryBasketController::class, 'basketDataSave'])->name('temporary.basketDataSave');
-Route::post('/process-payment', [PaymentController::class, 'processPayment'])->name('payment.processPayment');
+Route::get('product/checkout', [PaymentController::class, 'productCheckout'])->name('page.productCheckout');
+Route::get('/pay', [PaymentController::class, 'create'])->name('payment.create');
+Route::post('/payment-success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');
 
-Route::post('/add-card', [PaymentController::class, 'addCard'])->name('addCard');
-
-Route::post('/select-card', [PaymentController::class, 'selectCard'])->name('selectCard');
-
-Route::get('payment-cancelled', [PaymentController::class, 'failedForProduct']);
-Route::get('buyer/thank-you', [PaymentController::class, 'thankYouPage'])->name('thankYouPage');
-Route::get('buyer/thank-you-buyer', [PaymentController::class, 'thankYouPageBuyer'])->name('thankYouPageBuyer');
 Route::post('stripe/webhook', [StripeWebhooksController::class, 'handleWebhook']);
 
 Route::get('/registration', [RegisterController::class, 'registration'])->name('auth.registration');

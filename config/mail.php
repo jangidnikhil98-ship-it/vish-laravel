@@ -108,8 +108,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@procurecircular.com'),
-        'name' => env('MAIL_FROM_NAME', 'Procure'),
+        'address' => env('MAIL_FROM_ADDRESS', 'giftsvishwakarma@gmail.com'),
+        'name' => env('MAIL_FROM_NAME', 'vishwakarmagifts'),
     ],
 
     /*
