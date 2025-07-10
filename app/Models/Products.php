@@ -33,12 +33,6 @@ class Products extends Model
         return $this->hasMany(ProductImages::class, 'product_id', 'id');
     }
 
-    public function favouriteProduct()
-    {
-        return $this->hasOne(FavouritesProducts::class, 'product_id', 'id')
-            ->where('user_id', auth()->id());
-    }
-
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
@@ -46,5 +40,10 @@ class Products extends Model
     public function mainImage()
     {
         return $this->hasOne(ProductImages::class, 'product_id')->where('image_type', 1);
+    }
+
+    public function productRatting()
+    {
+        return $this->hasMany(Ratting::class, 'product_id', 'id');
     }
 }

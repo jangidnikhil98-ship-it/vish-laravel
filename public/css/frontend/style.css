@@ -2742,3 +2742,7 @@ button.add-to-cart.donate-btn {
     padding: 4px;
     border-radius: 5px;
 }
+.gift-wrap-active{
+    background-color: #4a2c2a !important;
+    color: white !important;
+}

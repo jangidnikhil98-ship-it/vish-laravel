@@ -11,11 +11,17 @@ class Basket extends Model
     protected $table = 'basket';
     protected $fillable = [
         'user_id',
+        'guest_id',
         'product_id',
         'quantity',
-        'amount',
-        'trade_amount',
-        'address_id'
+        'price',
+        'product_type',
+        'product_size',
+        'front_image_url',
+        'back_image_url',
+        'front_print_text',
+        'back_print_text',
+        'product_mode',
     ];
     protected $hidden = [];
     protected $casts = [];

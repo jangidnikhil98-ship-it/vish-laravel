@@ -8,7 +8,7 @@ use App\Http\Controllers\Frontend\Auth\ForgotPasswordController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\StripeWebhooksController;
-use App\Http\Controllers\Frontend\TemporaryBasketController;
+use App\Http\Controllers\Frontend\BasketController;
 use Illuminate\Http\Request;
 
 /*
@@ -52,7 +52,7 @@ Route::get('/get-latlong', function (Request $request) {
 });
 
 // Supplier Routes
-Route::post('/basket-data-save', [TemporaryBasketController::class, 'basketDataSave'])->name('temporary.basketDataSave');
+Route::post('/basket-data-save', [BasketController::class, 'basketDataSave'])->name('basket.basketDataSave');
 Route::get('product/checkout', [PaymentController::class, 'productCheckout'])->name('page.productCheckout');
 Route::get('/pay', [PaymentController::class, 'create'])->name('payment.create');
 Route::post('/payment-success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');

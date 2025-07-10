@@ -58,7 +58,7 @@ class PageController extends Controller
     }
     public function productDetails(Request $request,$id)
     {
-        $productDtails = Products::with('productImage')->where('id', $id)->first();
+        $productDtails = Products::with('productImage','productRatting')->where('id', $id)->first();
         return view('frontend.pages.product_details',compact('productDtails'));
     }
     public function products(Request $request)

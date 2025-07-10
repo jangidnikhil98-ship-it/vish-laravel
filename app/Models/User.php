@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable,SoftDeletes;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -53,53 +53,10 @@ class User extends Authenticatable
     {
         return $this->hasOne(Address::class)->where('is_primary', 1);
     }
-    public function companyDetails()
-    {
-        return $this->hasOne(CompanyDetail::class);
-    }
+   
 
     public function billingDetails()
     {
         return $this->hasOne(BillingAddress::class)->where('is_primary', 1);
-    }
-
-    public function subscription()
-    {
-        return $this->hasOne(SubscriptionHistory::class, 'id', 'current_subscription_id')
-            ->where('payment_status', 'succeeded')
-            ->where('expire_date', '>', now())
-            ->orderByDesc('expire_date');
-    }
-
-    public function isSubscribed()
-    {
-        return $this->subscription()->exists();
-    }
-
-    public function hasActiveSubscription($planName = null)
-    {
-        $subscription = $this->subscription; // Get the subscription relationship
-        
-        if (!$subscription || $subscription->expire_date <= now()) {
-            return false;
-        }
-    
-        if ($planName) {
-            // Ensure that user exists before accessing subscription_name
-            return isset($subscription->user) && 
-                   trim(strtolower($subscription->user->subscription_name)) === trim(strtolower($planName));
-        }
-    
-        return true;
-    }
-
-    public function nextPaymentDate()
-    {
-        return optional($this->subscription)->next_payment_date;
-    }
-
-    public function subscriptionName()
-    {
-        return $this->subscription ? $this->subscription->subscription_name : 'Free';
     }
 }

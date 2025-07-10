@@ -13,18 +13,17 @@ return new class extends Migration
     {
         Schema::create('orders_list', function (Blueprint $table) {
             $table->id();
-            $table->string('order_id')->nullable();
-            $table->unsignedBigInteger('user_id');
-            $table->string('payment_status')->default('pending');
+            $table->unsignedBigInteger('order_id')->nullable();
+            $table->unsignedBigInteger('product_id')->nullable();
+            $table->unsignedBigInteger('address_id')->nullable();
+            $table->integer('quantity')->nullable();
             $table->decimal('price', 10, 2)->nullable();
-            $table->decimal('trade_price', 10, 2)->nullable();
-            $table->enum('order_status', ['Unconfirmed', 'Confirmed ', 'In Shipment', 'Delivered','Rejected','Cancelled']);
-            $table->integer('billing_address_id');
-            $table->date('delivery_date')->nullable();
-            $table->string('receiver_name')->nullable();
+            $table->string('delivery_status');
+            $table->string('product_type')->nullable();
+            $table->string('product_size')->nullable();
+            $table->string('image_url')->nullable();
+            $table->string('print_text')->nullable();
             $table->timestamps();
-
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

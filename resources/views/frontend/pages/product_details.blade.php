@@ -1,104 +1,137 @@
 @extends('frontend.layouts.app')
 @section('content')
-<section class="product-inner-page-content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-6">
-                <div class="product-details-outer">
-                    <div class="image-wrapper-details">
-                        <img src="{{ asset('storage/' .$productDtails->productImage[0]->image_url) }}"
+section class="product-inner-page-content">
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="product-details-outer">
+                <div class="image-wrapper-details">
+                    <img src="{{ asset('storage/' .$productDtails->productImage[0]->image_url) }}" class="default-img"
+                        alt="{{ $productDtails->name }}">
+                </div>
+                <div class="product-detailsimages">
+                    <div class="product-detailsimages-list active"> <img
+                            src="{{ asset('storage/' .$productDtails->productImage[1]->image_url) }}"
+                            class="default-img" alt="{{ $productDtails->name }}"></div>
+                    @if(isset($productDtails->productImage[2]))
+                    <div class="product-detailsimages-list">
+                        <img src="{{ asset('storage/' . $productDtails->productImage[2]->image_url) }}"
                             class="default-img" alt="{{ $productDtails->name }}">
                     </div>
-                    <div class="product-detailsimages">
-                        <div class="product-detailsimages-list active"> <img
-                                src="{{ asset('storage/' .$productDtails->productImage[1]->image_url) }}"
-                                class="default-img" alt="{{ $productDtails->name }}"></div>
-                        @if(isset($productDtails->productImage[2]))
-                        <div class="product-detailsimages-list">
-                            <img src="{{ asset('storage/' . $productDtails->productImage[2]->image_url) }}"
-                                class="default-img" alt="{{ $productDtails->name }}">
-                        </div>
-                        @endif
+                    @endif
 
-                        {{-- Third image (conditionally shown) --}}
-                        @if(isset($productDtails->productImage[3]))
-                        <div class="product-detailsimages-list">
-                            <img src="{{ asset('storage/' . $productDtails->productImage[3]->image_url) }}"
-                                class="default-img" alt="{{ $productDtails->name }}">
-                        </div>
-                        @endif
+                    @if(isset($productDtails->productImage[3]))
+                    <div class="product-detailsimages-list">
+                        <img src="{{ asset('storage/' . $productDtails->productImage[3]->image_url) }}"
+                            class="default-img" alt="{{ $productDtails->name }}">
                     </div>
-
+                    @endif
                 </div>
             </div>
-            {{-- {{dd($productDtails->product_type);}} --}}
-            <div class="col-md-6">
-                <div class="product-details-outer">
-                    <h1 class="product-title">{{$productDtails->product_name}}</h1>
-                    <div class="rating">★★★★★ (6 reviews)</div>
-                    <p class="price">Rs. 690.00 <span class="sale">Rs. 1,490.00</span> <span class="sale">Sale</span>
-                    </p>
-                    <p class="features">Made From Himalayan Deodar Wood</p>
-                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Shipping </span></p>
-                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Wooden Stand </span></p>
-                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Damage Cover </span></p>
-                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Photo Customization </span></p>
-                    @if($productDtails->product_type === 'frame')
-                    <div class="size-options">
-                        <button>5x4 Inch</button>
-                        <button class="best-value">6x4 Inch<</button>
-                        <button>8x6 Inch</button>
-                        <button>10x8 Inch</button>
-                        <button>12x9 Inch</button>
-                    </div>
-                    @elseif($productDtails->product_type === 'slice')
-                    <div class="size-options">
-                        <button class="best-value">6 inches</button>
-                        <button>8 inches</button>
-                    </div>
-                    @endif  
+        </div>
 
-                    <div class="variation-options">
-                        <button class="most-popular">One Side Photo & Message</button>
-                        <button>Both Sides Photos & Messages</button>
-                    </div>
-                    <div class="gift-wrap">
-                        <button>No</button>
-                        <button>Yes (+₹50)</button>
-                    </div>
-                    <div class="customize-section">
-                        <p>Customize Your Product Before Order! 🎉</p>
-                        <input type="text" placeholder="Front Side Message" />
-                        <div class="document-upload creat-artisttoken mb-sm-2 mb-0">
-                            <div class="form-group">
-                                <div class="dropzone dropzone-single dz-clickable" data-toggle="dropzone"
-                                    data-dropzone-url="http://">
-                                    <div class="dz-default dz-message">
-                                        <div class="upload-doc">
-                                            <img src="{{ asset('img/frontend/upload.svg')}}" alt="" class="img-fluid">
-                                        </div>
-                                        <h6>Upload a copy of your ID document (Back-side).</h6>
-                                        <input type="file">
-                                        <span>User.jpg</span>
+        <div class="col-md-6">
+            <div class="product-details-outer">
+                <h1 class="product-title">{{$productDtails->product_name}}</h1>
+                <div class="rating">★★★★★ (6 reviews)</div>
+                <p class="price">Rs. 690.00 <span class="sale">Rs. 1,490.00</span> <span class="sale">Sale</span>
+                </p>
+                <p class="features">Made From Himalayan Deodar Wood</p>
+                <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Shipping </span></p>
+                <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Wooden Stand </span></p>
+                <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Damage Cover </span></p>
+                <p class="features"><i class="fa-solid fa-plus"></i> <span> Photo Customization </span></p>
+
+                <!-- Hidden fields for product data -->
+                <input type="hidden" id="product_id" value="{{ $productDtails->id }}">
+                <input type="hidden" id="product_type" value="{{ $productDtails->product_type }}">
+                <input type="hidden" id="product_price" value="{{ $productDtails->price }}">
+                <input type="hidden" id="discounted_price"
+                    value="{{ $productDtails->discounted_price ?? $productDtails->price }}">
+                {{-- {{dd($productDtails->product_type);}} --}}
+                @if($productDtails->product_type === 'frame')
+                <div class="size-options">
+                    <button type="button" data-size="5x4">5x4 Inch</button>
+                    <button type="button" class="best-value" data-size="6x4">6x4 Inch</button>
+                    <button type="button" data-size="8x6">8x6 Inch</button>
+                    <button type="button" data-size="10x8">10x8 Inch</button>
+                    <button type="button" data-size="12x9">12x9 Inch</button>
+                </div>
+                <input type="hidden" id="selected_size" value="6x4"> <!-- Default selected size -->
+                @elseif($productDtails->product_type === 'slice')
+                <div class="size-options">
+                    <button type="button" class="best-value" data-size="6">6 inches</button>
+                    <button type="button" data-size="8">8 inches</button>
+                </div>
+                <input type="hidden" id="selected_size" value="6"> <!-- Default selected size -->
+                @endif
+
+                <div class="variation-options">
+                    <button type="button" class="most-popular" data-variation="one_side">One Side Photo &
+                        Message</button>
+                    <button type="button" data-variation="both_sides">Both Sides Photos & Messages</button>
+                </div>
+                <input type="hidden" id="selected_variation" value="one_side"> <!-- Default selection -->
+
+                <div class="gift-wrap">
+                    <button type="button" data-gift="no" class="gift-wrap-active">No</button>
+                    <button type="button" data-gift="yes">Yes (+₹50)</button>
+                </div>
+                <input type="hidden" id="gift_wrapping" value="no"> <!-- Default selection -->
+
+                <div class="customize-section">
+                    <p>Customize Your Product Before Order! 🎉</p>
+                    <input type="text" id="front_message" placeholder="Front Side Message" class="form-control mb-2"
+                        required>
+                    <input type="text" id="back_message" placeholder="Back Side Message" class="form-control mb-2"
+                        style="display:none;">
+
+                    <div class="document-upload creat-artisttoken mb-sm-2 mb-0">
+                        <div class="form-group">
+                            <div class="dropzone dropzone-single dz-clickable" data-toggle="dropzone"
+                                data-dropzone-url="http://">
+                                <div class="dz-default dz-message">
+                                    <div class="upload-doc">
+                                        <img src="{{ asset('img/frontend/upload.svg')}}" alt="" class="img-fluid">
                                     </div>
+                                    <h6>Upload Front Image</h6>
+                                    <input type="file" id="front_image" accept="image/*" required>
+                                    <span class="file-name"></span>
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        <div class="prtyuj">
-                            <div class="practice-plus-minus">
-                                <button class="minus">-</button>
-                                <input type="text" id="mtr_quantity" value="1" class="valid" aria-invalid="false">
-                                <button class="plus">+</button>
+                    <div class="document-upload creat-artisttoken mb-sm-2 mb-0" id="back_image_upload"
+                        style="display:none;">
+                        <div class="form-group">
+                            <div class="dropzone dropzone-single dz-clickable" data-toggle="dropzone"
+                                data-dropzone-url="http://">
+                                <div class="dz-default dz-message">
+                                    <div class="upload-doc">
+                                        <img src="{{ asset('img/frontend/upload.svg')}}" alt="" class="img-fluid">
+                                    </div>
+                                    <h6>Upload Back Image</h6>
+                                    <input type="file" id="back_image" accept="image/*">
+                                    <span class="file-name"></span>
+                                </div>
                             </div>
-                            <button class="add-to-cart donate-btn" id="add-to-basket">Add to Cart</button>
                         </div>
+                    </div>
 
+                    <div class="prtyuj">
+                        <div class="practice-plus-minus">
+                            <button type="button" class="minus">-</button>
+                            <input type="number" id="mtr_quantity" value="1" min="1" class="valid" aria-invalid="false">
+                            <button type="button" class="plus">+</button>
+                        </div>
+                        <button class="add-to-cart donate-btn" id="add-to-basket">Add to Cart</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 </section>
 
 <section class="product-section container">
@@ -172,33 +205,28 @@
     <h3 class="mb-4" style="color: #613a18;">Customer Reviews</h3>
 
     <div class="reviews-list mb-4">
+        @forelse($productDtails->productRatting as $review)
         <div class="single-review border-bottom pb-3 mb-3">
-            <strong>Priya Sharma</strong>
-            <span class="text-warning">★★★★★</span>
-            <p>Absolutely loved the quality! It was a perfect anniversary gift. Highly recommended.</p>
+            <strong>{{ $review->first_name .' '. $review->last_name ?? 'Anonymous' }}</strong>
+
+            {{-- Display star ratings --}}
+            <span class="text-warning">
+                @for ($i = 1; $i <= 5; $i++) @if ($i <=$review->rating)
+                    ★
+                    @else
+                    ☆
+                    @endif
+                    @endfor
+            </span>
+
+            <p>{{ $review->comment }}</p>
         </div>
-        <div class="single-review border-bottom pb-3 mb-3">
-            <strong>Rahul Verma</strong>
-            <span class="text-warning">★★★★☆</span>
-            <p>Beautifully crafted. Just wish the delivery was a bit faster.</p>
-        </div>
-        <div class="single-review border-bottom pb-3 mb-3">
-            <strong>Meena Kapoor</strong>
-            <span class="text-warning">★★★★★</span>
-            <p>This wooden frame is so unique! The engraving was neat and exactly as I wanted.</p>
-        </div>
-        <div class="single-review border-bottom pb-3 mb-3">
-            <strong>Aman Gupta</strong>
-            <span class="text-warning">★★★★★</span>
-            <p>Perfect gift idea. Great packaging, timely delivery, and beautiful finish.</p>
-        </div>
-        <div class="single-review border-bottom pb-3 mb-3">
-            <strong>Sneha Joshi</strong>
-            <span class="text-warning">★★★★☆</span>
-            <p>Really happy with the customization. Will order again for birthdays!</p>
-        </div>
+        @empty
+        <p>No reviews yet. Be the first to review this product!</p>
+        @endforelse
     </div>
 </section>
+
 
 
 <script>
@@ -234,42 +262,174 @@
 
             });
 
-            $(document).on('click', '#add-to-basket', function (e) {
-                e.preventDefault();
-                const productId = $(this).data('product-id');
-                const quantity = $('#mtr_quantity').val();
-                const minimumOrderQty = $('#minimum_order_qty').val();
-                const amount = $('.total_amount').text().replace(/[^0-9.-]+/g, "");
-                if (quantity < minimumOrderQty) {
-                    toastr.warning(`Quantity cannot be less than ${minimumOrderQty}`);
-                    $(this).val(minimumOrderQty); // Reset to minimum
-                    return false;
+             $('.size-options button').click(function() {
+            $('.size-options button').removeClass('active');
+            $(this).addClass('active');
+            $('#selected_size').val($(this).data('size'));
+        });
+         $('.size-options button').click(function() {
+        $(this).siblings().removeClass('best-value');
+        $(this).addClass('best-value');
+        const selectedSize = $(this).data('size');
+        $('#selected_size').val(selectedSize);
+    });
+    
+       $('.gift-wrap button').click(function() {
+        $(this).siblings().removeClass('gift-wrap-active');
+        $(this).addClass('gift-wrap-active');
+        const giftOption = $(this).data('gift');
+        $('#gift_wrapping').val(giftOption);
+    });
+    
+    // Trigger click on the default selected button
+    $('.gift-wrap .gift-wrap-active').trigger('click');
+    $('.size-options .best-value').trigger('click');
+
+     $('.variation-options button').click(function() {
+        $(this).siblings().removeClass('most-popular');
+        $(this).addClass('most-popular');
+        const selectedVariation = $(this).data('variation');
+        $('#selected_variation').val(selectedVariation);
+        
+        // Show/hide back message and image fields based on selection
+        if (selectedVariation === 'both_sides') {
+            $('#back_message').show().attr('required', true);
+            $('#back_image_upload').show();
+            $('#back_image').attr('required', true);
+        } else {
+            $('#back_message').hide().removeAttr('required');
+            $('#back_image_upload').hide();
+            $('#back_image').removeAttr('required');
+        }
+    });
+    
+    // Trigger click on the default selected button
+    $('.variation-options .most-popular').trigger('click');
+        // Variation selection
+        $('.variation-options button').click(function() {
+            $('.variation-options button').removeClass('active');
+            $(this).addClass('active');
+            const variation = $(this).data('variation');
+            $('#selected_variation').val(variation);
+            
+            // Show/hide back message and image based on variation
+            if (variation === 'both_sides') {
+                $('#back_message').show().attr('required', true);
+                $('#back_image_upload').show();
+                if ($('#back_image').prop('required') !== true) {
+                    $('#back_image').attr('required', true);
                 }
-              $.ajax({
-                url: "{{ route('frontend.temporary.basketDataSave') }}",
+            } else {
+                $('#back_message').hide().removeAttr('required');
+                $('#back_image_upload').hide();
+                $('#back_image').removeAttr('required');
+            }
+        });
+
+        // Gift wrapping selection
+        $('.gift-wrap button').click(function() {
+            $('.gift-wrap button').removeClass('active');
+            $(this).addClass('active');
+            $('#gift_wrapping').val($(this).data('gift'));
+        });
+
+        // File upload display
+        $('input[type="file"]').change(function() {
+            const fileName = $(this).val().split('\\').pop();
+            $(this).siblings('.file-name').text(fileName);
+        });
+
+        // Quantity controls
+        $('.minus').click(function() {
+            var $input = $(this).siblings('input'); 
+            var count = parseInt($input.val(), 10) - 1; 
+            count = Math.max(count, 1); 
+            $input.val(count).change(); 
+        });  
+        
+        $('.plus').click(function() {
+            var $input = $(this).siblings('input'); 
+            var count = parseInt($input.val(), 10) + 1; 
+            $input.val(count).change(); 
+        });
+
+        // Add to cart functionality
+        $('#add-to-basket').click(function(e) {
+            e.preventDefault();
+            
+            // Validate required fields
+            const frontImage = $('#front_image')[0].files[0];
+            if (!frontImage) {
+                toastr.error('Please upload a front image');
+                return;
+            }
+            
+            if ($('#selected_variation').val() === 'both_sides' && !$('#back_image')[0].files[0]) {
+                toastr.error('Please upload a back image for this variation');
+                return;
+            }
+            
+            if (!$('#front_message').val()) {
+                toastr.error('Please enter a front message');
+                return;
+            }
+            
+            // Collect all data
+            const formData = new FormData();
+            formData.append('product_id', $('#product_id').val());
+            formData.append('product_type', $('#product_type').val());
+            formData.append('size', $('#selected_size').val());
+            formData.append('variation', $('#selected_variation').val());
+            formData.append('gift_wrapping', $('#gift_wrapping').val());
+            formData.append('front_message', $('#front_message').val());
+            formData.append('back_message', $('#back_message').val() || '');
+            formData.append('quantity', $('#mtr_quantity').val());
+            formData.append('price', $('#discounted_price').val());
+            formData.append('front_image', frontImage);
+            
+            if ($('#selected_variation').val() === 'both_sides') {
+                formData.append('back_image', $('#back_image')[0].files[0]);
+            }
+            
+            formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
+
+            // Submit via AJAX
+            $.ajax({
+                url: "{{ route('frontend.basket.basketDataSave') }}",
                 type: 'POST',
-                beforeSend: function () {
+                data: formData,
+                processData: false,
+                contentType: false,
+                beforeSend: function() {
                     $(".loderClass").show();
-                    isRequestInProgress = true;
                 },
-                complete: function () {
+                complete: function() {
                     $(".loderClass").hide();
-                    isRequestInProgress = false;
-                },
-                data: {
-                    _token: $('meta[name="csrf-token"]').attr('content'),
-                    product_id: productId,
-                    quantity: quantity,
-                    amount: amount,
                 },
                 success: function(response) {
-                  toastr.success('Added to basket successfully.Please login or signup to see your basket.');
+                    if (response.success) {
+                        toastr.success(response.message);
+                        // Update cart count if needed
+                        if (response.cart_count) {
+                            $('.cart-count').text(response.cart_count);
+                        }
+                    } else {
+                        toastr.error(response.message);
+                    }
                 },
-                error: function(xhr, status, error) {
-                    alert('There was an error adding the product to the basket.');
+                error: function(xhr) {
+                    const errors = xhr.responseJSON.errors;
+                    if (errors) {
+                        $.each(errors, function(key, value) {
+                            toastr.error(value[0]);
+                        });
+                    } else {
+                        toastr.error('There was an error adding the product to the basket.');
+                    }
                 }
             });
-            });
+        });
+    
        });
 </script>
 @endsection
