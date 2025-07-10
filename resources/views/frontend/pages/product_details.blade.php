@@ -6,19 +6,35 @@
             <div class="col-md-6">
                 <div class="product-details-outer">
                     <div class="image-wrapper-details">
-                        <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Thumbnail 1">
+                        <img src="{{ asset('storage/' .$productDtails->productImage[0]->image_url) }}"
+                            class="default-img" alt="{{ $productDtails->name }}">
                     </div>
                     <div class="product-detailsimages">
-                        <div class="product-detailsimages-list active"> <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Thumbnail 1"></div>
-                        <div class="product-detailsimages-list"> <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Thumbnail 1"></div>
-                        <div class="product-detailsimages-list"> <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Thumbnail 1"></div>
+                        <div class="product-detailsimages-list active"> <img
+                                src="{{ asset('storage/' .$productDtails->productImage[1]->image_url) }}"
+                                class="default-img" alt="{{ $productDtails->name }}"></div>
+                        @if(isset($productDtails->productImage[2]))
+                        <div class="product-detailsimages-list">
+                            <img src="{{ asset('storage/' . $productDtails->productImage[2]->image_url) }}"
+                                class="default-img" alt="{{ $productDtails->name }}">
+                        </div>
+                        @endif
+
+                        {{-- Third image (conditionally shown) --}}
+                        @if(isset($productDtails->productImage[3]))
+                        <div class="product-detailsimages-list">
+                            <img src="{{ asset('storage/' . $productDtails->productImage[3]->image_url) }}"
+                                class="default-img" alt="{{ $productDtails->name }}">
+                        </div>
+                        @endif
                     </div>
 
                 </div>
             </div>
+            {{-- {{dd($productDtails->product_type);}} --}}
             <div class="col-md-6">
                 <div class="product-details-outer">
-                    <h1 class="product-title">Personalized Wooden Slice Photo Frame – Wedding Anniversary</h1>
+                    <h1 class="product-title">{{$productDtails->product_name}}</h1>
                     <div class="rating">★★★★★ (6 reviews)</div>
                     <p class="price">Rs. 690.00 <span class="sale">Rs. 1,490.00</span> <span class="sale">Sale</span>
                     </p>
@@ -27,13 +43,21 @@
                     <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Wooden Stand </span></p>
                     <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Damage Cover </span></p>
                     <p class="features"><i class="fa-solid fa-plus"></i> <span> Photo Customization </span></p>
+                    @if($productDtails->product_type === 'frame')
                     <div class="size-options">
-                        <button>4 to 5 inches</button>
-                        <button class="best-value">5 to 6 inches</button>
-                        <button>6 to 7 inches</button>
-                        <button>7 to 8 inches</button>
-                        <button>8 to 9 inches</button>
+                        <button>5x4 Inch</button>
+                        <button class="best-value">6x4 Inch<</button>
+                        <button>8x6 Inch</button>
+                        <button>10x8 Inch</button>
+                        <button>12x9 Inch</button>
                     </div>
+                    @elseif($productDtails->product_type === 'slice')
+                    <div class="size-options">
+                        <button class="best-value">6 inches</button>
+                        <button>8 inches</button>
+                    </div>
+                    @endif  
+
                     <div class="variation-options">
                         <button class="most-popular">One Side Photo & Message</button>
                         <button>Both Sides Photos & Messages</button>
@@ -46,29 +70,30 @@
                         <p>Customize Your Product Before Order! 🎉</p>
                         <input type="text" placeholder="Front Side Message" />
                         <div class="document-upload creat-artisttoken mb-sm-2 mb-0">
-                <div class="form-group">
-                  <div class="dropzone dropzone-single dz-clickable" data-toggle="dropzone" data-dropzone-url="http://">
-                    <div class="dz-default dz-message">
-                      <div class="upload-doc">
-                        <img src="{{ asset('img/frontend/upload.svg')}}" alt="" class="img-fluid">
-                      </div>
-                      <h6>Upload a copy of your ID document (Back-side).</h6>
-                      <input type="file">
-                      <span>User.jpg</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-                   
+                            <div class="form-group">
+                                <div class="dropzone dropzone-single dz-clickable" data-toggle="dropzone"
+                                    data-dropzone-url="http://">
+                                    <div class="dz-default dz-message">
+                                        <div class="upload-doc">
+                                            <img src="{{ asset('img/frontend/upload.svg')}}" alt="" class="img-fluid">
+                                        </div>
+                                        <h6>Upload a copy of your ID document (Back-side).</h6>
+                                        <input type="file">
+                                        <span>User.jpg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="prtyuj">
-                        <div class="practice-plus-minus">
-                            <button class="minus">-</button>
-                            <input type="text" id="mtr_quantity" value="1" class="valid" aria-invalid="false">
-                            <button class="plus">+</button>
+                            <div class="practice-plus-minus">
+                                <button class="minus">-</button>
+                                <input type="text" id="mtr_quantity" value="1" class="valid" aria-invalid="false">
+                                <button class="plus">+</button>
+                            </div>
+                            <button class="add-to-cart donate-btn" id="add-to-basket">Add to Cart</button>
                         </div>
-                        <button class="add-to-cart donate-btn">Add to Cart</button>
-                        </div>
-                      
+
                     </div>
                 </div>
             </div>
@@ -207,6 +232,43 @@
              var totalPrice = discounted_price*value;
              $('.total_amount').text(totalPrice.toFixed(2) + ' ');
 
+            });
+
+            $(document).on('click', '#add-to-basket', function (e) {
+                e.preventDefault();
+                const productId = $(this).data('product-id');
+                const quantity = $('#mtr_quantity').val();
+                const minimumOrderQty = $('#minimum_order_qty').val();
+                const amount = $('.total_amount').text().replace(/[^0-9.-]+/g, "");
+                if (quantity < minimumOrderQty) {
+                    toastr.warning(`Quantity cannot be less than ${minimumOrderQty}`);
+                    $(this).val(minimumOrderQty); // Reset to minimum
+                    return false;
+                }
+              $.ajax({
+                url: "{{ route('frontend.temporary.basketDataSave') }}",
+                type: 'POST',
+                beforeSend: function () {
+                    $(".loderClass").show();
+                    isRequestInProgress = true;
+                },
+                complete: function () {
+                    $(".loderClass").hide();
+                    isRequestInProgress = false;
+                },
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
+                    product_id: productId,
+                    quantity: quantity,
+                    amount: amount,
+                },
+                success: function(response) {
+                  toastr.success('Added to basket successfully.Please login or signup to see your basket.');
+                },
+                error: function(xhr, status, error) {
+                    alert('There was an error adding the product to the basket.');
+                }
+            });
             });
        });
 </script>

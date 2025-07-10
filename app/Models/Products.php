@@ -22,7 +22,8 @@ class Products extends Model
         'height',
         'stock_quantity',
         'status',
-        'product_type'
+        'product_type',
+        'product_for',
     ];
     protected $hidden = [];
     protected $casts = [];

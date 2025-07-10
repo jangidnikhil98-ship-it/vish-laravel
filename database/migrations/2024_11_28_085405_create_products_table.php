@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('sku')->nullable();
             $table->string('product_type')->nullable();
+            $table->string('product_for')->nullable();
             $table->string('product_name', 191)->nullable();
             $table->text('description')->nullable();
             $table->decimal('weight', 15, 2)->comment('kg')->nullable();
