@@ -8,6 +8,12 @@
                     <div class="image-wrapper-details">
                         <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Thumbnail 1">
                     </div>
+                    <div class="product-detailsimages">
+                        <div class="product-detailsimages-list active"> <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Thumbnail 1"></div>
+                        <div class="product-detailsimages-list"> <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Thumbnail 1"></div>
+                        <div class="product-detailsimages-list"> <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Thumbnail 1"></div>
+                    </div>
+
                 </div>
             </div>
             <div class="col-md-6">
@@ -17,10 +23,10 @@
                     <p class="price">Rs. 690.00 <span class="sale">Rs. 1,490.00</span> <span class="sale">Sale</span>
                     </p>
                     <p class="features">Made From Himalayan Deodar Wood</p>
-                    <p class="features"><i class="fa-solid fa-plus"></i> Free Shipping</p>
-                    <p class="features"><i class="fa-solid fa-plus"></i> Free Wooden Stand</p>
-                    <p class="features"><i class="fa-solid fa-plus"></i> Free Damage Cover</p>
-                    <p class="features"><i class="fa-solid fa-plus"></i> Photo Customization</p>
+                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Shipping </span></p>
+                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Wooden Stand </span></p>
+                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Damage Cover </span></p>
+                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Photo Customization </span></p>
                     <div class="size-options">
                         <button>4 to 5 inches</button>
                         <button class="best-value">5 to 6 inches</button>
@@ -39,9 +45,21 @@
                     <div class="customize-section">
                         <p>Customize Your Product Before Order! 🎉</p>
                         <input type="text" placeholder="Front Side Message" />
-                        <input type="text" placeholder="Front Side Photo" disabled />
-                        <p>Your Pictures ⬇</p>
-                        <p>No file chosen</p>
+                        <div class="document-upload creat-artisttoken mb-sm-2 mb-0">
+                <div class="form-group">
+                  <div class="dropzone dropzone-single dz-clickable" data-toggle="dropzone" data-dropzone-url="http://">
+                    <div class="dz-default dz-message">
+                      <div class="upload-doc">
+                        <img src="{{ asset('img/frontend/upload.svg')}}" alt="" class="img-fluid">
+                      </div>
+                      <h6>Upload a copy of your ID document (Back-side).</h6>
+                      <input type="file">
+                      <span>User.jpg</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+                   
                         <div class="prtyuj">
                         <div class="practice-plus-minus">
                             <button class="minus">-</button>
@@ -50,9 +68,7 @@
                         </div>
                         <button class="add-to-cart donate-btn">Add to Cart</button>
                         </div>
-                        <p style="border: 1px dashed red; padding: 10px; margin-top: 10px;">How to select pictures and
-                            write
-                            message? <br> Before making any order please read product specification carefully!</p>
+                      
                     </div>
                 </div>
             </div>

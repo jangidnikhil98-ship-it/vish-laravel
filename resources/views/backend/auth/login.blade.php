@@ -1,6 +1,18 @@
 @extends('backend.layouts.login')
-
 @section('content')
+<style>
+  .login-card{
+    background: url(../../img/frontend/testimonails.png) !important;
+  }
+  .theme-form input[type=date], .theme-form input[type=datetime-local], .theme-form input[type=email], .theme-form input[type=file], .theme-form input[type=month], .theme-form input[type=number], .theme-form input[type=password], .theme-form input[type=search], .theme-form input[type=tel], .theme-form input[type=text], .theme-form input[type=time], .theme-form input[type=url], .theme-form input[type=week], .theme-form select, .theme-form textarea {
+    background-color: #fff;
+    border-color: #ecf3fa;
+    box-shadow: none;
+    color: #eae4db !important;
+    font-size: 14px;
+    padding: 12px 10px;
+}
+</style>
 <div class="container-fluid p-0">
     <div class="row m-0">
         <div class="col-12 p-0">
@@ -8,7 +20,7 @@
                 <div>
                     <div>
                         <a class="logo" href="/">
-                            <img class="img-fluid for-light" src="{{ asset('backend/images/logo/logo.svg')}}" alt="loginpage">
+                            <img class="img-fluid for-light" src="{{ asset('img/frontend/logo.png')}}" alt="loginpage" width="600px">
                             <img class="img-fluid for-dark" src="{{ asset('backend/images/logo/logo.svg')}}"
                                     alt="loginpage">
                         </a>
@@ -19,7 +31,7 @@
                             <p>Enter your email & password to login</p>
                             <div class="form-group">
                                 <label class="col-form-label">Email Address</label>
-                                <input class="form-control" type="email" id="email" name="email" placeholder="Test@gmail.com">
+                                <input class="form-control" type="email" id="email" name="email" placeholder="Test@gmail.com" style="background-color: #ede5db !important;color:black !important;">
                             </div>
                             @error('email')
                             <span class="invalid-feedback" role="alert">
@@ -29,7 +41,7 @@
                             <div class="form-group">
                                 <label class="col-form-label">Password</label>
                                 <div class="form-input">
-                                    <input class="form-control" type="password" id="password" name="password" placeholder="*********">
+                                    <input class="form-control" type="password" id="password" name="password" placeholder="*********" style="background-color: #ede5db;color:black !important;;">
                                     <div class="show-hide"><span class="show"></span></div>
                                 </div>
                             </div>
@@ -45,7 +57,7 @@
                                     <input id="checkbox1" type="checkbox">
                                 </div>
                                 <div class="text-end mt-3">
-                                    <button class="btn btn-primary btn-block w-100" type="submit">Sign in</button>
+                                    <button class="btn btn-primary btn-block w-100" type="submit" style="background-color: #603813 !important; border-color: #603813 !important;">Sign in</button>
                                 </div>
                             </div>
                         </form>

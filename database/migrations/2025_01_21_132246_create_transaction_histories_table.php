@@ -15,17 +15,12 @@ return new class extends Migration
             $table->id();
             $table->string('order_id');
             $table->unsignedBigInteger('user_id');
-            $table->string('payment_id')->nullable();
-            $table->string('card_id')->nullable();
+            $table->string('razorpay_payment_id')->nullable();
+            $table->string('razorpay_order_id')->nullable();
+            $table->string('razorpay_signature')->nullable();
             $table->float('amount');
-            $table->float('trade_amount');
-            $table->string('currency');
-            $table->string('payment_method')->nullable();
             $table->string('payment_status');
-            $table->enum('payment_for', ['initial_cost', 'total_cost'])->nullable();
             $table->timestamps();
-
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 
