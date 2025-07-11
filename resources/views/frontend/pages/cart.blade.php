@@ -1,54 +1,5 @@
 @extends('frontend.layouts.app')
 @section('content')
-  <style>
-    body {
-      background-color: #f8f9fa;
-    }
-    .checkout-container {
-      max-width: 1200px;
-      margin: 40px auto;
-    }
-    .brand-logo {
-      max-height: 40px;
-    }
-    .review-product-img {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 5px;
-    }
-    .payment-box {
-      border: 1px solid #dee2e6;
-      padding: 15px;
-      border-radius: 8px;
-      background: #fff;
-    }
-    .pay-button {
-      background-color: #613a18;
-      color: #fff;
-      border: none;
-      padding: 10px;
-      font-size: 16px;
-      width: 100%;
-      border-radius: 6px;
-    }
-    .pay-button:hover {
-      background-color: #4d2e12;
-    }
-    .card {
-      border: 1px solid #dee2e6;
-    }
-    .order-summary ul {
-      list-style-type: square;
-      padding-left: 20px;
-    }
-    .order-summary ul li {
-      margin-bottom: 5px;
-    }
-    h5, h6 {
-      color: #613a18;
-    }
-  </style>
 
 <div class="container checkout-container">
   <div class="d-flex justify-content-between align-items-center mb-4">
@@ -61,8 +12,9 @@
       <div class="p-4 bg-white border rounded mb-4">
         <h5>Contact</h5>
         <form>
-          <input type="email" class="form-control mb-3" placeholder="Email"/>
-          <div class="form-check mb-4">
+          <div class="from-typedrt">
+          <input type="email" class="form-control mb-0" placeholder="Email"/>
+          <div class="form-check mb-0">
             <input type="checkbox" class="form-check-input" id="newsletter"/>
             <label class="form-check-label" for="newsletter">Email me with news and offers</label>
           </div>
@@ -98,17 +50,19 @@
               <input type="text" class="form-control" placeholder="PIN code"/>
             </div>
           </div>
-          <input type="text" class="form-control mb-3" placeholder="Phone"/>
-          <div class="form-check mb-4">
+          <input type="text" class="form-control mb-1" placeholder="Phone"/>
+          <div class="form-check mb-0">
             <input class="form-check-input" type="checkbox" id="saveInfo"/>
             <label class="form-check-label" for="saveInfo">Save this information for next time</label>
           </div>
-
-          <h5>Shipping method</h5>
+          </div>
+            <div class="payment-cardmethod">
+          <h2>Shipping method</h2>
           <p class="text-muted">Enter your shipping address to view available shipping methods.</p>
-
-          <h5 class="mt-4">Payment</h5>
-          <div class="payment-box mb-3">
+             
+          <h5>Payment</h5>
+             </div>
+          <div class="payment-box ">
             <p><strong>PhonePe Payment Gateway</strong> (UPI, Cards & NetBanking)</p>
             <div class="d-flex justify-content-start gap-2 mb-2">
               <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/PhonePe_Logo.svg" height="24" alt="PhonePe"/>
@@ -120,15 +74,16 @@
               After clicking "Pay now", you will be redirected to PhonePe Payment Gateway to complete your purchase securely.
             </p>
           </div>
-
-          <div class="form-check mb-4">
+            <div class="billing-address-stipe">
+          <div class="form-check mb-0">
             <input class="form-check-input" type="radio" name="billing" id="sameBilling" checked/>
             <label class="form-check-label" for="sameBilling">Same as shipping address</label>
           </div>
-          <div class="form-check mb-4">
+          <div class="form-check mb-0">
             <input class="form-check-input" type="radio" name="billing" id="diffBilling"/>
             <label class="form-check-label" for="diffBilling">Use a different billing address</label>
           </div>
+            </div>
 
           <button class="pay-button">Pay now</button>
         </form>
@@ -137,35 +92,39 @@
 
     <!-- Right Column: Order Summary -->
     <div class="col-lg-5">
-      <div class="card p-4 order-summary">
+      <div class="card order-summary">
         <h6>Your Order</h6>
         <ul>
           <li>
-            <div class="d-flex align-items-start mb-3">
-              <img src="product.jpg" class="review-product-img me-3" alt="Product"/>
-              <div>
+            <div class="prt-list-data">
+              <div class="review-product-img-container">
+              <img src="{{ asset('img/frontend/gift-image.jpg')}}" class="review-product-img me-3" alt="Product"/>
+              </div>
+              <div class="personalized-wooden-slice">
                 <strong>Personalized Wooden Slice Photo Frame</strong>
                 <p class="mb-0 small text-muted">4 to 5 inches | One Side Photo & Message</p>
                 <p class="mb-0 small">Qty: 3</p>
               </div>
-              <div class="ms-auto">₹2,070.00</div>
+              <div class="product-cont-money">₹2,070.00</div>
             </div>
           </li>
-          <li>
+           <li>
             <div class="d-flex align-items-start mb-3">
-              <img src="product.jpg" class="review-product-img me-3" alt="Product"/>
-              <div>
+              <div class="review-product-img-container">
+              <img src="{{ asset('img/frontend/gift-image.jpg')}}" class="review-product-img me-3" alt="Product"/>
+              </div>
+              <div class="personalized-wooden-slice">
                 <strong>Personalized Wooden Slice Photo Frame</strong>
                 <p class="mb-0 small text-muted">4 to 5 inches | One Side Photo & Message</p>
-                <p class="mb-0 small">Qty: 4</p>
+                <p class="quntyr">Qty: 3</p>
               </div>
-              <div class="ms-auto">₹2,560.00</div>
+              <div class="product-cont-money">₹2,070.00</div>
             </div>
           </li>
         </ul>
 
         <hr/>
-        <div class="d-flex justify-content-between">
+        <div class="totlal-amountdata">
           <span>Subtotal</span>
           <strong>₹6,630.00</strong>
         </div>
@@ -174,7 +133,7 @@
           <span>—</span>
         </div>
         <hr/>
-        <div class="d-flex justify-content-between">
+        <div class="allprice-data">
           <span><strong>Total</strong></span>
           <span><strong>₹6,630.00</strong></span>
         </div>

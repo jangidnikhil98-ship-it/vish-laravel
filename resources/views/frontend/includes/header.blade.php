@@ -40,7 +40,8 @@
     top: 50%;
     transform: translateY(-50%);
   }
-    .search-results {
+
+  .search-results {
     position: absolute;
     width: 100%;
     background: white;
@@ -51,17 +52,17 @@
     display: none;
     z-index: 1000;
   }
-  
+
   .search-result-item {
     padding: 10px;
     border-bottom: 1px solid #eee;
     cursor: pointer;
   }
-  
+
   .search-result-item:hover {
     background-color: #f5f5f5;
   }
-  
+
   .no-results {
     padding: 10px;
     color: #999;
@@ -70,7 +71,8 @@
 
 <header class="main-header">
   <div class="logo">
-    <a href="{{route('frontend.index')}}"><img src="{{ asset('img/frontend/logo.png')}}" class="logo-img" alt="Logo" /></a>
+    <a href="{{route('frontend.index')}}"><img src="{{ asset('img/frontend/logo.png')}}" class="logo-img"
+        alt="Logo" /></a>
   </div>
   <div class="menu-toggle" id="menu-toggle">&#9776;</div>
   <nav class="main-nav" id="nav">
@@ -92,207 +94,84 @@
       <li class="nav-item"><span>Wedding & Anniversay</span></li>
       <li class="nav-item"><span><a href="{{route('frontend.page.blogsPage')}}">News & Blog</a></span></li>
       <li class="nav-item"><a href="#" class="search-toggle"><i class="fa-solid fa-magnifying-glass"></i></a></li>
-      <li class="nav-item"><a data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample"><i class="fa-solid fa-cart-shopping"></i></a></li>
+      <li class="nav-item"><a data-bs-toggle="offcanvas" href="#offcanvasExample" role="button"
+          aria-controls="offcanvasExample"><i class="fa-solid fa-cart-shopping"></i></a></li>
       <li class="nav-item"><a href="{{route('frontend.page.dashboard')}}"><i class="fa-solid fa-user"></i></a></li>
     </ul>
     <a href="{{route('frontend.page.contactUs')}}" class="donate-btn">Contact Us</a>
-<div class="search-container" id="search-container">
-  <input type="text" placeholder="Search..." class="search-input" id="search-input" />
-  <div class="search-loading">
-    <i class="fa-solid fa-spinner fa-spin"></i>
-  </div>
-  <div class="search-results" id="search-results"></div>
-</div>
+    <div class="search-container" id="search-container">
+      <input type="text" placeholder="Search..." class="search-input" id="search-input" />
+      <div class="search-loading">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
   </nav>
 </header>
 
 
 <section class="add-productbasket">
- 
-<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
-  <div class="offcanvas-header">
-    <div class="basket-heading">
-      <div class="basket-model">
-       <img src="{{ asset('img/frontend/ico-basket.svg') }}" class="img-fluid" alt="basket">
-    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Basket</h5>
-    </div>
-    <div class="basket-close">
-    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    </div>
-  </div>
-  <div class="offcanvas-body">
-    <div class="lr-paymentbox">
-    <div class="pd-list">
-     <!--  <div class="without-product">
-        <img src="assets/img/nothing-product.png" class="img-fluid" alt="nothing-product">
-        <h6>There is nothing here</h6>
-      </div> -->
-    <div class="addproduct-list">
-    <div class="product-image">
-      <img src="assets/img/product-2.png" class="img-fluid" alt="product">
-      <h6>Lion Brand <br>24/7 Cotton 186yds Worsted Ready to Dye </h6>
-    </div>
-    <div class="pr-price">
-      <p>10,000  m</p>
-    </div>
-      <div class="pr-price">
-      <h2>£290.35</h2>
-      <img src="assets/img/dlt-product.svg" class="img-fluid" alt="delet">
-    </div>
-    </div>
- 
-     <div class="addproduct-list active">
-    <div class="product-image">
-      <img src="assets/img/product-2.png" class="img-fluid" alt="product">
-      <h6>Lion Brand <br>24/7 Cotton 186yds Worsted Ready to Dye </h6>
-    </div>
-    <div class="pr-price">
-      <p>10,000  m</p>
-    </div>
-      <div class="pr-price">
-      <h2>£290.35</h2>
-      <img src="assets/img/dlt-product.svg" class="img-fluid" alt="delet">
-    </div>
-    </div>
- 
-    <div class="addproduct-list active">
-    <div class="product-image">
-      <img src="assets/img/product-2.png" class="img-fluid" alt="product">
-      <h6>Lion Brand <br>24/7 Cotton 186yds Worsted Ready to Dye </h6>
-    </div>
-    <div class="pr-price">
-      <p>10,000  m</p>
-    </div>
-      <div class="pr-price">
-      <h2>£290.35</h2>
-      <img src="assets/img/dlt-product.svg" class="img-fluid" alt="delet">
-    </div>
-    </div>
- 
-    <div class="addproduct-list active">
-    <div class="product-image">
-      <img src="assets/img/product-2.png" class="img-fluid" alt="product">
-      <h6>Lion Brand <br>24/7 Cotton 186yds Worsted Ready to Dye </h6>
-    </div>
-    <div class="pr-price">
-      <p>10,000  m</p>
-    </div>
-      <div class="pr-price">
-      <h2>£290.35</h2>
-      <img src="assets/img/dlt-product.svg" class="img-fluid" alt="delet">
-    </div>
-    </div>
- 
-    <div class="addproduct-list active">
-    <div class="product-image">
-      <img src="assets/img/product-2.png" class="img-fluid" alt="product">
-      <h6>Lion Brand <br>24/7 Cotton 186yds Worsted Ready to Dye </h6>
-    </div>
-    <div class="pr-price">
-      <p>10,000  m</p>
-    </div>
-      <div class="pr-price">
-      <h2>£290.35</h2>
-      <img src="assets/img/dlt-product.svg" class="img-fluid" alt="delet">
-    </div>
-    </div>
- 
-    <div class="addproduct-list active">
-    <div class="product-image">
-      <img src="assets/img/product-2.png" class="img-fluid" alt="product">
-      <h6>Lion Brand <br>24/7 Cotton 186yds Worsted Ready to Dye </h6>
-    </div>
-    <div class="pr-price">
-      <p>10,000  m</p>
-    </div>
-      <div class="pr-price">
-      <h2>£290.35</h2>
-      <img src="assets/img/dlt-product.svg" class="img-fluid" alt="delet">
-    </div>
-    </div>
- 
-     <div class="addproduct-list active">
-    <div class="product-image">
-      <img src="assets/img/product-2.png" class="img-fluid" alt="product">
-      <h6>Lion Brand <br>24/7 Cotton 186yds Worsted Ready to Dye </h6>
-    </div>
-    <div class="pr-price">
-      <p>10,000  m</p>
-    </div>
-      <div class="pr-price">
-      <h2>£290.35</h2>
-      <img src="assets/img/dlt-product.svg" class="img-fluid" alt="delet">
-    </div>
-    </div>
- 
-     <div class="addproduct-list active">
-    <div class="product-image">
-      <img src="assets/img/product-2.png" class="img-fluid" alt="product">
-      <h6>Lion Brand <br>24/7 Cotton 186yds Worsted Ready to Dye </h6>
-    </div>
-    <div class="pr-price">
-      <p>10,000  m</p>
-    </div>
-      <div class="pr-price">
-      <h2>£290.35</h2>
-      <img src="assets/img/dlt-product.svg" class="img-fluid" alt="delet">
-    </div>
-    </div>
- 
-     <div class="addproduct-list active">
-    <div class="product-image">
-      <img src="assets/img/product-2.png" class="img-fluid" alt="product">
-      <h6>Lion Brand <br>24/7 Cotton 186yds Worsted Ready to Dye </h6>
-    </div>
-    <div class="pr-price">
-      <p>10,000  m</p>
-    </div>
-      <div class="pr-price">
-      <h2>£290.35</h2>
-      <img src="assets/img/dlt-product.svg" class="img-fluid" alt="delet">
-    </div>
-    </div>
- 
- 
-    </div>
- 
-    <div class="basket-box">
-      <div class="qun-total">
-        <div class="qunaty-total">
-        <p>Quantity: </p>
-        <p>11,700 m </p>
+
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+    <div class="offcanvas-header">
+      <div class="basket-heading">
+        <div class="basket-model">
+          <img src="{{ asset('img/frontend/ico-basket.svg') }}" class="img-fluid" alt="basket">
+          <h5 class="offcanvas-title" id="offcanvasExampleLabel">Basket</h5>
         </div>
- 
-         <div class="qunaty-total">
-        <p>Subtotal:  </p>
-        <p>£2,549.15 </p>
-        </div>
-        <div class="total-price">
-          <h2>Total:</h2>
-          <h2>£2,549.15</h2>
+        <div class="basket-close">
+          <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
       </div>
-      <div class="go-basket">
-      <a href="#">Go to Basket</a>
+    </div>
+    <div class="offcanvas-body">
+      <div class="lr-paymentbox">
+        <div class="pd-list">
+          <div class="addproduct-list ">
+            <div class="product-image-cart">
+              <img src="{{ asset('img/frontend/gift-image.jpg')}}" class="img-fluid" alt="product">
+            </div>
+            <div class="pr-price">
+              <h2>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h2>
+              <p>Size: 4 to 5 Inches,
+                Variation Option: Both Sides Photos & Message*,
+                Gift Wrap?: No</p>
+              <h6><strong> Rs. 990.00 </strong></h6>
+              <div class="practice-plus-minus">
+                <button type="button" class="minus">-</button>
+                <input type="number" id="mtr_quantity" value="1" min="1" class="valid" aria-invalid="false">
+                <button type="button" class="plus">+</button>
+              </div>
+            </div>
+
+            <div class="pr-price-yut">
+              <h2>£290.35</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="basket-box">
+          <div class="qun-total">
+            <div class="total-price">
+              <h2>Estimated Total:</h2>
+              <h2>£2,549.15</h2>
+            </div>
+          </div>
+          <div class="go-basket">
+            <a href="{{route('frontend.page.productCheckout')}}">Go to Basket</a>
+          </div>
+        </div>
       </div>
     </div>
- 
- 
-   </div>
- 
- 
   </div>
- 
-</div>
- 
- 
+
+
 </section>
 
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-$(document).ready(function() {
+  $(document).ready(function() {
     const $header = $(".main-header");
     const $searchToggle = $(".search-toggle");
     const $searchContainer = $("#search-container");
