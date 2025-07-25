@@ -18,16 +18,16 @@ class HomeController extends Controller
 
         // Define the types you want to filter and their variable names
         $productTypes = [
-            'birthdayProducts' => 'Birthday',
-            'weddingProducts' => 'Birthday',
-            'fathersDayProducts' => 'Birthday',
-            'mothersDayProducts' => 'Birthday',
-            'teachersDayProducts' => 'Birthday',
-            'trendingProducts' => 'Birthday',
-            'bestsellers' => 'Birthday',
-            'framesProducts' => 'Birthday',
-            'slicesProducts' => 'Birthday',
-            'latestProducts' => 'Birthday',
+            'birthdayProducts' => 'frame',
+            'weddingProducts' => 'frame',
+            'fathersDayProducts' => 'frame',
+            'mothersDayProducts' => 'frame',
+            'teachersDayProducts' => 'frame',
+            'trendingProducts' => 'frame',
+            'bestsellers' => 'frame',
+            'framesProducts' => 'frame',
+            'slicesProducts' => 'frame',
+            'latestProducts' => 'frame',
         ];
 
         // Filter and limit the products

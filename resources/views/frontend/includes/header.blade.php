@@ -1,3 +1,26 @@
+@php
+$basketData = \App\Models\Basket::with('productsItems.productImage')
+->where(function ($query) {
+if (Auth::check()) {
+$query->where('user_id', Auth::id());
+} else {
+$query->where('guest_id', Cookie::get('guest_id'));
+}
+})
+->get();
+
+$basketCount = \App\Models\Basket::where('product_mode', 'basket')
+->where(function ($query) {
+if (Auth::check()) {
+$query->where('user_id', Auth::id());
+} else {
+$query->where('guest_id', Cookie::get('guest_id'));
+}
+})
+->count();
+@endphp
+
+
 <style>
   /* Main Header Styling */
   .main-header {
@@ -94,8 +117,10 @@
       <li class="nav-item"><span>Wedding & Anniversay</span></li>
       <li class="nav-item"><span><a href="{{route('frontend.page.blogsPage')}}">News & Blog</a></span></li>
       <li class="nav-item"><a href="#" class="search-toggle"><i class="fa-solid fa-magnifying-glass"></i></a></li>
-      <li class="nav-item"><a data-bs-toggle="offcanvas" href="#offcanvasExample" role="button"
-          aria-controls="offcanvasExample"><i class="fa-solid fa-cart-shopping"></i></a></li>
+      <li class="nav-item proudcu-counter"><a data-bs-toggle="offcanvas" href="#offcanvasExample" role="button"
+          aria-controls="offcanvasExample"><i class="fa-solid fa-cart-shopping"></i>
+          <span>{{$basketCount ?? 0}}</span>
+        </a></li>
       <li class="nav-item"><a href="{{route('frontend.page.dashboard')}}"><i class="fa-solid fa-user"></i></a></li>
     </ul>
     <a href="{{route('frontend.page.contactUs')}}" class="donate-btn">Contact Us</a>
@@ -111,7 +136,6 @@
 
 
 <section class="add-productbasket">
-
   <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
     <div class="offcanvas-header">
       <div class="basket-heading">
@@ -120,41 +144,61 @@
           <h5 class="offcanvas-title" id="offcanvasExampleLabel">Basket</h5>
         </div>
         <div class="basket-close">
-          <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"><i
+              class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
     </div>
     <div class="offcanvas-body">
       <div class="lr-paymentbox">
         <div class="pd-list">
+          @if ($basketData->count()> 0)
+          @php
+          $totalAmount = $basketData->sum(function ($item) {
+          return ($item->productsItems->price ?? 0) * ($item->quantity ?? 1);
+          });
+          @endphp
+          @foreach ($basketData as $item)
+           
           <div class="addproduct-list ">
             <div class="product-image-cart">
               <img src="{{ asset('img/frontend/gift-image.jpg')}}" class="img-fluid" alt="product">
             </div>
             <div class="pr-price">
-              <h2>Personalized Wooden Slice Photo Frame – Wedding Anniversary</h2>
-              <p>Size: 4 to 5 Inches,
-                Variation Option: Both Sides Photos & Message*,
-                Gift Wrap?: No</p>
-              <h6><strong> Rs. 990.00 </strong></h6>
-              <div class="practice-plus-minus">
-                <button type="button" class="minus">-</button>
-                <input type="number" id="mtr_quantity" value="1" min="1" class="valid" aria-invalid="false">
-                <button type="button" class="plus">+</button>
+              <h2>{{$item->productsItems->product_name}}</h2>
+              <p>Size: {{$item->product_size}} Inches,
+                Variation Option:@if($item->variation_option === 'both_sides') Both Sides Photos & Message*
+                @elseif($item->variation_option === 'one_side') One Side Photos & Message* @endif,
+                Gift Wrap?: @if($item->gift_wrap === 'yes') Yes @else No @endif</p>
+              <h6><strong> Rs. {{$item->productsItems->price}} </strong></h6>
+              <div class="prty-count">
+                <div class="practice-plus-minus">
+                  <button type="button" class="minus" data-id="{{ $item->id }}">-</button>
+                  <input type="number" value="{{ $item->quantity ?? 1 }}" min="1" class="valid quantity-input"
+                    data-id="{{ $item->id }}">
+                  <button type="button" class="plus" data-id="{{ $item->id }}">+</button>
+                </div>
+                <div class="delete-product">
+                  <button><i class="fa-solid fa-trash"></i></button>
+                </div>
               </div>
             </div>
 
             <div class="pr-price-yut">
-              <h2>£290.35</h2>
+              <h2>Rs {{$item->price}}</h2>
             </div>
           </div>
+
+
+          @endforeach
+          @endif
         </div>
 
         <div class="basket-box">
           <div class="qun-total">
             <div class="total-price">
               <h2>Estimated Total:</h2>
-              <h2>£2,549.15</h2>
+              <h2>Rs {{ isset($totalAmount) ? number_format($totalAmount, 2) : '0.00' }}</h2>
             </div>
           </div>
           <div class="go-basket">
@@ -164,8 +208,6 @@
       </div>
     </div>
   </div>
-
-
 </section>
 
 
@@ -345,6 +387,56 @@
             $header.addClass("scrolled");
         } else {
             $header.removeClass("scrolled");
+        }
+    });
+});
+
+
+$(document).ready(function () {
+    function updateQuantity(basketId, quantityInput, type) {
+        const newQuantity = parseInt(quantityInput.val());
+        if (newQuantity < 1) return;
+
+        $.ajax({
+            url: "{{ route('frontend.basket.updateQuantity') }}",
+            method: "POST",
+            data: {
+                _token: "{{ csrf_token() }}",
+                basket_id: basketId,
+                quantity: newQuantity,
+            },
+            success: function (response) {
+                if (response.success) {
+                    quantityInput.val(response.quantity);
+
+                    // Update item price
+                    quantityInput.closest('.addproduct-list').find('.pr-price-yut h2').text('Rs ' + response.item_total);
+
+                    // Update total amount
+                    $('.total-price h2:last-child').text('Rs ' + response.total_amount);
+                }
+            },
+            error: function () {
+                alert('Something went wrong.');
+            }
+        });
+    }
+
+    // Plus button
+    $('.plus').click(function () {
+        const basketId = $(this).data('id');
+        const input = $(this).siblings('.quantity-input');
+        input.val(parseInt(input.val()) + 1);
+        updateQuantity(basketId, input, 'plus');
+    });
+
+    // Minus button
+    $('.minus').click(function () {
+        const basketId = $(this).data('id');
+        const input = $(this).siblings('.quantity-input');
+        if (parseInt(input.val()) > 1) {
+            input.val(parseInt(input.val()) - 1);
+            updateQuantity(basketId, input, 'minus');
         }
     });
 });

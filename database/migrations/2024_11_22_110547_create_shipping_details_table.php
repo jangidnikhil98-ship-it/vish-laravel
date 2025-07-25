@@ -13,18 +13,16 @@ return new class extends Migration
     {
         Schema::create('shipping_details', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
-            $table->string('first_name',100);
-            $table->string('last_name',100);
-            $table->string('address_info',100)->nullable();
+            $table->unsignedBigInteger('order_id');
+            $table->string('first_name')->nullable();
+            $table->string('last_name')->nullable();
+            $table->string('email')->nullable();
+            $table->string('phone')->nullable();
+            $table->string('address')->nullable();
+            $table->string('apartment')->nullable();
             $table->string('city')->nullable();
             $table->string('state')->nullable();
-            $table->string('pin_code',10)->nullable();
-            $table->string('phone', 15)->nullable();
-
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-
-            $table->softDeletes();
+            $table->string('pincode', 6);
             $table->timestamps();
         });
     }

@@ -46,7 +46,7 @@ class BasketController extends Controller
                 $guest_id = Str::uuid();
                 Cookie::queue('guest_id', $guest_id, 60 * 24 * 7);
             }
-            if(Auth::check()) {
+            if (Auth::check()) {
                 $guest_id = null;
             }
             $basketItem->product_id = $validatedData['product_id'];
@@ -61,6 +61,8 @@ class BasketController extends Controller
             $basketItem->product_mode = 'basket';
             $basketItem->guest_id = $guest_id;
             $basketItem->user_id = Auth::user()->id ?? null;
+            $basketItem->variation_option = $validatedData['variation'];
+            $basketItem->gift_wrap = $validatedData['gift_wrapping'];
 
             // If you have user authentication, associate with current user
             if (auth()->check()) {
@@ -80,5 +82,32 @@ class BasketController extends Controller
                 'message' => 'Failed to add product to basket: ' . $e->getMessage()
             ], 500);
         }
+    }
+
+    public function updateQuantity(Request $request)
+    {
+        $request->validate([
+            'basket_id' => 'required|integer|exists:basket,id',
+            'quantity' => 'required|integer|min:1',
+        ]);
+
+        $basket = Basket::find($request->basket_id);
+        $basket->quantity = $request->quantity;
+        $basket->price = $basket->productsItems->price * $request->quantity;
+        $basket->save();
+
+        // Recalculate total basket amount
+        $totalAmount = Basket::where(function ($query) {
+            Auth::check()
+                ? $query->where('user_id', Auth::id())
+                : $query->where('guest_id', Cookie::get('guest_id'));
+        })->sum(\DB::raw('price'));
+
+        return response()->json([
+            'success' => true,
+            'quantity' => $basket->quantity,
+            'item_total' => number_format($basket->price, 2),
+            'total_amount' => number_format($totalAmount, 2),
+        ]);
     }
 }

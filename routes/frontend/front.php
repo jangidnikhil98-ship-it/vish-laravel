@@ -54,8 +54,9 @@ Route::get('/get-latlong', function (Request $request) {
 // Supplier Routes
 Route::post('/basket-data-save', [BasketController::class, 'basketDataSave'])->name('basket.basketDataSave');
 Route::get('product/checkout', [PaymentController::class, 'productCheckout'])->name('page.productCheckout');
-Route::get('/pay', [PaymentController::class, 'create'])->name('payment.create');
-Route::post('/payment-success', [PaymentController::class, 'paymentSuccess'])->name('payment.success');
+Route::post('/pay', [PaymentController::class, 'create'])->name('payment.create');
+Route::get('/payment-success', [PaymentController::class, 'success'])->name('payment.success');
+Route::post('/payment-create', [PaymentController::class, 'checkoutCreate'])->name('payment.checkoutCreate');
 
 Route::post('stripe/webhook', [StripeWebhooksController::class, 'handleWebhook']);
 
@@ -66,3 +67,4 @@ Route::get('/forgot-password', [ForgotPasswordController::class, 'showLinkReques
 Route::post('/forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('auth.forgetpasswords.post');
 Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('auth.passwords.get');
 Route::post('/reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('auth.resetpasswords.post');
+Route::post('/basket/update-quantity', [BasketController::class, 'updateQuantity'])->name('basket.updateQuantity');

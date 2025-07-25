@@ -12,44 +12,17 @@ class OrderItems extends Model
     protected $fillable = [
         'order_id',
         'product_id',
-        'address_id',
-        'quantity',
+        'product_name',
         'price',
-        'decline_reason',
-        'short_description',
-        'trade_price',
-        'delivery_status',
-        'supplier_id',
-        'supplier_status',
-        'tracking_detail',
-        'tracking_number',
-        'shipping_date',
-        'shipping_cost'
+        'quantity',
+        'variation_option',
+        'product_size',
+        'gift_wrap',
+        'back_image',
+        'back_text',
+        'front_image',
+        'front_text'
     ];
     protected $hidden = [];
     protected $casts = [];
-
-    public function products()
-    {
-        return $this->belongsTo(Products::class, 'product_id','id');
-    }
-    public function favouriteProduct()
-    {
-        return $this->belongsTo(FavouritesProducts::class, 'product_id','product_id');
-    }
-
-    public function order()
-    {
-        return $this->belongsTo(OrderList::class, 'order_id');
-    }
-    public function address()
-    {
-        return $this->belongsTo(Address::class, 'address_id', 'id');
-    }
-
-    public function supplier()
-    {
-        return $this->belongsTo(User::class, 'supplier_id', 'id');
-    }
-
 }

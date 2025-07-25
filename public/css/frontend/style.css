@@ -2974,3 +2974,54 @@ button.add-to-cart.donate-btn {
     object-fit: cover;
     background-position: center;
 }
+
+.basket-model img {
+    height: 25px;
+}
+
+.basket-close button i {
+    color: #613a18;
+    font-size: 19px;
+    padding-right: 41px;
+}
+
+.prty-count {
+    display: flex;
+    align-items: center;
+    column-gap: 14px;
+}
+
+.delete-product button {
+
+    border: none;
+    background: #613a18;
+    height: 34px;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    border-radius: 0px;
+}
+
+.proudcu-counter{
+  position: relative;
+}
+
+
+.proudcu-counter span {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: rgb(98 59 24);
+    color: #fff;
+    /* padding: 2px 6px; */
+    border-radius: 50%;
+    font-size: 12px;
+    height: 20px;
+    width: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: solid 2px #fff;
+}
