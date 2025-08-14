@@ -29,7 +29,7 @@
 
     <div class="row footer-bottom border-top pt-4 text-center">
            <div class="col-12">
-        <p>© {{ date('Y') }}, Vishwakarma Gifts All Rights Reserved.</p>
+        <p style="color: white">© {{ date('Y') }}, Vishwakarma Gifts All Rights Reserved.</p>
       </div>
     </div>
   </div>

@@ -68,3 +68,4 @@ Route::post('/forget-password', [ForgotPasswordController::class, 'submitForgetP
 Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('auth.passwords.get');
 Route::post('/reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('auth.resetpasswords.post');
 Route::post('/basket/update-quantity', [BasketController::class, 'updateQuantity'])->name('basket.updateQuantity');
+Route::post('/basket/delete', [BasketController::class, 'delete'])->name('basket.delete');

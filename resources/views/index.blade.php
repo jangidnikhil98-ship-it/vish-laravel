@@ -17,11 +17,34 @@
         </div>
     </div>
 </section>
+<a href="https://wa.me/918824942813?text=Hello%20there!" 
+   target="_blank" 
+   style="
+     position: fixed;
+     width: 60px;
+     height: 60px;
+     bottom: 40px;
+     right: 40px;
+     background-color: #25D366;
+     color: white;
+     border-radius: 50%;
+     text-align: center;
+     font-size: 30px;
+     box-shadow: 2px 2px 3px #999;
+     z-index: 1000;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     text-decoration: none;
+   ">
+   <i class="fab fa-whatsapp"></i>
 
+
+</a>
 <section class="best-service">
     <div class="container">
         <div class="row" data-aos="fade-up" data-aos-duration="1000">
-            <div class="col-md-3">
+            <div class="col-xxl-3 col-lg-3 col-md-6 col-sm-6">
                 <div class="free-delivery">
                     <div class="delivery-icon">
                         <i class="fa-solid fa-truck"></i>
@@ -34,7 +57,7 @@
             </div>
 
 
-            <div class="col-md-3">
+            <div class="col-xxl-3 col-lg-3 col-md-6 col-sm-6">
                 <div class="free-delivery">
                     <div class="delivery-icon">
                         <i class="fa-solid fa-arrows-rotate"></i>
@@ -47,7 +70,7 @@
             </div>
 
 
-            <div class="col-md-3">
+            <div class="col-xxl-3 col-lg-3 col-md-6 col-sm-6">
                 <div class="free-delivery">
                     <div class="delivery-icon">
                         <i class="fa-solid fa-credit-card"></i>
@@ -60,7 +83,7 @@
             </div>
 
 
-            <div class="col-md-3">
+            <div class="col-xxl-3 col-lg-3 col-md-6 col-sm-6">
                 <div class="free-delivery">
                     <div class="delivery-icon">
                         <i class="fa-solid fa-headset"></i>
@@ -82,26 +105,26 @@
 <section class="category-section py-5">
     <div class="container">
         <div class="row text-center justify-content-center g-4">
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+            <div class="col-6 col-sm-6 col-md-3 col-lg-3 " data-aos="fade-up" data-aos-duration="500">
                 <div class="category-item">
                     <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid mb-2" />
                     <p>Birthday</p>
                 </div>
             </div>
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="600">
+            <div class="col-6 col-sm-6 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="600">
                 <div class="category-item">
                     <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Father's Day" class="img-fluid mb-2" />
                     <p>Father's Day</p>
                 </div>
             </div>
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="700">
+            <div class="col-6 col-sm-6 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="700">
                 <div class="category-item">
                     <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Wedding & Anniversary"
                         class="img-fluid mb-2" />
                     <p>Wedding & Anniversary</p>
                 </div>
             </div>
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="800">
+            <div class="col-6 col-sm-6 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="800">
                 <div class="category-item">
                     <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Mother's Day" class="img-fluid mb-2" />
                     <p>Mother's Day</p>
@@ -120,14 +143,14 @@
 <section class="why-chooseus">
     <div class="container">
         <div class="row">
-            <div class="col-md-5" data-aos="fade-up" data-aos-duration="500">
+            <div class="col-xl-5 col-lg-5 col-md-12" data-aos="fade-up" data-aos-duration="500">
                 <div class="proud-premium">
                     <h6>Why Choose Us</h6>
                     <h2>We Provide Premium Quality Gifts For You</h2>
                 </div>
             </div>
 
-            <div class="col-md-7" data-aos="fade-up" data-aos-duration="600">
+            <div class="col-xl-7 col-lg-7 col-md-12" data-aos="fade-up" data-aos-duration="600">
                 <div class="there-many">
                     <div class="gift-items">
                         <img src="{{ asset('img/frontend/many.jpg')}}" class="img-fluid" alt="many">
@@ -197,7 +220,7 @@
             @if($latestProducts->count() > 0)
                 @foreach ($latestProducts as $latestProduct)
                 {{-- {{dd($latestProduct->productImage[0]->image_url);}} --}}
-            <div class="col-md-3" data-aos="fade-up" data-aos-duration="500">
+            <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-duration="500">
                 <div class="gift-confirm">
                     <div class="image-wrapper">
                           <img src="{{ asset('storage/' .$latestProduct->productImage[0]->image_url) }}" class="default-img"
@@ -572,7 +595,7 @@
 
 <section class="stats-section container py-5">
     <div class="row text-center justify-content-center g-4">
-        <div class="col-6 col-sm-4 col-md-3">
+        <div class="col-6 col-sm-6 col-md-3">
             <div class="stat-item mx-auto">
                 <img src="https://cdn-icons-png.flaticon.com/512/2583/2583369.png" alt="Happy Customers"
                     class="img-fluid mb-3" />
@@ -580,7 +603,7 @@
                 <p>Happy Customers</p>
             </div>
         </div>
-        <div class="col-6 col-sm-4 col-md-3">
+        <div class="col-6 col-sm-6 col-md-3">
             <div class="stat-item mx-auto">
                 <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Cities Covered"
                     class="img-fluid mb-3" />
@@ -588,7 +611,7 @@
                 <p>Cities Covered</p>
             </div>
         </div>
-        <div class="col-6 col-sm-4 col-md-3">
+        <div class="col-6 col-sm-6 col-md-3">
             <div class="stat-item mx-auto">
                 <img src="https://cdn-icons-png.flaticon.com/512/197/197419.png" alt="Made in India"
                     class="img-fluid mb-3" />
@@ -596,7 +619,7 @@
                 <p>Made In India</p>
             </div>
         </div>
-        <div class="col-6 col-sm-4 col-md-3">
+        <div class="col-6 col-sm-6 col-md-3">
             <div class="stat-item mx-auto">
                 <img src="https://cdn-icons-png.flaticon.com/512/1048/1048318.png" alt="On-Time Delivery"
                     class="img-fluid mb-3" />
@@ -620,7 +643,7 @@
             nav:true,
             responsive:{
                 0:{ items:1 },
-                600:{ items:3 },
+                600:{ items:2},
                 1000:{ items:4 }
             }
         });
@@ -631,7 +654,7 @@
             nav:true,
             responsive:{
                 0:{ items:1 },
-                600:{ items:3 },
+                600:{ items:2 },
                 1000:{ items:3 }
             }
         });

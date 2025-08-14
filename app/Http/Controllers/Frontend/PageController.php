@@ -34,7 +34,7 @@ class PageController extends Controller
 
     public function blogsPage()
     {
-        $blogs = Blogs::where('is_active', 1)->orderBy('id', 'DESC')->paginate(1);
+        $blogs = Blogs::where('is_active', 1)->orderBy('id', 'DESC')->paginate(10);
         return view('frontend.pages.blogs', compact('blogs'));
     }
     public function innerBlog(Request $request, $slug)

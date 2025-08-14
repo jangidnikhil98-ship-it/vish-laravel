@@ -110,4 +110,54 @@ class BasketController extends Controller
             'total_amount' => number_format($totalAmount, 2),
         ]);
     }
+
+    public function delete(Request $request)
+    {
+        $basket = Basket::where('id', $request->basket_id)
+            ->where(function ($query) {
+                if (Auth::check()) {
+                    $query->where('user_id', Auth::id());
+                } else {
+                    $query->where('guest_id', Cookie::get('guest_id'));
+                }
+            })
+            ->first();
+
+        if ($basket) {
+            $basket->delete();
+
+            // Calculate new total amount
+            $totalAmount = Basket::with('productsItems')
+                ->where(function ($query) {
+                    if (Auth::check()) {
+                        $query->where('user_id', Auth::id());
+                    } else {
+                        $query->where('guest_id', Cookie::get('guest_id'));
+                    }
+                })
+                ->get()
+                ->sum(function ($item) {
+                    return ($item->productsItems->price ?? 0) * ($item->quantity ?? 1);
+                });
+
+            // Get updated basket count
+            $basketCount = Basket::where('product_mode', 'basket')
+                ->where(function ($query) {
+                    if (Auth::check()) {
+                        $query->where('user_id', Auth::id());
+                    } else {
+                        $query->where('guest_id', Cookie::get('guest_id'));
+                    }
+                })
+                ->count();
+
+            return response()->json([
+                'success' => true,
+                'total_amount' => number_format($totalAmount, 2),
+                'basket_count' => $basketCount
+            ]);
+        }
+
+        return response()->json(['success' => false]);
+    }
 }

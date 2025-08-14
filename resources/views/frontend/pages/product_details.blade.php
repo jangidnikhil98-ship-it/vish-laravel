@@ -1,137 +1,138 @@
 @extends('frontend.layouts.app')
 @section('content')
-section class="product-inner-page-content">
-<div class="container">
-    <div class="row">
-        <div class="col-md-6">
-            <div class="product-details-outer">
-                <div class="image-wrapper-details">
-                    <img src="{{ asset('storage/' .$productDtails->productImage[0]->image_url) }}" class="default-img"
-                        alt="{{ $productDtails->name }}">
-                </div>
-                <div class="product-detailsimages">
-                    <div class="product-detailsimages-list active"> <img
-                            src="{{ asset('storage/' .$productDtails->productImage[1]->image_url) }}"
-                            class="default-img" alt="{{ $productDtails->name }}"></div>
-                    @if(isset($productDtails->productImage[2]))
-                    <div class="product-detailsimages-list">
-                        <img src="{{ asset('storage/' . $productDtails->productImage[2]->image_url) }}"
+<section class="product-inner-page-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="product-details-outer">
+                    <div class="image-wrapper-details">
+                        <img src="{{ asset('storage/' .$productDtails->productImage[0]->image_url) }}"
                             class="default-img" alt="{{ $productDtails->name }}">
                     </div>
-                    @endif
+                    <div class="product-detailsimages">
+                        <div class="product-detailsimages-list active"> <img
+                                src="{{ asset('storage/' .$productDtails->productImage[1]->image_url) }}"
+                                class="default-img" alt="{{ $productDtails->name }}"></div>
+                        @if(isset($productDtails->productImage[2]))
+                        <div class="product-detailsimages-list">
+                            <img src="{{ asset('storage/' . $productDtails->productImage[2]->image_url) }}"
+                                class="default-img" alt="{{ $productDtails->name }}">
+                        </div>
+                        @endif
 
-                    @if(isset($productDtails->productImage[3]))
-                    <div class="product-detailsimages-list">
-                        <img src="{{ asset('storage/' . $productDtails->productImage[3]->image_url) }}"
-                            class="default-img" alt="{{ $productDtails->name }}">
+                        @if(isset($productDtails->productImage[3]))
+                        <div class="product-detailsimages-list">
+                            <img src="{{ asset('storage/' . $productDtails->productImage[3]->image_url) }}"
+                                class="default-img" alt="{{ $productDtails->name }}">
+                        </div>
+                        @endif
                     </div>
-                    @endif
                 </div>
             </div>
-        </div>
 
-        <div class="col-md-6">
-            <div class="product-details-outer">
-                <h1 class="product-title">{{$productDtails->product_name}}</h1>
-                <div class="rating">★★★★★ (6 reviews)</div>
-                <p class="price">Rs. 690.00 <span class="sale">Rs. 1,490.00</span> <span class="sale">Sale</span>
-                </p>
-                <p class="features">Made From Himalayan Deodar Wood</p>
-                <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Shipping </span></p>
-                <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Wooden Stand </span></p>
-                <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Damage Cover </span></p>
-                <p class="features"><i class="fa-solid fa-plus"></i> <span> Photo Customization </span></p>
+            <div class="col-md-6">
+                <div class="product-details-outer">
+                    <h1 class="product-title">{{$productDtails->product_name}}</h1>
+                    <div class="rating">★★★★★ (6 reviews)</div>
+                    <p class="price">Rs. 690.00 <span class="sale">Rs. 1,490.00</span> <span class="sale">Sale</span>
+                    </p>
+                    <p class="features">Made From Himalayan Deodar Wood</p>
+                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Shipping </span></p>
+                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Wooden Stand </span></p>
+                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Free Damage Cover </span></p>
+                    <p class="features"><i class="fa-solid fa-plus"></i> <span> Photo Customization </span></p>
 
-                <!-- Hidden fields for product data -->
-                <input type="hidden" id="product_id" value="{{ $productDtails->id }}">
-                <input type="hidden" id="product_type" value="{{ $productDtails->product_type }}">
-                <input type="hidden" id="product_price" value="{{ $productDtails->price }}">
-                <input type="hidden" id="discounted_price"
-                    value="{{ $productDtails->discounted_price ?? $productDtails->price }}">
-                {{-- {{dd($productDtails->product_type);}} --}}
-                @if($productDtails->product_type === 'frame')
-                <div class="size-options">
-                    <button type="button" data-size="5x4">5x4 Inch</button>
-                    <button type="button" class="best-value" data-size="6x4">6x4 Inch</button>
-                    <button type="button" data-size="8x6">8x6 Inch</button>
-                    <button type="button" data-size="10x8">10x8 Inch</button>
-                    <button type="button" data-size="12x9">12x9 Inch</button>
-                </div>
-                <input type="hidden" id="selected_size" value="6x4"> <!-- Default selected size -->
-                @elseif($productDtails->product_type === 'slice')
-                <div class="size-options">
-                    <button type="button" class="best-value" data-size="6">6 inches</button>
-                    <button type="button" data-size="8">8 inches</button>
-                </div>
-                <input type="hidden" id="selected_size" value="6"> <!-- Default selected size -->
-                @endif
+                    <!-- Hidden fields for product data -->
+                    <input type="hidden" id="product_id" value="{{ $productDtails->id }}">
+                    <input type="hidden" id="product_type" value="{{ $productDtails->product_type }}">
+                    <input type="hidden" id="product_price" value="{{ $productDtails->price }}">
+                    <input type="hidden" id="discounted_price"
+                        value="{{ $productDtails->discounted_price ?? $productDtails->price }}">
+                    {{-- {{dd($productDtails->product_type);}} --}}
+                    @if($productDtails->product_type === 'frame')
+                    <div class="size-options">
+                        <button type="button" data-size="5x4">5x4 Inch</button>
+                        <button type="button" class="best-value" data-size="6x4">6x4 Inch</button>
+                        <button type="button" data-size="8x6">8x6 Inch</button>
+                        <button type="button" data-size="10x8">10x8 Inch</button>
+                        <button type="button" data-size="12x9">12x9 Inch</button>
+                    </div>
+                    <input type="hidden" id="selected_size" value="6x4"> <!-- Default selected size -->
+                    @elseif($productDtails->product_type === 'slice')
+                    <div class="size-options">
+                        <button type="button" class="best-value" data-size="6">6 inches</button>
+                        <button type="button" data-size="8">8 inches</button>
+                    </div>
+                    <input type="hidden" id="selected_size" value="6"> <!-- Default selected size -->
+                    @endif
 
-                <div class="variation-options">
-                    <button type="button" class="most-popular" data-variation="one_side">One Side Photo &
-                        Message</button>
-                    <button type="button" data-variation="both_sides">Both Sides Photos & Messages</button>
-                </div>
-                <input type="hidden" id="selected_variation" value="one_side"> <!-- Default selection -->
+                    <div class="variation-options">
+                        <button type="button" class="most-popular" data-variation="one_side">One Side Photo &
+                            Message</button>
+                        <button type="button" data-variation="both_sides">Both Sides Photos & Messages</button>
+                    </div>
+                    <input type="hidden" id="selected_variation" value="one_side"> <!-- Default selection -->
 
-                <div class="gift-wrap">
-                    <button type="button" data-gift="no" class="gift-wrap-active">No</button>
-                    <button type="button" data-gift="yes">Yes (+₹50)</button>
-                </div>
-                <input type="hidden" id="gift_wrapping" value="no"> <!-- Default selection -->
+                    <div class="gift-wrap">
+                        <button type="button" data-gift="no" class="gift-wrap-active">No</button>
+                        <button type="button" data-gift="yes">Yes (+₹50)</button>
+                    </div>
+                    <input type="hidden" id="gift_wrapping" value="no"> <!-- Default selection -->
 
-                <div class="customize-section">
-                    <p>Customize Your Product Before Order! 🎉</p>
-                    <input type="text" id="front_message" placeholder="Front Side Message" class="form-control mb-2"
-                        required>
-                    <input type="text" id="back_message" placeholder="Back Side Message" class="form-control mb-2"
-                        style="display:none;">
+                    <div class="customize-section">
+                        <p>Customize Your Product Before Order! 🎉</p>
+                        <input type="text" id="front_message" placeholder="Front Side Message" class="form-control mb-2"
+                            required>
+                        <input type="text" id="back_message" placeholder="Back Side Message" class="form-control mb-2"
+                            style="display:none;">
 
-                    <div class="document-upload creat-artisttoken mb-sm-2 mb-0">
-                        <div class="form-group">
-                            <div class="dropzone dropzone-single dz-clickable" data-toggle="dropzone"
-                                data-dropzone-url="http://">
-                                <div class="dz-default dz-message">
-                                    <div class="upload-doc">
-                                        <img src="{{ asset('img/frontend/upload.svg')}}" alt="" class="img-fluid">
+                        <div class="document-upload creat-artisttoken mb-sm-2 mb-0">
+                            <div class="form-group">
+                                <div class="dropzone dropzone-single dz-clickable" data-toggle="dropzone"
+                                    data-dropzone-url="http://">
+                                    <div class="dz-default dz-message">
+                                        <div class="upload-doc">
+                                            <img src="{{ asset('img/frontend/upload.svg')}}" alt="" class="img-fluid">
+                                        </div>
+                                        <h6>Upload Front Image</h6>
+                                        <input type="file" id="front_image" accept="image/*" required>
+                                        <span class="file-name"></span>
                                     </div>
-                                    <h6>Upload Front Image</h6>
-                                    <input type="file" id="front_image" accept="image/*" required>
-                                    <span class="file-name"></span>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="document-upload creat-artisttoken mb-sm-2 mb-0" id="back_image_upload"
-                        style="display:none;">
-                        <div class="form-group">
-                            <div class="dropzone dropzone-single dz-clickable" data-toggle="dropzone"
-                                data-dropzone-url="http://">
-                                <div class="dz-default dz-message">
-                                    <div class="upload-doc">
-                                        <img src="{{ asset('img/frontend/upload.svg')}}" alt="" class="img-fluid">
+                        <div class="document-upload creat-artisttoken mb-sm-2 mb-0" id="back_image_upload"
+                            style="display:none;">
+                            <div class="form-group">
+                                <div class="dropzone dropzone-single dz-clickable" data-toggle="dropzone"
+                                    data-dropzone-url="http://">
+                                    <div class="dz-default dz-message">
+                                        <div class="upload-doc">
+                                            <img src="{{ asset('img/frontend/upload.svg')}}" alt="" class="img-fluid">
+                                        </div>
+                                        <h6>Upload Back Image</h6>
+                                        <input type="file" id="back_image" accept="image/*">
+                                        <span class="file-name"></span>
                                     </div>
-                                    <h6>Upload Back Image</h6>
-                                    <input type="file" id="back_image" accept="image/*">
-                                    <span class="file-name"></span>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="prtyuj">
-                        <div class="practice-plus-minus">
-                            <button type="button" class="minus">-</button>
-                            <input type="number" id="mtr_quantity" value="1" min="1" class="valid" aria-invalid="false">
-                            <button type="button" class="plus">+</button>
+                        <div class="prtyuj">
+                            <div class="practice-plus-minus">
+                                <button type="button" class="minus">-</button>
+                                <input type="number" id="mtr_quantity" value="1" min="1" class="valid"
+                                    aria-invalid="false">
+                                <button type="button" class="plus">+</button>
+                            </div>
+                            <button class="add-to-cart donate-btn" id="add-to-basket">Add to Cart</button>
                         </div>
-                        <button class="add-to-cart donate-btn" id="add-to-basket">Add to Cart</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 </section>
 
 <section class="product-section container">
@@ -409,9 +410,13 @@ section class="product-inner-page-content">
                 success: function(response) {
                     if (response.success) {
                         toastr.success(response.message);
-                        // Update cart count if needed
-                        if (response.cart_count) {
-                            $('.cart-count').text(response.cart_count);
+                        
+                        // Update the cart count in the header
+                        $('.proudcu-counter span').text(response.basket_count);
+                        
+                        // If the cart offcanvas is open, update its contents
+                        if ($('#offcanvasExample').hasClass('show')) {
+                            updateCartContents();
                         }
                     } else {
                         toastr.error(response.message);
