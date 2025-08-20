@@ -1,8 +1,8 @@
 <div class="sidebar-wrapper" data-layout="stroke-svg">
     <div>
         <div class="logo-wrapper">
-            <a href="{{route('admin.dashboard')}}"> <img class="img-fluid for-light" style="max-width:160px;" src="{{ asset('backend/images/logo/logo.svg')}}"
-                    alt=""><img class="img-fluid for-dark" src="{{ asset('backend/images/logo/logo.svg')}}" alt=""></a>
+            <a href="{{route('admin.dashboard')}}"> <img class="img-fluid for-light" style="max-width:160px;" src="{{ asset('img/frontend/logo.png')}}"
+                    alt=""><img class="img-fluid for-dark" src="{{ asset('img/frontend/logo.png')}}" alt=""></a>
             <div class="toggle-sidebar">
                 <svg class="sidebar-toggle">
                     <use href="{{ asset('backend/svg/icon-sprite.svg#toggle-icon')}}"></use>

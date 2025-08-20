@@ -74,7 +74,6 @@ class BasketController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Product added to basket successfully',
-                'cart_count' => auth()->check() ? auth()->user()->basketItems()->count() : 0
             ]);
         } catch (\Exception $e) {
             return response()->json([

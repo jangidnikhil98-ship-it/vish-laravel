@@ -48,7 +48,7 @@
                             <div class="input-group serch-data">
                                 {{
                                 html()->text('keyword',app('request')->query('keyword'))->class('form-control
-                                mr-2 btn-pill search-input')->placeholder('Search by orders id, buyer name')
+                                mr-2 btn-pill search-input')->placeholder('Search by orders id, user name')
                                 }}
                                 <span class="input-group-btn">
                                     <button class="btn btn-info btn-pill" type="submit" title="Search User">
@@ -77,7 +77,6 @@
                                 <th scope="col">Order Id</th>
                                 <th scope="col">Buyer Name</th>
                                 <th scope="col">Amount</th>
-                                <th scope="col">Status</th>
                                 <th scope="col">Payment Status</th>
                                 <th scope="col">Actions</th>
                             </tr>
@@ -88,36 +87,13 @@
                             @foreach($ordersList as $key => $data)
                             <tr class="border-bottom-secondary jsgrid ">
                                 <th scope="row">{{$key+1}}</th>
-                                <td class="userID" data-userID="{{$data->id}}" style="width: 20%">{{$data->order_id}}</td>
+                                <td class="userID" data-userID="{{$data->id}}" style="width: 20%">{{$data->order_number}}</td>
                                
 
                                 <td>{{ $data->user_id ? $data->user->first_name.' '.$data->user->last_name : 'N/A' }}</td> 
-                                <td>£{{ $data->price}}</td> 
+                                <td>₹{{ $data->grand_total}}</td> 
                            
-                                <td class="project-state" style="width: 10%">
-                                    <select class="form-select form-select-lg  badge rounded-pill p-2 orderStatus" name="orderStatus"
-                                        data-id="{{ $data->id }}" maxlength="191">
-                                        <option value="">Select Status</option>
 
-                                        <option value="Confirmed" @if($data->order_status == 'Confirmed') selected @endif class="badge-confirmed">Confirmed
-                                        </option>
-
-                                        <option value="Unconfirmed" @if($data->order_status == 'Unconfirmed') selected @endif class="badge-unconfirmed">Unconfirmed
-                                        </option>
-
-                                        <option value="badge-in-shipment" @if($data->order_status == 'In Shipment') selected @endif class="badge-success">In Shipment
-                                        </option>
-
-                                        <option value="Delivered" @if($data->order_status == 'Delivered') selected @endif class="badge-delivered">Delivered
-                                        </option>
-
-                                        <option value="Rejected" @if($data->order_status == 'Rejected') selected @endif class="badge-rejected">Rejected
-                                        </option>
-
-                                        <option value="Cancelled" @if($data->order_status == 'Cancelled') selected @endif class="badge-canceled">Cancelled
-                                        </option>
-                                    </select>
-                                </td>
                                 <td>{{$data->payment_status}}</td>
                                 <td class="jsgrid-cell jsgrid-control-field jsgrid-align-center">
                                     <a class="btn btn-pill btn-info btn-air-info btn-air-info btn-sm"

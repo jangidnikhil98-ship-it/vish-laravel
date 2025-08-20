@@ -3,7 +3,7 @@
 
 <div class="container checkout-container">
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <a href="#" class="donate-btn">Login</a>
+    <a href="{{ route('frontend.auth.loginForm') }}" class="donate-btn">Login</a>
   </div>
 
   <div class="row">
@@ -68,16 +68,14 @@
             <h5>Payment</h5>
           </div>
           <div class="payment-box ">
-            <p><strong>PhonePe Payment Gateway</strong> (UPI, Cards & NetBanking)</p>
+            <p><strong>Razorpay Payment Gateway</strong> (UPI, Cards & NetBanking)</p>
             <div class="d-flex justify-content-start gap-2 mb-2">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/PhonePe_Logo.svg" height="24"
-                alt="PhonePe" />
               <img src="https://img.icons8.com/color/48/visa.png" height="24" alt="Visa" />
               <img src="https://img.icons8.com/color/48/mastercard-logo.png" height="24" alt="MasterCard" />
               <img src="https://img.icons8.com/color/48/000000/rupay.png" height="24" alt="RuPay" />
             </div>
             <p class="small text-muted">
-              After clicking "Pay now", you will be redirected to PhonePe Payment Gateway to complete your purchase
+              After clicking "Pay now", you will be redirected to  Payment Gateway to complete your purchase
               securely.
             </p>
           </div>

@@ -19,9 +19,13 @@ class Orders extends Model
     ];
     protected $hidden = [];
     protected $casts = [];
-    
+
     public function items()
     {
         return $this->hasMany(OrderItems::class, 'order_id');
+    }
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
 }

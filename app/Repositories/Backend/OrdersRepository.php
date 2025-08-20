@@ -2,7 +2,7 @@
 
 namespace App\Repositories\Backend;
 
-use App\Models\OrderList;
+use App\Models\Orders;
 use App\Repositories\BaseRepository;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -11,7 +11,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
  */
 class OrdersRepository extends BaseRepository
 {
-    public function __construct(OrderList $model)
+    public function __construct(Orders $model)
     {
         $this->model = $model;
     }
@@ -29,9 +29,7 @@ class OrdersRepository extends BaseRepository
         return $this->model
             ->with('user') // Eager load the user details
             ->where(function ($q) use ($keyword) {
-                $q->where('order_id', 'LIKE', '%' . $keyword . '%')
-                ->orWhere('order_status', 'LIKE', '%' . $keyword . '%')
-                ->orWhere('payment_status', 'LIKE', '%' . $keyword . '%');
+                $q->where('order_number', 'LIKE', '%' . $keyword . '%');
             })
             ->orWhereHas('user',function($q) use ($keyword){
                 $nameParts = explode(' ', $keyword);

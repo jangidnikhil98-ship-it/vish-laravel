@@ -410,6 +410,7 @@
                 success: function(response) {
                     if (response.success) {
                         toastr.success(response.message);
+                        location.reload(); // Reload the page to reflect changes
                         
                         // Update the cart count in the header
                         $('.proudcu-counter span').text(response.basket_count);
