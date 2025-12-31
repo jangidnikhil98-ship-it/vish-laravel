@@ -34,10 +34,8 @@ class EnquiryRepository extends BaseRepository
     {
         return $this->model
             ->where(function ($q) use ($keyword) {
-                $q->where(DB::raw("concat(first_name, ' ', last_name)"), 'like', '%' . $keyword . '%');
-                $q->orWhere('first_name', 'LIKE', '%' . $keyword . '%');
+                $q->orWhere('full_name', 'LIKE', '%' . $keyword . '%');
                 $q->orWhere('email', 'LIKE', '%' . $keyword . '%');
-                $q->orWhere('last_name', 'LIKE', '%' . $keyword . '%');
                 $q->orWhere('phone', 'LIKE', '%' . $keyword . '%');
             })
             ->orderBy('id', $sort)

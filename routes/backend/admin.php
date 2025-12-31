@@ -70,7 +70,8 @@ Route::group(["middleware" => ["auth", "role:admin"]], function () {
         Route::get('/view/{id}', [TransactionController::class, 'view'])->name('transactions.view');
     });
     Route::prefix('contact-us')->group(function () {
-        Route::get('/', [ContactUsController::class, 'index'])->name('transactions.index');
+        Route::get('/', [ContactUsController::class, 'index'])->name('contactus.index');
+        Route::get('/delete{id}', [ContactUsController::class, 'delete'])->name('contactus.delete');
     });
 
 });
