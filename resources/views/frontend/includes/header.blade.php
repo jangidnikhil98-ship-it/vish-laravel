@@ -21,29 +21,31 @@ $query->where('guest_id', Cookie::get('guest_id'));
 @endphp
 
 <header class="header">
-<nav class="navbar navbar-expand-lg">
-  <div class="container-fluid">
- 
-     <a class="navbar-brand logo d-flex align-items-center" href="{{ route('frontend.index') }}">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+
+      <a class="navbar-brand logo d-flex align-items-center" href="{{ route('frontend.index') }}">
         <img src="{{ asset('img/frontend/logo.png')}}" class="logo-img me-2" alt="Logo" />
       </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Link</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Dropdown
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-             <li><a class="dropdown-item" href="#">Trainings</a></li>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Link</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Dropdown
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="#">Trainings</a></li>
               <li><a class="dropdown-item" href="#">Glocal Friend Partner</a></li>
               <li><a class="dropdown-item" href="#">Baby Showers</a></li>
               <li><a class="dropdown-item" href="#">Glocal Gardens</a></li>
@@ -51,54 +53,51 @@ $query->where('guest_id', Cookie::get('guest_id'));
               <li><a class="dropdown-item" href="#">Community Events</a></li>
               <li><a class="dropdown-item" href="#">Advocacy</a></li>
               <li><a class="dropdown-item" href="#">Donations (non-monetary)</a></li>
-          </ul>
-        </li>
-         <li class="nav-item"><a class="nav-link" href="#">Wedding & Anniversay</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#">Wedding & Anniversay</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ route('frontend.page.blogsPage') }}">News & Blog</a></li>
 
           <!-- Cart Icon with Counter -->
-           
-         
-      </ul>
 
-       
-  
+
+        </ul>
+
+
+
+      </div>
+
+      <div class="srch-g">
+        <li class="nav-item proudcu-counter">
+          <a class="nav-link position-relative" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button"
+            aria-controls="offcanvasExample">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              {{ $basketCount ?? 0 }}
+            </span>
+          </a>
+        </li>
+
+        <!-- User Icon -->
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{route('frontend.page.dashboard')}}"><i class="fa-solid fa-user"></i></a>
+        </li>
+
+        <!-- Search Icon -->
+        <li class="nav-item">
+          <a class="nav-link" href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+        </li>
+      </div>
+
+      <div class="condtcjd">
+        <li class="nav-item d-flex align-items-center">
+          <a href="{{route('frontend.page.contactUs')}}" class="btn btn-primary ms-lg-2 donate-btn">Contact Us</a>
+        </li>
+      </div>
+
     </div>
-
-    <div class="srch-g">
-          <li class="nav-item proudcu-counter">
-            <a class="nav-link position-relative" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button"
-              aria-controls="offcanvasExample">
-              <i class="fa-solid fa-cart-shopping"></i>
-              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                {{ $basketCount ?? 0 }}
-              </span>
-            </a>
-          </li>
-
-          <!-- User Icon -->
-        
-          <li class="nav-item">
-            <a class="nav-link" href="{{route('frontend.page.dashboard')}}"><i class="fa-solid fa-user"></i></a>
-          </li>
-
-          <!-- Search Icon -->
-          <li class="nav-item">
-            <a class="nav-link" href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
-          </li>
-
-         
-
-          </div>
-
-          <div class="condtcjd">
-             <li class="nav-item d-flex align-items-center">
-            <a href="{{route('frontend.page.contactUs')}}" class="btn btn-primary ms-lg-2 donate-btn">Contact Us</a>
-          </li>
-          </div>
-
-  </div>
-</nav>
+  </nav>
 
 </header>
 

@@ -1,32 +1,167 @@
 @extends('frontend.layouts.app')
+
 @section('content')
-    <section id="about-us">
-        <h1>About Us</h1>
-        <p>"Every Gift is a Story Waiting to be Told!"</p>
-        <p>Welcome to Vishwakarma Gifts, where every present is crafted to leave a lasting impression! Our mission is to provide personalized gifts that celebrate life’s special milestones and create meaningful connections. With a wide array of customizable options, we make it easy to find the ideal gift for any occasion and every unique individual in your life.</p>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
 
-        <h2>Why Choose Vishwakarma Gifts?</h2>
-        <p>At Vishwakarma Gifts, we recognize that no two relationships are the same. That’s why we offer a collection of thoughtfully designed gifts that can be tailored to suit any celebration. From birthdays and anniversaries to weddings and baby showers, our skilled artisans create items that are both visually stunning and emotionally impactful.</p>
+            <!-- Page Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold theme-title mb-2">About Us</h1>
+                <p class="lead text-muted">
+                    “Every Gift is a Story Waiting to be Told!”
+                </p>
+            </div>
 
-        <h2>Gifts as Unique as Your Loved Ones</h2>
-        <p>Searching for a meaningful way to express your love, appreciation, or gratitude? Vishwakarma Gifts offers an assortment of handcrafted items, including engraved keepsakes, wooden photo frames, and more. Each piece is designed with care to convey your sentiments and become a cherished memento for years to come.</p>
+            <!-- Main Card -->
+            <div class="card border-0 shadow-lg policy-wrapper">
+                <div class="card-body p-5">
 
-        <h2>Unmatched Quality & Craftsmanship</h2>
-        <p>Quality is the cornerstone of everything we do. By using premium materials and advanced techniques, we ensure that every gift is not only beautiful but also durable. When you choose Vishwakarma Gifts, you’re choosing products that reflect both elegance and reliability.</p>
+                    <p class="fs-5 mb-4">
+                        Welcome to <strong>Vishwakarma Gifts</strong>, where every present is crafted to leave a lasting impression!
+                        Our mission is to provide personalized gifts that celebrate life’s special milestones and create meaningful connections.
+                    </p>
 
-        <h2>Reliable Delivery, Every Time</h2>
-        <p>We understand the importance of timely delivery. Whether you're planning ahead or need a last-minute gift, we guarantee fast and dependable shipping to ensure your surprises arrive right on time. Your happiness and satisfaction are our priorities.</p>
+                    <div class="about-section">
+                        <h2>Why Choose Vishwakarma Gifts?</h2>
+                        <p>
+                            At Vishwakarma Gifts, we recognize that no two relationships are the same.
+                            That’s why we offer thoughtfully designed gifts tailored for every celebration.
+                            From birthdays and anniversaries to weddings and baby showers, our artisans
+                            create items that are visually stunning and emotionally impactful.
+                        </p>
+                    </div>
 
-        <h2>Memories That Last a Lifetime</h2>
-        <p>Personalized gifts hold a special power to create unforgettable memories. At Vishwakarma Gifts, we’re proud to be a part of your celebrations, helping you make every moment more meaningful with gifts that truly speak from the heart.</p>
+                    <div class="about-section">
+                        <h2>Gifts as Unique as Your Loved Ones</h2>
+                        <p>
+                            Looking for a meaningful way to express love, appreciation, or gratitude?
+                            We offer handcrafted items including engraved keepsakes, wooden photo frames,
+                            and personalized décor — each designed to become a cherished memory.
+                        </p>
+                    </div>
 
-        <p>Explore our unique collection today and experience the joy of giving with Vishwakarma Gifts!</p>
+                    <div class="about-section">
+                        <h2>Unmatched Quality & Craftsmanship</h2>
+                        <p>
+                            Quality is the cornerstone of everything we do.
+                            Using premium materials and advanced engraving techniques,
+                            we ensure every product reflects elegance, durability, and fine craftsmanship.
+                        </p>
+                    </div>
 
-        <footer>
-            <p><strong>Contact Us:</strong></p>
-            <p>Email: <a href="mailto:giftsvishwakarma@gmail.com">giftsvishwakarma@gmail.com</a></p>
-            <p>Phone: <a href="tel:+918511784724">8511784724</a></p>
-            <p>Vishwakarma Gifts: Crafted to Celebrate Life’s Precious Moments! 🎁✨</p>
-        </footer>
-    </section>
+                    <div class="about-section">
+                        <h2>Reliable Delivery, Every Time</h2>
+                        <p>
+                            We understand how important timely delivery is.
+                            Whether planned in advance or ordered last-minute,
+                            we ensure fast and dependable shipping so your gifts arrive on time.
+                        </p>
+                    </div>
+
+                    <div class="about-section">
+                        <h2>Memories That Last a Lifetime</h2>
+                        <p>
+                            Personalized gifts create unforgettable moments.
+                            At Vishwakarma Gifts, we’re honored to be part of your celebrations
+                            and help turn special occasions into lifelong memories.
+                        </p>
+                    </div>
+
+                    <!-- Closing -->
+                    <div class="theme-alert mt-4">
+                        <p class="mb-0">
+                            Explore our unique collection today and experience the joy of giving with
+                            <strong>Vishwakarma Gifts</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="contact-box text-center mt-5 p-4 rounded">
+                        <h4>Contact Us</h4>
+                        <p class="mb-1">
+                            Email:
+                            <a href="mailto:giftsvishwakarma@gmail.com">
+                                giftsvishwakarma@gmail.com
+                            </a>
+                        </p>
+                        <p class="mb-1">
+                            Phone:
+                            <a href="tel:+918824942813">+91 8824942813</a>
+                        </p>
+                        <p class="mt-2 fw-semibold">
+                            Vishwakarma Gifts — Crafted to Celebrate Life’s Precious Moments 🎁
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+:root {
+    --wood: #613A18;
+    --wood-dark: #4b2d12;
+    --wood-light: #f6eee7;
+}
+
+/* Title */
+.theme-title {
+    color: var(--wood);
+}
+
+/* Wrapper */
+.policy-wrapper {
+    background: #faf7f4;
+    border-radius: 18px;
+}
+
+/* Sections */
+.about-section {
+    margin-bottom: 2.5rem;
+}
+
+.about-section h2 {
+    color: var(--wood);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+/* Alert */
+.theme-alert {
+    background: #fff6ec;
+    border-left: 5px solid var(--wood);
+    padding: 1.3rem;
+    border-radius: 8px;
+}
+
+/* Contact Box */
+.contact-box {
+    background: #ffffff;
+    border-left: 5px solid var(--wood);
+}
+
+.contact-box h4 {
+    color: var(--wood);
+}
+
+/* Links */
+a {
+    color: var(--wood);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Text */
+p {
+    line-height: 1.7;
+}
+</style>
 @endsection

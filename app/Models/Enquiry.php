@@ -10,14 +10,10 @@ class Enquiry extends Model
     use HasFactory;
     protected $table = 'enquiries';
     protected $fillable = [
-        'first_name',
-        'last_name',
+        'full_name',
         'email',
         'phone',
-        'image_url',
-        'reason_for_contact',
         'message',
-        'status',
     ];
     protected $hidden = [];
     protected $casts = [];

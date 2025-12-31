@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Blogs;
 use App\Models\Products;
+use App\Models\Enquiry;
 
 class PageController extends Controller
 {
@@ -56,16 +57,38 @@ class PageController extends Controller
     {
         return view('frontend.pages.cricular_starter');
     }
-    public function productDetails(Request $request,$id)
+    public function productDetails(Request $request, $id)
     {
-        $productDtails = Products::with('productImage','productRatting')->where('id', $id)->first();
-        return view('frontend.pages.product_details',compact('productDtails'));
+        $productDtails = Products::with('productImage', 'productRatting')->where('id', $id)->first();
+        return view('frontend.pages.product_details', compact('productDtails'));
     }
     public function products(Request $request)
     {
         $allProducts = Products::with('productImage')
-        ->orderBy('created_at', 'desc')
-        ->paginate(16);
-        return view('frontend.pages.all_products',compact('allProducts'));
+            ->orderBy('created_at', 'desc')
+            ->paginate(16);
+        return view('frontend.pages.all_products', compact('allProducts'));
+    }
+
+    public function contactusSubmit(Request $request)
+    {
+        $request->validate([
+            'full_name' => 'required|string|max:255',
+            'email'     => 'required|email|max:255',
+            'phone'     => 'required|digits:10',
+            'message'   => 'required|string',
+        ]);
+
+        Enquiry::create([
+            'full_name' => $request->full_name,
+            'email'     => $request->email,
+            'phone'     => $request->phone,
+            'message'   => $request->message,
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Thank you! Your enquiry has been submitted successfully.'
+        ]);
     }
 }

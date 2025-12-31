@@ -13,14 +13,10 @@ return new class extends Migration
     {
         Schema::create('enquiries', function (Blueprint $table) {
             $table->id();
-            $table->string('first_name')->nullable();
-            $table->string('last_name')->nullable();
+            $table->string('full_name')->nullable();
             $table->string('email')->nullable();
             $table->string('phone')->nullable();
-            $table->string('image')->nullable();
-            $table->string('reason_for_contact')->nullable();
             $table->text('message')->nullable();
-            $table->string('status')->default('pending');
             $table->timestamps();
         });
     }

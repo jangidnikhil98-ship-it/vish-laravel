@@ -9,6 +9,7 @@ use App\Http\Controllers\Backend\CommonController;
 use App\Http\Controllers\Backend\ProductsController;
 use App\Http\Controllers\Backend\OrdersController;
 use App\Http\Controllers\Backend\TransactionController;
+use App\Http\Controllers\Backend\ContactUsController;
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('auth.showLoginForm');
 Route::post('/login-details', [LoginController::class, 'login'])->name('auth.login');
@@ -67,6 +68,9 @@ Route::group(["middleware" => ["auth", "role:admin"]], function () {
     Route::prefix('transactions')->group(function () {
         Route::get('/', [TransactionController::class, 'index'])->name('transactions.index');
         Route::get('/view/{id}', [TransactionController::class, 'view'])->name('transactions.view');
+    });
+    Route::prefix('contact-us')->group(function () {
+        Route::get('/', [ContactUsController::class, 'index'])->name('transactions.index');
     });
 
 });
