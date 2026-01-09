@@ -113,14 +113,14 @@
                                     @endif
                                 </td>
                                 <td class="project-state" style="width: 5%">
-                                    @if($data->is_active == 1)
+                                    @if($data->status === 'active')
                                     <a class="badge rounded-pill badge-success p-2 changeStatuss"
-                                        data-id="{{ $data->id}}" data-table="users" data-status="0">
+                                        data-id="{{ $data->id}}" data-table="products" data-status="0">
                                         Active
                                     </a>
                                     @else
                                     <a class="badge rounded-pill badge-danger p-2 changeStatuss"
-                                        data-id="{{ $data->id}}" data-table="users" data-status="1">
+                                        data-id="{{ $data->id}}" data-table="products" data-status="1">
                                         Inactive
                                     </a>
                                     @endif

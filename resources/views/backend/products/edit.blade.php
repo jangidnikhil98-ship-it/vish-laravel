@@ -2,189 +2,270 @@
 
 @section('content')
 
-        <div class="container-fluid">
-            <div class="page-title">
-                <div class="row">
-                    <div class="col-xl-4 col-sm-7 box-col-3">
-                        <h3>Edit Product</h3>
-                    </div>
-                    <div class="col-5 d-none d-xl-block">
-                    </div>
-                    <div class="col-xl-3 col-sm-5 box-col-4">
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">
-                                    <svg class="stroke-icon">
-                                        <use href="{{ asset('backend/svg/icon-sprite.svg#stroke-home')}}"></use>
-                                    </svg></a>
-                            </li>
-                            <li class="breadcrumb-item"><a href="{{route('admin.products.index')}}">Products</a></li>
-                            <li class="breadcrumb-item active">Edit</li>
-                        </ol>
-                    </div>
-                </div>
+<div class="container-fluid">
+    <div class="page-title">
+        <div class="row">
+            <div class="col-xl-4 col-sm-7 box-col-3">
+                <h3>Edit Product</h3>
+            </div>
+            <div class="col-xl-3 col-sm-5 box-col-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{{ route('admin.dashboard') }}">Home</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{{ route('admin.products.index') }}">Products</a>
+                    </li>
+                    <li class="breadcrumb-item active">Edit</li>
+                </ol>
             </div>
         </div>
-        
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-sm-12">
-                    <div class="card">
-                        <div class="card-body add-post">
-                            <form action="{{ route('admin.products.update', ['id' => $products->id]) }}" method="POST" class="row needs-validation" novalidate="" enctype="multipart/form-data">
-                                @csrf
-                                <div class="col-sm-12">
-                                    <div class="mb-3">
-                                        <label for="title">Product Name:</label>
-                                        <input class="form-control @error('title') is-invalid @enderror" type="text" placeholder="Title"
-                                            name="productName" id="productName" value="{{ old('productName', $products->product_name) }}" required>
-                                        @error('title')
-                                        <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                            
-                                    <div class="email-wrapper">
-                                        <div class="theme-form">
-                                            <div class="mb-3">
-                                                <label for="description">Description:</label>
-                                                <textarea id="text-box" name="description" class="form-control @error('description') is-invalid @enderror"
-                                                    cols="10" rows="2" required>{{ old('description', $products->description) }}</textarea>
-                                                @error('description')
-                                                <div class="text-danger">{{ $message }}</div>
-                                                @enderror
-                                            </div>
-                                        </div>
-                                    </div>
+    </div>
+</div>
 
-                                    <div class="mb-3">
-                                        <label>weight:</label>
-                                        <input class="form-control @error('weight') is-invalid @enderror" type="number" placeholder="weight" name="weight"
-                                            id="weight" value="{{ old('weight', $products->weight) }}" required>
-                                        @error('weight')
-                                        <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                    <div class="mb-3">
-                                        <label>price:</label>
-                                        <input class="form-control @error('price') is-invalid @enderror" type="number" placeholder="price" name="price"
-                                            id="price" value="{{ old('price', $products->price) }}" required>
-                                        @error('price')
-                                        <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                    <div class="mb-3">
-                                        <label>discount:</label>
-                                        <input class="form-control @error('discount') is-invalid @enderror" type="number" placeholder="discount" name="discount"
-                                            id="discount" value="{{ old('discount', $products->discount) }}" required>
-                                        @error('discount')
-                                        <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                    <div class="mb-3">
-                                        <label>width:</label>
-                                        <input class="form-control @error('width') is-invalid @enderror" type="number" placeholder="width" name="width"
-                                            id="width" value="{{ old('width', $products->width) }}" required>
-                                        @error('width')
-                                        <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                    <div class="mb-3">
-                                        <label>height:</label>
-                                        <input class="form-control @error('height') is-invalid @enderror" type="number" placeholder="height" name="height"
-                                            id="height" value="{{ old('height', $products->height) }}" required>
-                                        @error('height')
-                                        <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                    <div class="mb-3">
-                                        <label>Stock Quantity:</label>
-                                        <input class="form-control @error('stock_quantity') is-invalid @enderror" type="number" placeholder="stock_quantity" name="stock_quantity"
-                                            id="stock_quantity" value="{{ old('stock_quantity', $products->stock_quantity) }}" required>
-                                        @error('stock_quantity')
-                                        <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-body add-post">
 
-                                    {{-- {{dd($products->product_type);}} --}}
-                                    <div class="mb-3">
-                                        <select name="product_type" class="form-control" required>
-                                        <option value="">Select Product Type</option>
-                                        @foreach(config('constant.product_type') as $key => $type)
-                                            <option value="{{ $key }}" {{ (old('product_type', $products->product_type ?? '') == $key) ? 'selected' : '' }}>
-                                                {{ $type }}
-                                            </option>
-                                        @endforeach
-                                    </select>
+                    <form action="{{ route('admin.products.update', $products->id) }}"
+                        method="POST"
+                        enctype="multipart/form-data"
+                        class="row needs-validation"
+                        novalidate>
+                        @csrf
 
-                                    </div>
+                        <div class="col-sm-12">
 
-                                   <div class="mb-3">
-                                        <label for="formFile" class="form-label">Image</label>
-                                    
-                                        {{-- File Input --}}
-                                        <input class="form-control @error('image') is-invalid @enderror" id="formFile" type="file" name="image"
-                                            value="{{ old('image') }}" onchange="previewImage(event)">
-                                    
-                                        {{-- Display Validation Error --}}
-                                        @error('image')
-                                        <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    
-                                        {{-- Image Preview --}}
-                                        <div class="mt-2">
-                                            @if($products->image)
-                                                <img id="imagePreview" src="{{ asset($products->image) }}" alt="Current Image" style="max-width: 200px; max-height: 200px;" />
-                                            @else
-                                                <img id="imagePreview" src="" alt="Selected Image" style="max-width: 200px; max-height: 200px; display: none;" />
-                                            @endif
-                                        </div>
-                                    </div>
-                            
-                                   <div class="mb-3">
-                                        <label class="form-label" for="status">Status:</label>
-                                        <select class="form-select @error('status') is-invalid @enderror" name="is_active" id="is_active" required>
-                                            <option selected disabled value="">Choose...</option>
-                                            <option value="active" {{ old('status', $products->status) == 'active' ? 'selected' : '' }}>Active</option>
-                                            <option value="inactive" {{ old('status', $products->status) == 'inactive' ? 'selected' : '' }}>Inactive</option>
-                                        </select>
-                                        @error('status')
-                                            <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
+                            <!-- Product Name -->
+                            <div class="mb-3">
+                                <label>Product Name</label>
+                                <input type="text" class="form-control"
+                                    name="productName"
+                                    value="{{ old('productName', $products->product_name) }}"
+                                    required>
+                            </div>
 
-                                    <div class="mb-3">
-                                        <button class="btn btn-primary" type="submit">Update</button>
-                                    </div>
+                            <!-- Description -->
+                            <div class="mb-3">
+                                <label>Description</label>
+                                <textarea class="form-control" name="description" rows="3" required>{{ old('description', strip_tags($products->description)) }}</textarea>
+
+                            </div>
+
+                            <!-- Weight -->
+                            <div class="mb-3">
+                                <label>Weight</label>
+                                <input type="number" class="form-control"
+                                    name="weight"
+                                    value="{{ old('weight', $products->weight) }}" required>
+                            </div>
+
+                            <!-- Price -->
+                            <div class="mb-3">
+                                <label>Price</label>
+                                <input type="number" class="form-control"
+                                    name="price"
+                                    value="{{ old('price', $products->price) }}" required>
+                            </div>
+
+                            <!-- Discount -->
+                            <div class="mb-3">
+                                <label>Discount</label>
+                                <input type="number" class="form-control"
+                                    name="discount"
+                                    value="{{ old('discount', $products->discount) }}" required>
+                            </div>
+
+                            <!-- Width -->
+                            <div class="mb-3">
+                                <label>Width</label>
+                                <input type="number" class="form-control"
+                                    name="width"
+                                    value="{{ old('width', $products->width) }}" required>
+                            </div>
+
+                            <!-- Height -->
+                            <div class="mb-3">
+                                <label>Height</label>
+                                <input type="number" class="form-control"
+                                    name="height"
+                                    value="{{ old('height', $products->height) }}" required>
+                            </div>
+
+                            <!-- Stock -->
+                            <div class="mb-3">
+                                <label>Stock Quantity</label>
+                                <input type="number" class="form-control"
+                                    name="stock_quantity"
+                                    value="{{ old('stock_quantity', $products->stock_quantity) }}" required>
+                            </div>
+
+                            <!-- Product Type -->
+                            <div class="mb-3">
+                                <select name="product_type" class="form-control" required>
+                                    <option value="">Select Product Type</option>
+                                    @foreach(config('constant.product_type') as $key => $type)
+                                    <option value="{{ $key }}" {{ $products->product_type == $key ? 'selected' : '' }}>
+                                        {{ $type }}
+                                    </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <!-- MAIN IMAGE -->
+                            <div class="mb-3">
+                                <label>Main Image</label>
+                                <input type="file" class="form-control"
+                                    name="main_image"
+                                    onchange="previewImage(event, 'mainImagePreview')">
+
+                                <div class="mt-2">
+                                    @if($products->mainImage)
+                                    <img id="mainImagePreview"
+                                        src="{{ asset('storage/'.$products->mainImage->image_url) }}"
+                                        style="max-width:200px;max-height:200px;">
+                                    @else
+                                    <img id="mainImagePreview" style="display:none;max-width:200px;">
+                                    @endif
                                 </div>
-                            </form>                      
-                            
+                            </div>
+
+
+                            <!-- ADDITIONAL IMAGES -->
+                            <div class="mb-3">
+                                <label>Additional Images</label>
+                                <input type="file" class="form-control"
+                                    name="additional_images[]"
+                                    multiple
+                                    onchange="previewAdditionalImages(event)">
+
+                                <div class="mt-2" id="additionalImagesPreviewContainer">
+                                    @foreach($products->additionalImages as $img)
+                                    <div class="d-inline-block me-2 mb-2 position-relative" id="image-{{ $img->id }}">
+
+                                        <img src="{{ asset('storage/'.$img->image_url) }}"
+                                            class="img-thumbnail"
+                                            style="max-width:200px;max-height:200px;">
+
+                                        <!-- DELETE BUTTON -->
+                                        <button type="button"
+                                            class="btn btn-danger btn-sm position-absolute"
+                                            style="top:5px; right:5px;"
+                                            onclick="deleteImage({{ $img->id }}, this)">
+                                            &times;
+                                        </button>
+
+
+                                    </div>
+                                    @endforeach
+                                </div>
+
+                            </div>
+
+
+                            <!-- STATUS -->
+                            <div class="mb-3">
+                                <select class="form-select" name="is_active" required>
+                                    <option value="">Choose Status</option>
+                                    <option value="1" {{ $products->is_active == 1 ? 'selected' : '' }}>Active</option>
+                                    <option value="0" {{ $products->is_active == 0 ? 'selected' : '' }}>Inactive</option>
+                                </select>
+                            </div>
+
+                            <!-- SUBMIT -->
+                            <div class="mb-3">
+                                <button class="btn btn-primary">Update Product</button>
+                            </div>
+
                         </div>
-                    </div>
+                    </form>
+
                 </div>
             </div>
         </div>
+    </div>
+</div>
 
-        
-<script src="{{asset('js/frontend/intlTelInput.min.js') }}"></script>
+<!-- JS SAME AS CREATE -->
 <script>
-    function previewImage(event) {
+    function previewImage(event, previewId) {
         const input = event.target;
-        const preview = document.getElementById('imagePreview');
+        const preview = document.getElementById(previewId);
 
         if (input.files && input.files[0]) {
             const reader = new FileReader();
-            
-            reader.onload = function (e) {
+            reader.onload = e => {
                 preview.src = e.target.result;
-                preview.style.display = 'block'; // Show the preview
+                preview.style.display = 'block';
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function previewAdditionalImages(event) {
+        const input = event.target;
+        const container = document.getElementById('additionalImagesPreviewContainer');
+
+        const files = Array.from(input.files).slice(0, 3);
+
+        files.forEach(file => {
+            const reader = new FileReader();
+            const div = document.createElement('div');
+            div.className = 'd-inline-block me-2 mb-2 position-relative';
+
+            const img = document.createElement('img');
+            img.className = 'img-thumbnail';
+            img.style.maxWidth = '200px';
+            img.style.maxHeight = '200px';
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn-danger btn-sm position-absolute';
+            btn.style.top = '5px';
+            btn.style.right = '5px';
+            btn.innerHTML = '&times;';
+            btn.onclick = () => div.remove();
+
+            reader.onload = e => {
+                img.src = e.target.result;
+                div.appendChild(img);
+                div.appendChild(btn);
+                container.appendChild(div);
             };
 
-            reader.readAsDataURL(input.files[0]); // Read the file as a data URL
-        } else {
-            // Don't hide if there's an existing image
-            if (!preview.src || preview.src === '') {
-                preview.style.display = 'none';
-            }
-        }
+            reader.readAsDataURL(file);
+        });
+    }
+
+
+    function deleteImage(imageId, btn) {
+        if (!confirm('Are you sure you want to delete this image?')) return;
+
+        fetch("{{ route('admin.products.deleteImage') }}", {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    image_id: imageId
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    // remove image div
+                    btn.closest('.position-relative').remove();
+
+                    // success message
+                    alert('Image deleted successfully');
+                } else {
+                    alert(data.message || 'Failed to delete image');
+                }
+            })
+            .catch(() => alert('Something went wrong'));
     }
 </script>
 @endsection

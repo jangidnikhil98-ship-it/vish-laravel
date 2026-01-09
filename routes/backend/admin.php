@@ -54,6 +54,7 @@ Route::group(["middleware" => ["auth", "role:admin"]], function () {
         Route::get('/add-Product', [ProductsController::class, 'addProduct'])->name('products.addProduct');
         Route::post('/product-update/{id}', [ProductsController::class, 'update'])->name('products.update');
         Route::post('/product-store', [ProductsController::class, 'store'])->name('products.store');
+        Route::post('/delete-image', [ProductsController::class, 'deleteImage'])->name('products.deleteImage');
     });
 
     //===================orders Routes================================
@@ -73,5 +74,4 @@ Route::group(["middleware" => ["auth", "role:admin"]], function () {
         Route::get('/', [ContactUsController::class, 'index'])->name('contactus.index');
         Route::get('/delete{id}', [ContactUsController::class, 'delete'])->name('contactus.delete');
     });
-
 });

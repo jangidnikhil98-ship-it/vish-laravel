@@ -7,16 +7,21 @@ use Illuminate\Http\Request;
 use App\Models\Products;
 use App\Models\ProductImages;
 use App\Repositories\Backend\ProductsRepository;
-use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 class ProductsController extends Controller
 {
 
+    protected ImageManager $imageManager;
+
     public function __construct(ProductsRepository $productsRepository)
     {
         $this->productsRepository = $productsRepository;
+        $this->imageManager = new ImageManager(new Driver());
     }
+
 
 
     /**
@@ -37,9 +42,15 @@ class ProductsController extends Controller
     }
     public function editProduct($id)
     {
-        $products = Products::findOrFail($id);
+        $products = Products::with('productImage')->findOrFail($id);
+
+        // Separate main & additional images
+        $products->mainImage = $products->productImage->where('image_type', 1)->first();
+        $products->additionalImages = $products->productImage->where('image_type', 2);
+
         return view('backend.products.edit', compact('products'));
     }
+
 
     /**
      * Method view
@@ -64,17 +75,24 @@ class ProductsController extends Controller
 
     public function changeStatus(Request $request)
     {
-        $product = Products::find($request->id);
+        $request->validate([
+            'id' => 'required|integer|exists:products,id',
+            'status' => 'required|in:0,1',
+        ]);
 
-        if (!$product) {
-            return response()->json(['success' => false, 'message' => 'Product not found.']);
-        }
+        $product = Products::findOrFail($request->id);
 
-        $product->status = $request->status;
+        // map 0/1 to string
+        $product->status = $request->status == 1 ? 'active' : 'inactive';
         $product->save();
 
-        return response()->json(['success' => true, 'message' => 'Product status updated successfully.']);
+        return response()->json([
+            'success' => true,
+            'status' => $product->status
+        ]);
     }
+
+
 
     public function deleteProduct($id)
     {
@@ -88,12 +106,30 @@ class ProductsController extends Controller
         return redirect()->back()->with('success', 'Product deleted successfully.');
     }
 
+
+    public function deleteImage(Request $request)
+    {
+        $image = ProductImages::find($request->image_id);
+
+        if (!$image) {
+            return response()->json(['success' => false, 'message' => 'Image not found']);
+        }
+
+        Storage::disk('public')->delete($image->image_url);
+        $image->delete();
+
+        return response()->json(['success' => true]);
+    }
+
+
+
+
     public function update(Request $request, $id)
     {
-        // Validate the request data
-        $validatedData = $request->validate([
-            'title' => 'required|string|max:255',
+        $request->validate([
+            'productName' => 'required|string|max:255',
             'description' => 'required|string',
+            'product_type' => 'required|string',
             'weight' => 'required|numeric',
             'price' => 'required|numeric',
             'discount' => 'required|numeric',
@@ -101,42 +137,92 @@ class ProductsController extends Controller
             'height' => 'required|numeric',
             'stock_quantity' => 'required|integer',
             'is_active' => 'required|boolean',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'main_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'additional_images.*' => 'image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
-        // Find the product to update
         $product = Products::findOrFail($id);
 
-        // Update basic fields
-        $product->title = $validatedData['title'];
-        $product->description = $validatedData['description'];
-        $product->weight = $validatedData['weight'];
-        $product->price = $validatedData['price'];
-        $product->discount = $validatedData['discount'];
-        $product->width = $validatedData['width'];
-        $product->height = $validatedData['height'];
-        $product->stock_quantity = $validatedData['stock_quantity'];
-        $product->is_active = $validatedData['is_active'];
+        /* ---------------- PRODUCT FIELDS ---------------- */
+        $product->update([
+            'product_name' => $request->productName,
+            'description' => $request->description,
+            'weight' => $request->weight,
+            'price' => $request->price,
+            'discount' => $request->discount,
+            'width' => $request->width,
+            'height' => $request->height,
+            'stock_quantity' => $request->stock_quantity,
+            'is_active' => $request->is_active,
+            'product_type' => $request->product_type,
+        ]);
 
-        // Handle image upload if a new image was provided
-        if ($request->hasFile('image')) {
-            // Delete old image if it exists
-            if ($product->image && file_exists(public_path($product->image))) {
-                unlink(public_path($product->image));
+        /* ---------------- MAIN IMAGE ---------------- */
+        if ($request->hasFile('main_image')) {
+
+            // delete old main image
+            $oldMain = ProductImages::where('product_id', $product->id)
+                ->where('image_type', 1)
+                ->first();
+
+            if ($oldMain) {
+                Storage::disk('public')->delete($oldMain->image_url);
+                $oldMain->delete();
             }
 
-            // Store the new image
-            $imagePath = $request->file('image')->store('products', 'public');
-            $product->image = 'storage/' . $imagePath;
+            // save new main image
+            $mainImage = $request->file('main_image');
+            $name = time() . '_' . uniqid() . '.jpg';
+            $path = 'productMediaLibrary/' . $name;
+
+            $image = $this->imageManager
+                ->read($mainImage)
+                ->resize(800, 800);
+
+            Storage::disk('public')->put($path, $image->toJpeg(90));
+
+            ProductImages::create([
+                'product_id' => $product->id,
+                'image_url' => $path,
+                'image_type' => 1,
+            ]);
         }
 
-        // Save the updated product
-        $product->save();
+        /* ---------------- ADDITIONAL IMAGES ---------------- */
+        if ($request->hasFile('additional_images')) {
 
-        // Redirect with success message
-        return redirect()->route('admin.products.index')
+            $existingCount = ProductImages::where('product_id', $product->id)
+                ->where('image_type', 2)
+                ->count();
+
+            foreach ($request->file('additional_images') as $file) {
+
+                if ($existingCount >= 3) break;
+
+                $name = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                $path = 'productMediaLibrary/' . $name;
+
+                $image = $this->imageManager
+                    ->read($file)
+                    ->resize(800, 800);
+
+                Storage::disk('public')->put($path, $image->toJpeg(90));
+
+                ProductImages::create([
+                    'product_id' => $product->id,
+                    'image_url' => $path,
+                    'image_type' => 2,
+                ]);
+
+                $existingCount++;
+            }
+        }
+
+        return redirect()
+            ->route('admin.products.index')
             ->with('success', 'Product updated successfully');
     }
+
     public function store(Request $request)
     {
         // Validate the incoming request
@@ -157,9 +243,11 @@ class ProductsController extends Controller
         ]);
 
         try {
+             $sku = 'PRD-' . strtoupper(substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 6));
             // Create the product
             $product = Products::create([
-                'product_name' => $validated['productName'], // Fixed from productName to title
+                'product_name' => $validated['productName'],
+                'sku'            => $sku,
                 'description' => $validated['description'],
                 'weight' => $validated['weight'],
                 'price' => $validated['price'],
@@ -175,21 +263,22 @@ class ProductsController extends Controller
             // Handle main image upload
             if ($request->hasFile('main_image')) {
                 $mainImage = $request->file('main_image');
-                $mainImageName = time() . '_' . uniqid() . '.' . $mainImage->getClientOriginalExtension();
+                $mainImageName = time() . '_' . uniqid() . '.jpg';
                 $mainImagePath = 'productMediaLibrary/' . $mainImageName;
 
-                // Resize and save the main image
-                $image = Image::make($mainImage)->resize(800, 800, function ($constraint) {
-                    $constraint->aspectRatio();
-                    $constraint->upsize();
-                });
-                Storage::disk('public')->put($mainImagePath, (string) $image->encode('jpg', 90));
+                $image = $this->imageManager
+                    ->read($mainImage)
+                    ->resize(800, 800);
 
-                // Save main image to ProductImages table with image_type = 1
+                Storage::disk('public')->put(
+                    $mainImagePath,
+                    $image->toJpeg(90)
+                );
+
                 ProductImages::create([
                     'product_id' => $product->id,
                     'image_url' => $mainImagePath,
-                    'image_type' => 1, // Main image
+                    'image_type' => 1,
                 ]);
             }
 
@@ -200,11 +289,16 @@ class ProductsController extends Controller
                     $additionalImagePath = 'productMediaLibrary/' . $additionalImageName;
 
                     // Resize and save additional image
-                    $image = Image::make($additionalImage)->resize(800, 800, function ($constraint) {
-                        $constraint->aspectRatio();
-                        $constraint->upsize();
-                    });
-                    Storage::disk('public')->put($additionalImagePath, (string) $image->encode('jpg', 90));
+                    $image = $this->imageManager
+                        ->read($additionalImage)
+                        ->resize(800, 800);
+
+                    Storage::disk('public')->put(
+                        $additionalImagePath,
+                        $image->toJpeg(90)
+                    );
+
+                    Storage::disk('public')->put($additionalImagePath, (string) $image->toJpeg(90));
 
                     // Save additional image to ProductImages table with image_type = 2
                     ProductImages::create([
