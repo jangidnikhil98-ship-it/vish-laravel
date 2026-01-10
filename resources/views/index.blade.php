@@ -17,9 +17,9 @@
         </div>
     </div>
 </section>
-<a href="https://wa.me/918824942813?text=Hello%20there!" 
-   target="_blank" 
-   style="
+<a href="https://wa.me/918824942813?text=Hello%20there!"
+    target="_blank"
+    style="
      position: fixed;
      width: 60px;
      height: 60px;
@@ -37,7 +37,7 @@
      justify-content: center;
      text-decoration: none;
    ">
-   <i class="fab fa-whatsapp"></i>
+    <i class="fab fa-whatsapp"></i>
 
 
 </a>
@@ -218,13 +218,13 @@
     <div class="container">
         <div class="row">
             @if($latestProducts->count() > 0)
-                @foreach ($latestProducts as $latestProduct)
-                {{-- {{dd($latestProduct->productImage[0]->image_url);}} --}}
+            @foreach ($latestProducts as $latestProduct)
+            {{-- {{dd($latestProduct->productImage[0]->image_url);}} --}}
             <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-duration="500">
                 <div class="gift-confirm">
                     <div class="image-wrapper">
-                          <img src="{{ asset('storage/' .$latestProduct->productImage[0]->image_url) }}" class="default-img"
-                        alt="{{ $latestProduct->name }}">
+                        <img src="{{ asset('storage/' .$latestProduct->productImage[0]->image_url) }}" class="default-img"
+                            alt="{{ $latestProduct->name }}">
                         <div class="overlay"></div>
                     </div>
 
@@ -267,28 +267,44 @@
         @foreach ($bestsellers as $bestsellersProduct)
         <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1000">
             <div class="product-card">
-                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->id)}}">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('storage/' .$bestsellersProduct->productImage[0]->image_url) }}"
-                        class="default-img" alt="{{ $bestsellersProduct->name }}">
-                    <img src="{{ asset('storage/' .$bestsellersProduct->productImage[1]->image_url) }}"
-                        class="hover-img" alt="{{ $bestsellersProduct->name }} Hover">
-                </div></a>
-                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->id)}}">
-                <h4>{{ $bestsellersProduct->product_name}}</h4>
-                <p class="price">
-                    @if (isset($bestsellersProduct->price) && isset($bestsellersProduct->discount))
-                    @php
-                    $discountPrice = $bestsellersProduct->price - ($bestsellersProduct->price *
-                    $bestsellersProduct->discount_percentage / 100);
-                    @endphp
-                    <span class="discounted">Rs. {{ number_format($discountPrice, 2) }}</span>
-                    <span class="original">Rs. {{ number_format($bestsellersProduct->price, 2) }}</span>
-                    @else
-                    <span class="price">Rs. {{ number_format($bestsellersProduct->price, 2) }}</span>
-                    @endif
-                </p>
+                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->product_name_slug)}}">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        <img src="{{ asset('storage/'.$bestsellersProduct->productImage[0]->image_url) }}"
+                            class="default-img"
+                            alt="{{ $bestsellersProduct->product_name }}">
+
+                        @if(isset($bestsellersProduct->productImage[1]))
+                        <img src="{{ asset('storage/'.$bestsellersProduct->productImage[1]->image_url) }}"
+                            class="hover-img"
+                            alt="{{ $bestsellersProduct->product_name }} Hover">
+                        @endif
+
+                    </div>
+                </a>
+                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->product_name_slug)}}">
+                    <h4>{{ $bestsellersProduct->product_name}}</h4>
+                    <p class="price">
+                        @if(!empty($bestsellersProduct->discount) && $bestsellersProduct->discount > 0)
+                        @php
+                        $discountedPrice = $bestsellersProduct->price
+                        - ($bestsellersProduct->price * $bestsellersProduct->discount / 100);
+                        @endphp
+
+                        <span class="discounted">
+                            Rs. {{ number_format($discountedPrice, 2) }}
+                        </span>
+
+                        <span class="original">
+                            Rs. {{ number_format($bestsellersProduct->price, 2) }}
+                        </span>
+                        @else
+                        <span class="discounted">
+                            Rs. {{ number_format($bestsellersProduct->price, 2) }}
+                        </span>
+                        @endif
+                    </p>
+
                 </a>
             </div>
         </div>
@@ -559,27 +575,28 @@
         @foreach ($birthdayProducts as $product)
         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="product-card">
-                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->id)}}">
-                <div class="product-image">
-                    <span class="sale-badge">Sale</span>
-                    <img src="{{ asset('storage/' .$product->productImage[0]->image_url) }}" class="default-img"
-                        alt="{{ $product->name }}">
-                    <img src="{{ asset('storage/' .$product->productImage[1]->image_url) }}" class="hover-img"
-                        alt="{{ $product->name }} Hover">
-                </div></a>
-                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->id)}}">
-                <h4>{{ $product->product_name }}</h4>
-                <p class="price">
-                    @if (isset($product->price) && isset($product->discount))
-                    @php
-                    $discountPrice = $product->price - ($product->price * $product->discount_percentage / 100);
-                    @endphp
-                    <span class="discounted">Rs. {{ number_format($discountPrice, 2) }}</span>
-                    <span class="original">Rs. {{ number_format($product->price, 2) }}</span>
-                    @else
-                    <span class="price">Rs. {{ number_format($product->price, 2) }}</span>
-                    @endif
-                </p>
+                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->product_name_slug)}}">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+                        <img src="{{ asset('storage/' .$product->productImage[0]->image_url) }}" class="default-img"
+                            alt="{{ $product->name }}">
+                        <img src="{{ asset('storage/' .$product->productImage[1]->image_url) }}" class="hover-img"
+                            alt="{{ $product->name }} Hover">
+                    </div>
+                </a>
+                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->product_name_slug)}}">
+                    <h4>{{ $product->product_name }}</h4>
+                    <p class="price">
+                        @if (isset($product->price) && isset($product->discount))
+                        @php
+                        $discountPrice = $product->price - ($product->price * $product->discount_percentage / 100);
+                        @endphp
+                        <span class="discounted">Rs. {{ number_format($discountPrice, 2) }}</span>
+                        <span class="original">Rs. {{ number_format($product->price, 2) }}</span>
+                        @else
+                        <span class="price">Rs. {{ number_format($product->price, 2) }}</span>
+                        @endif
+                    </p>
                 </a>
             </div>
         </div>
@@ -636,42 +653,60 @@
     // Wait for the document to be fully loaded
     $(document).ready(function() {
         AOS.init();
-        
+
         $('.owl-carousel5').owlCarousel({
-            loop:true,
-            margin:10,
-            nav:true,
-            responsive:{
-                0:{ items:1 },
-                600:{ items:2},
-                1000:{ items:4 }
+            loop: true,
+            margin: 10,
+            nav: true,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 2
+                },
+                1000: {
+                    items: 4
+                }
             }
         });
-        
+
         $('.owl-carousel2').owlCarousel({
-            loop:true,
-            margin:10,
-            nav:true,
-            responsive:{
-                0:{ items:1 },
-                600:{ items:2 },
-                1000:{ items:3 }
+            loop: true,
+            margin: 10,
+            nav: true,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 2
+                },
+                1000: {
+                    items: 3
+                }
             }
         });
-        
+
         $('.owl-carousel').owlCarousel({
-            loop:true,
-            margin:10,
-            nav:true,
-            responsive:{
-                0:{ items:1 },
-                600:{ items:3 },
-                1000:{ items:1 }
+            loop: true,
+            margin: 10,
+            nav: true,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 3
+                },
+                1000: {
+                    items: 1
+                }
             }
         });
-        
+
         // Menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function () {
+        document.getElementById('menu-toggle').addEventListener('click', function() {
             document.getElementById('nav').classList.toggle('show');
         });
     });
@@ -699,7 +734,7 @@
         } else {
             const currentText = target.innerText;
             target.innerHTML = currentText.slice(0, -1).replace("\n", "<br>");
-            
+
             if (index > 0) {
                 index--;
                 setTimeout(typeWriter, 50);

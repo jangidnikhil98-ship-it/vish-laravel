@@ -10,6 +10,7 @@ use App\Repositories\Backend\ProductsRepository;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver;
+use Illuminate\Support\Str;
 
 class ProductsController extends Controller
 {
@@ -20,6 +21,20 @@ class ProductsController extends Controller
     {
         $this->productsRepository = $productsRepository;
         $this->imageManager = new ImageManager(new Driver());
+    }
+
+    private function generateUniqueSlug($productName)
+    {
+        $slug = Str::slug($productName); // wooden-photo-frame
+        $originalSlug = $slug;
+        $count = 1;
+
+        while (Products::where('product_name_slug', $slug)->exists()) {
+            $slug = $originalSlug . '-' . $count; // wooden-photo-frame-1
+            $count++;
+        }
+
+        return $slug;
     }
 
 
@@ -243,11 +258,13 @@ class ProductsController extends Controller
         ]);
 
         try {
-             $sku = 'PRD-' . strtoupper(substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 6));
+            $sku = 'PRD-' . strtoupper(substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 6));
+            $slug = $this->generateUniqueSlug($validated['productName']);
             // Create the product
             $product = Products::create([
                 'product_name' => $validated['productName'],
                 'sku'            => $sku,
+                'product_name_slug'  => $slug,
                 'description' => $validated['description'],
                 'weight' => $validated['weight'],
                 'price' => $validated['price'],

@@ -14,6 +14,7 @@ class Products extends Model
         'sku',
         'product_type',
         'product_name',
+        'product_name_slug',
         'description',
         'weight',
         'price',
