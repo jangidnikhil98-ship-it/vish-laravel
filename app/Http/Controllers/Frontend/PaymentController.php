@@ -14,6 +14,8 @@ use App\Models\PaymentDetail;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\OrderConfirmationMail;
 
 class PaymentController extends Controller
 {
@@ -94,95 +96,90 @@ class PaymentController extends Controller
             'phone'      => 'required',
         ]);
 
-        // ✅ IDENTIFY USER / GUEST
-        $userId  = Auth::id(); // null if guest
-        $guestId = null;
-
-        if (!$userId) {
-            $guestId = Cookie::get('guest_id');
-
-            if (!$guestId) {
-                $guestId = (string) Str::uuid();
-                Cookie::queue('guest_id', $guestId, 60 * 24 * 7);
-            }
-        }
-
-        // ✅ FETCH BASKET
-        $basketItems = Basket::with('productsItems.productImage')
-            ->where(function ($query) use ($userId, $guestId) {
-                $userId
-                    ? $query->where('user_id', $userId)
-                    : $query->where('guest_id', $guestId);
-            })
-            ->get();
+        // Basket
+        $basketItems = Basket::where(function ($query) {
+            Auth::check()
+                ? $query->where('user_id', Auth::id())
+                : $query->where('guest_id', Cookie::get('guest_id'));
+        })->get();
 
         if ($basketItems->isEmpty()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Basket is empty'
-            ], 400);
+            return response()->json(['success' => false]);
         }
 
-        $subtotal = $basketItems->sum(
-            fn($item) => ($item->price ?? 0) * $item->quantity
-        );
+
+        $subtotal = $basketItems->sum(fn($i) => ($i->price ?? 0) * $i->quantity);
 
         DB::beginTransaction();
 
         try {
-            // ✅ CREATE ORDER
+
+
+            // Create DB Order
             $order = Orders::create([
-                'user_id'        => $userId,
-                'guest_id'       => $guestId,
-                'order_number'   => 'ORD-' . strtoupper(uniqid()),
-                'status'         => 'pending',
-                'grand_total'    => $subtotal,
-                'item_count'     => $basketItems->count(),
+                'user_id' => Auth::id(),
+                'order_number' => 'ORD-' . strtoupper(uniqid()),
+                'status' => 'pending',
+                'grand_total' => $subtotal,
                 'payment_status' => 'pending',
             ]);
 
-            // ✅ SAVE SHIPPING
+            // ✅ SAVE SHIPPING DETAILS (THIS WAS MISSING)
             ShippingDetail::create([
-                'order_id'  => $order->id,
-                'user_id'   => $userId,
-                'guest_id'  => $guestId,
+                'order_id'   => $order->id,
+                'user_id'    => Auth::id(),
+                'guest_id'   => Auth::check() ? null : Cookie::get('guest_id'),
+
                 'first_name' => $request->first_name,
-                'last_name' => $request->last_name,
-                'email'     => $request->email,
-                'phone'     => $request->phone,
-                'address'   => $request->address,
-                'apartment' => $request->apartment,
-                'city'      => $request->city,
-                'state'     => $request->state,
-                'pincode'   => $request->pincode,
-                'is_save'   => $request->has('saveInfo') ? 1 : 0,
+                'last_name'  => $request->last_name,
+                'email'      => $request->email,     // 🔥 THIS EMAIL
+                'phone'      => $request->phone,
+                'address'    => $request->address,
+                'apartment'  => $request->apartment,
+                'city'       => $request->city,
+                'state'      => $request->state,
+                'pincode'    => $request->pincode,
+                'is_save'    => $request->has('is_save') ? 1 : 0,
+            ]);
+
+            // ✅ CREATE RAZORPAY ORDER
+            $api = new Api(env('RAZORPAY_KEY'), env('RAZORPAY_SECRET'));
+
+            $razorpayOrder = $api->order->create([
+                'receipt'  => $order->order_number,
+                'amount'   => $subtotal * 100, // paise
+                'currency' => 'INR',
+            ]);
+
+
+            // Save Payment Detail
+            PaymentDetail::create([
+                'order_id' => $order->id,
+                'razorpay_order_id' => $razorpayOrder['id'],
+                'status' => 'completed',
             ]);
 
             DB::commit();
 
             return response()->json([
                 'success' => true,
-                'order_number' => $order->order_number,
-                'amount' => $subtotal * 100
+                'order_id' => $razorpayOrder['id'],
+                'amount' => $subtotal * 100,
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json([
-                'success' => false,
-                'message' => $e->getMessage()
-            ], 500);
+            dd($e->getMessage());
+            return response()->json(['success' => false, 'message' => $e->getMessage()]);
         }
     }
+
 
 
     public function success(Request $request)
     {
         $paymentId = $request->query('payment_id');
+        $razorpayOrderId = $request->query('order_id');
 
-        if (!$paymentId) {
-            return redirect()->route('frontend.checkout')
-                ->with('error', 'Invalid payment');
-        }
 
         try {
             $api = new Api(env('RAZORPAY_KEY'), env('RAZORPAY_SECRET'));
@@ -193,8 +190,9 @@ class PaymentController extends Controller
                 throw new \Exception('Payment not successful');
             }
 
+
             // ✅ Find payment detail by payment_id (NOT order_id)
-            $paymentDetail = PaymentDetail::whereNull('razorpay_payment_id')
+            $paymentDetail = PaymentDetail::where('razorpay_order_id', $razorpayOrderId)
                 ->latest()
                 ->first();
 
@@ -202,7 +200,7 @@ class PaymentController extends Controller
                 throw new \Exception('Payment record not found');
             }
 
-            $order = Orders::findOrFail($paymentDetail->order_id);
+            $order = Orders::with('shipping')->findOrFail($paymentDetail->order_id);
 
             // ✅ Update payment
             $paymentDetail->update([
@@ -218,6 +216,7 @@ class PaymentController extends Controller
             ]);
 
             // ✅ Clear basket AFTER success
+
             Basket::where(function ($query) {
                 if (Auth::check()) {
                     $query->where('user_id', Auth::id());
@@ -226,6 +225,8 @@ class PaymentController extends Controller
                 }
             })->delete();
 
+            Mail::to($order->shipping->email)
+                ->send(new OrderConfirmationMail($order));
             return view('frontend.pages.success', [
                 'order' => $order,
                 'payment' => $paymentDetail,
@@ -233,6 +234,7 @@ class PaymentController extends Controller
         } catch (\Exception $e) {
             \Log::error('Payment verification failed: ' . $e->getMessage());
 
+            dd($e->getMessage());
             return redirect()->route('frontend.checkout')
                 ->with('error', 'Payment verification failed');
         }

@@ -2,13 +2,13 @@
 @section('content')
 <style>
   /* Fix autofill & prefilled input text visibility */
-.checkout-container input,
-.checkout-container select,
-.checkout-container textarea {
-    color: #000 !important;   /* visible text */
+  .checkout-container input,
+  .checkout-container select,
+  .checkout-container textarea {
+    color: #000 !important;
+    /* visible text */
     background-color: #fff;
-}
-
+  }
 </style>
 <div class="container checkout-container">
   <div class="d-flex justify-content-between align-items-center mb-4">
@@ -407,9 +407,12 @@
               "image": "{{ asset('path/to/your/logo.png') }}",
               "order_id": response.order_id,
               "handler": function(response) {
-                // Handle successful payment
-                window.location.href = "{{ route('frontend.payment.success') }}?payment_id=" + response.razorpay_payment_id;
+                window.location.href =
+                  "{{ route('frontend.payment.success') }}" +
+                  "?payment_id=" + response.razorpay_payment_id +
+                  "&order_id=" + response.razorpay_order_id;
               },
+
               "prefill": {
                 "name": $('#checkout-form input[name="first_name"]').val() + ' ' + $('#checkout-form input[name="last_name"]').val(),
                 "email": $('#checkout-form input[name="email"]').val(),

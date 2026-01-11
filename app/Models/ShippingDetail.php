@@ -10,10 +10,11 @@ class ShippingDetail extends Model
     use HasFactory;
 
     protected $table = 'shipping_details';
-    protected $dates = ['deleted_at'];
 
     protected $fillable = [
         'order_id',
+        'user_id',
+        'guest_id',
         'first_name',
         'last_name',
         'email',
@@ -22,11 +23,18 @@ class ShippingDetail extends Model
         'apartment',
         'city',
         'state',
-        'state',
         'pincode',
         'is_save',
-        'user_id'
     ];
 
     public $timestamps = true;
+
+    /* =====================
+     | Relationships
+     ===================== */
+
+    public function order()
+    {
+        return $this->belongsTo(Orders::class, 'order_id');
+    }
 }
