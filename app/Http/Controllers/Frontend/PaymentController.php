@@ -13,6 +13,7 @@ use App\Models\ShippingDetail;
 use App\Models\PaymentDetail;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class PaymentController extends Controller
 {
@@ -27,6 +28,16 @@ class PaymentController extends Controller
                 }
             })
             ->get();
+
+        $lastShipping = ShippingDetail::where(function ($query) {
+            if (Auth::check()) {
+                $query->where('user_id', Auth::id());
+            } else {
+                $query->where('guest_id', Cookie::get('guest_id'));
+            }
+        })
+            ->latest()
+            ->first();
 
         $indianStates = [
             'Andhra Pradesh',
@@ -67,162 +78,166 @@ class PaymentController extends Controller
             'Puducherry'
         ];
 
-        return view('frontend.pages.cart', compact('basketData', 'indianStates'));
+        return view('frontend.pages.cart', compact('basketData', 'indianStates', 'lastShipping'));
     }
 
     public function create(Request $request)
     {
-        // dd($request->all());
-        // Validate the request
         $validated = $request->validate([
-            'email' => 'required|email',
+            'email'      => 'required|email',
             'first_name' => 'required',
-            'last_name' => 'required',
-            'address' => 'required',
-            'city' => 'required',
-            'state' => 'required',
-            'pincode' => 'required|digits:6',
-            'phone' => 'required',
+            'last_name'  => 'required',
+            'address'    => 'required',
+            'city'       => 'required',
+            'state'      => 'required',
+            'pincode'    => 'required|digits:6',
+            'phone'      => 'required',
         ]);
 
-        // Calculate order total from basket
-        // $basketItems = Basket::where('user_id', auth()->id() ?? null)->get();
+        // ✅ IDENTIFY USER / GUEST
+        $userId  = Auth::id(); // null if guest
+        $guestId = null;
+
+        if (!$userId) {
+            $guestId = Cookie::get('guest_id');
+
+            if (!$guestId) {
+                $guestId = (string) Str::uuid();
+                Cookie::queue('guest_id', $guestId, 60 * 24 * 7);
+            }
+        }
+
+        // ✅ FETCH BASKET
         $basketItems = Basket::with('productsItems.productImage')
-            ->where(function ($query) {
-                if (Auth::check()) {
-                    $query->where('user_id', Auth::id());
-                } else {
-                    $query->where('guest_id', Cookie::get('guest_id'));
-                }
+            ->where(function ($query) use ($userId, $guestId) {
+                $userId
+                    ? $query->where('user_id', $userId)
+                    : $query->where('guest_id', $guestId);
             })
             ->get();
-            // dd($basketItems);
-        $subtotal = $basketItems->sum(function ($item) {
-            return ($item->price ?? 0) * $item->quantity;
-        });
 
-        // Start database transaction
+        if ($basketItems->isEmpty()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Basket is empty'
+            ], 400);
+        }
+
+        $subtotal = $basketItems->sum(
+            fn($item) => ($item->price ?? 0) * $item->quantity
+        );
+
         DB::beginTransaction();
 
         try {
-            // Create order
+            // ✅ CREATE ORDER
             $order = Orders::create([
-                'user_id' => auth()->id(),
-                'order_number' => 'ORD-' . strtoupper(uniqid()),
-                'status' => 'pending',
-                'grand_total' => $subtotal,
-                'item_count' => $basketItems->count(),
+                'user_id'        => $userId,
+                'guest_id'       => $guestId,
+                'order_number'   => 'ORD-' . strtoupper(uniqid()),
+                'status'         => 'pending',
+                'grand_total'    => $subtotal,
+                'item_count'     => $basketItems->count(),
                 'payment_status' => 'pending',
             ]);
 
-            // Save shipping details
-            $shipping = ShippingDetail::create([
-                'order_id' => $order->id,
+            // ✅ SAVE SHIPPING
+            ShippingDetail::create([
+                'order_id'  => $order->id,
+                'user_id'   => $userId,
+                'guest_id'  => $guestId,
                 'first_name' => $request->first_name,
                 'last_name' => $request->last_name,
-                'email' => $request->email,
-                'phone' => $request->phone,
-                'address' => $request->address,
+                'email'     => $request->email,
+                'phone'     => $request->phone,
+                'address'   => $request->address,
                 'apartment' => $request->apartment,
-                'city' => $request->city,
-                'state' => $request->state,
-                'pincode' => $request->pincode,
+                'city'      => $request->city,
+                'state'     => $request->state,
+                'pincode'   => $request->pincode,
+                'is_save'   => $request->has('saveInfo') ? 1 : 0,
             ]);
-
-            // Initialize Razorpay
-            $api = new Api(env('RAZORPAY_KEY'), env('RAZORPAY_SECRET'));
-
-            // Create Razorpay order (amount in paise)
-            $razorpayOrder = $api->order->create([
-                'amount' => $subtotal * 100,
-                'currency' => 'INR',
-                'receipt' => $order->order_number,
-                'payment_capture' => 1 // auto capture
-            ]);
-
-            // Save payment details
-            $payment = PaymentDetail::create([
-                'order_id' => $order->id,
-                'payment_method' => 'razorpay',
-                'amount' => $subtotal,
-                'currency' => 'INR',
-                'razorpay_order_id' => $razorpayOrder->id,
-                'status' => 'created',
-            ]);
-
-            // Transfer basket items to order items (if you have an order_items table)
-            foreach ($basketItems as $item) {
-                $order->items()->create([
-                    'product_id' => $item->product_id,
-                    'quantity' => $item->quantity,
-                    'price' => $item->price,
-                    'variation_option' => $item->variation_option,
-                    'product_size' => $item->product_size,
-                    'gift_wrap' => $item->gift_wrap,
-                ]);
-            }
-
-            // Clear the basket
-            Basket::where('user_id', auth()->id() ?? null)->delete();
 
             DB::commit();
 
             return response()->json([
                 'success' => true,
-                'order_id' => $razorpayOrder->id,
-                'amount' => $subtotal * 100, // in paise
                 'order_number' => $order->order_number,
+                'amount' => $subtotal * 100
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
                 'success' => false,
-                'message' => 'Error processing order: ' . $e->getMessage()
+                'message' => $e->getMessage()
             ], 500);
         }
     }
+
 
     public function success(Request $request)
     {
         $paymentId = $request->query('payment_id');
 
+        if (!$paymentId) {
+            return redirect()->route('frontend.checkout')
+                ->with('error', 'Invalid payment');
+        }
+
         try {
             $api = new Api(env('RAZORPAY_KEY'), env('RAZORPAY_SECRET'));
             $payment = $api->payment->fetch($paymentId);
 
-            // Find the payment in our database
-            $paymentDetail = PaymentDetail::where('razorpay_order_id', $payment->order_id)->firstOrFail();
-
-            $order = Orders::where('id', $paymentDetail->order_id)->firstOrFail();
-
-            if ($payment->status === 'captured') {
-                // Update payment details
-                $paymentDetail->update([
-                    'razorpay_payment_id' => $paymentId,
-                    'status' => 'completed',
-                    'payment_details' => json_encode($payment->toArray()),
-                ]);
-
-                // Update order status
-                $order->update([
-                    'payment_status' => 'paid',
-                    'status' => 'processing',
-                ]);
-
-                // Send order confirmation email
-                // Mail::to($order->shipping->email)->send(new OrderConfirmation($order));
-
-                return view('frontend.pages.success', [
-                    'order' => $order,
-                    'payment' => $paymentDetail,
-                ]);
+            // ✅ Accept both authorized & captured
+            if (!in_array($payment->status, ['authorized', 'captured'])) {
+                throw new \Exception('Payment not successful');
             }
+
+            // ✅ Find payment detail by payment_id (NOT order_id)
+            $paymentDetail = PaymentDetail::whereNull('razorpay_payment_id')
+                ->latest()
+                ->first();
+
+            if (!$paymentDetail) {
+                throw new \Exception('Payment record not found');
+            }
+
+            $order = Orders::findOrFail($paymentDetail->order_id);
+
+            // ✅ Update payment
+            $paymentDetail->update([
+                'razorpay_payment_id' => $paymentId,
+                'status' => 'completed',
+                'payment_details' => json_encode($payment->toArray()),
+            ]);
+
+            // ✅ Update order
+            $order->update([
+                'payment_status' => 'paid',
+                'status' => 'processing',
+            ]);
+
+            // ✅ Clear basket AFTER success
+            Basket::where(function ($query) {
+                if (Auth::check()) {
+                    $query->where('user_id', Auth::id());
+                } else {
+                    $query->where('guest_id', Cookie::get('guest_id'));
+                }
+            })->delete();
+
+            return view('frontend.pages.success', [
+                'order' => $order,
+                'payment' => $paymentDetail,
+            ]);
         } catch (\Exception $e) {
             \Log::error('Payment verification failed: ' . $e->getMessage());
-        }
 
-        return redirect()->route('frontend.checkout')->with('error', 'Payment verification failed');
+            return redirect()->route('frontend.checkout')
+                ->with('error', 'Payment verification failed');
+        }
     }
+
 
     public function webhook(Request $request)
     {

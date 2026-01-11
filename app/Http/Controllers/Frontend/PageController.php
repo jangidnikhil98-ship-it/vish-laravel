@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Blogs;
 use App\Models\Products;
 use App\Models\Enquiry;
+use App\Models\Ratting;
 
 class PageController extends Controller
 {
@@ -57,11 +58,47 @@ class PageController extends Controller
     {
         return view('frontend.pages.cricular_starter');
     }
-    public function productDetails(Request $request, $id)
+    public function productDetails(Request $request, $slug)
     {
-        $productDtails = Products::with('productImage', 'productRatting')->where('product_name_slug', $id)->first();
-        return view('frontend.pages.product_details', compact('productDtails'));
+        $productDtails = Products::with(['productImage', 'sizes', 'productRatting'])
+            ->where('product_name_slug', $slug)
+            ->firstOrFail();
+
+        // 🔹 Fetch 4 random products (exclude current)
+        $relatedProducts = Products::with('productImage')
+            ->where('id', '!=', $productDtails->id)
+            ->where('status', 'active')
+            ->inRandomOrder()
+            ->limit(4)
+            ->get();
+
+        if ($productDtails->productRatting->count() > 0) {
+
+            $reviews = $productDtails->productRatting;
+            $reviewCount = $reviews->count();
+            $avgRating = round($reviews->avg('rating'), 1);
+        } else {
+
+            // ✅ Fallback: random global reviews
+            $reviews = Ratting::whereNull('product_id')
+                ->inRandomOrder()
+                ->limit(rand(6, 7))
+                ->get();
+
+            $reviewCount = $reviews->count();
+            $avgRating = round($reviews->avg('rating'), 1);
+        }
+
+
+        return view('frontend.pages.product_details', compact(
+            'productDtails',
+            'relatedProducts',
+            'reviews',
+            'avgRating',
+            'reviewCount'
+        ));
     }
+
     public function products(Request $request)
     {
         $allProducts = Products::with('productImage')

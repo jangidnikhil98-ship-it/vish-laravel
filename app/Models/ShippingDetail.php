@@ -4,12 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ShippingDetail extends Model
 {
     use HasFactory;
-    use SoftDeletes;
 
     protected $table = 'shipping_details';
     protected $dates = ['deleted_at'];
@@ -25,7 +23,9 @@ class ShippingDetail extends Model
         'city',
         'state',
         'state',
-        'pincode'
+        'pincode',
+        'is_save',
+        'user_id'
     ];
 
     public $timestamps = true;

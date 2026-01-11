@@ -47,4 +47,8 @@ class Products extends Model
     {
         return $this->hasMany(Ratting::class, 'product_id', 'id');
     }
+    public function sizes()
+    {
+        return $this->hasMany(ProductSize::class, 'product_id');
+    }
 }

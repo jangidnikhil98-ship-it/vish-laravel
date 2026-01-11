@@ -15,7 +15,8 @@ class Orders extends Model
         'status',
         'grand_total',
         'quantity',
-        'payment_status'
+        'payment_status',
+        'guest_id'
     ];
     protected $hidden = [];
     protected $casts = [];

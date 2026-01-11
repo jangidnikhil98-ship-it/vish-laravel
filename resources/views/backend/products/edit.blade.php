@@ -2,12 +2,17 @@
 
 @section('content')
 <style>
-.final-price-input {
-    background-color: #e8f7ee;       /* light green */
-    border: 2px solid #28a745;       /* success green */
-    font-weight: 600;
-    color: #155724;
-}
+    .final-price-input {
+        background-color: #e8f7ee;
+        border: 2px solid #28a745;
+        font-weight: 600;
+        color: #155724;
+    }
+
+    .size-row {
+        border-bottom: 1px dashed #ddd;
+        padding-bottom: 10px;
+    }
 </style>
 
 <div class="container-fluid">
@@ -18,12 +23,8 @@
             </div>
             <div class="col-xl-3 col-sm-5">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item">
-                        <a href="{{ route('admin.dashboard') }}">Home</a>
-                    </li>
-                    <li class="breadcrumb-item">
-                        <a href="{{ route('admin.products.index') }}">Products</a>
-                    </li>
+                    <li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('admin.products.index') }}">Products</a></li>
                     <li class="breadcrumb-item active">Edit</li>
                 </ol>
             </div>
@@ -32,248 +33,231 @@
 </div>
 
 <div class="container-fluid">
-<div class="row">
-<div class="col-sm-12">
-<div class="card">
-<div class="card-body add-post">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-body">
 
-<form action="{{ route('admin.products.update', $products->id) }}"
-      method="POST"
-      enctype="multipart/form-data"
-      class="needs-validation"
-      novalidate>
-@csrf
+                    <form action="{{ route('admin.products.update', $products->id) }}"
+                        method="POST"
+                        enctype="multipart/form-data">
+                        @csrf
 
-<!-- PRODUCT NAME -->
-<div class="row">
-    <div class="col-md-12 mb-3">
-        <label>Product Name</label>
-        <input type="text" class="form-control"
-               name="productName"
-               value="{{ old('productName', $products->product_name) }}" required>
-    </div>
-</div>
+                        {{-- PRODUCT NAME --}}
+                        <div class="mb-3">
+                            <label>Product Name</label>
+                            <input type="text" name="productName"
+                                class="form-control"
+                                value="{{ old('productName', $products->product_name) }}" required>
+                        </div>
 
-<!-- DESCRIPTION -->
-<div class="row">
-    <div class="col-md-12 mb-3">
-        <label>Description</label>
-        <textarea class="form-control"
-                  name="description"
-                  rows="3"
-                  required>{{ old('description', strip_tags($products->description)) }}</textarea>
-    </div>
-</div>
+                        {{-- DESCRIPTION --}}
+                        <div class="mb-3">
+                            <label>Description</label>
+                            <textarea name="description" class="form-control" rows="3" required>
+                            {{ old('description', $products->description) }}
+                            </textarea>
+                        </div>
 
-<!-- WEIGHT & PRICE -->
-<div class="row">
-    <div class="col-md-6 mb-3">
-        <label>Weight</label>
-        <input type="number" class="form-control"
-               name="weight"
-               value="{{ old('weight', $products->weight) }}" required>
-    </div>
+                        {{-- WEIGHT + STOCK --}}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Weight (kg)</label>
+                                <input type="number" step="0.01" name="weight"
+                                    class="form-control"
+                                    value="{{ $products->weight }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Stock Quantity</label>
+                                <input type="number" name="stock_quantity"
+                                    class="form-control"
+                                    value="{{ $products->stock_quantity }}" required>
+                            </div>
+                        </div>
 
-    <div class="col-md-6 mb-3">
-        <label>Price</label>
-        <input type="number" class="form-control"
-               id="price"
-               name="price"
-               value="{{ old('price', $products->price) }}" required>
-    </div>
-</div>
+                        {{-- PRODUCT TYPE + STATUS --}}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Product Type</label>
+                                <select name="product_type" class="form-control" required>
+                                    @foreach(config('constant.product_type') as $key => $type)
+                                    <option value="{{ $key }}"
+                                        {{ $products->product_type == $key ? 'selected' : '' }}>
+                                        {{ $type }}
+                                    </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Status</label>
+                                <select name="is_active" class="form-select">
+                                    <option value="1" {{ $products->is_active ? 'selected' : '' }}>Active</option>
+                                    <option value="0" {{ !$products->is_active ? 'selected' : '' }}>Inactive</option>
+                                </select>
+                            </div>
+                        </div>
 
-<!-- DISCOUNT & FINAL PRICE -->
-<div class="row">
-    <div class="col-md-6 mb-3">
-        <label>Discount (%)</label>
-        <input type="number" class="form-control"
-               id="discount"
-               name="discount"
-               value="{{ old('discount', $products->discount) }}" required>
-    </div>
+                        <hr>
 
-    <div class="col-md-6 mb-3">
-        <label>Final Price</label>
-        <input type="text"
-               class="form-control final-price-input"
-               id="discounted_price"
-               readonly
-               value="{{ number_format(
-                   $products->price - ($products->price * $products->discount / 100),
-                   2
-               ) }}">
-    </div>
-</div>
+                        {{-- SIZE BASED PRICING --}}
+                        <h5 class="mb-3">Product Sizes & Pricing</h5>
 
-<!-- WIDTH & HEIGHT -->
-<div class="row">
-    <div class="col-md-6 mb-3">
-        <label>Width</label>
-        <input type="number" class="form-control"
-               name="width"
-               value="{{ old('width', $products->width) }}" required>
-    </div>
+                        <div id="sizePriceWrapper">
+                            @foreach($products->sizes as $index => $size)
+                            <div class="row mb-3 size-row">
+                                <input type="hidden" name="sizes[{{ $index }}][id]" value="{{ $size->id }}">
 
-    <div class="col-md-6 mb-3">
-        <label>Height</label>
-        <input type="number" class="form-control"
-               name="height"
-               value="{{ old('height', $products->height) }}" required>
-    </div>
-</div>
+                                <div class="col-md-3">
+                                    <input type="text"
+                                        name="sizes[{{ $index }}][label]"
+                                        class="form-control"
+                                        value="{{ $size->label }}" required>
+                                </div>
 
-<!-- STOCK & PRODUCT TYPE -->
-<div class="row">
-    <div class="col-md-6 mb-3">
-        <label>Stock Quantity</label>
-        <input type="number" class="form-control"
-               name="stock_quantity"
-               value="{{ old('stock_quantity', $products->stock_quantity) }}" required>
-    </div>
+                                <div class="col-md-2">
+                                    <input type="text"
+                                        name="sizes[{{ $index }}][value]"
+                                        class="form-control"
+                                        value="{{ $size->value }}" required>
+                                </div>
 
-    <div class="col-md-6 mb-3">
-        <label>Product Type</label>
-        <select name="product_type" class="form-control" required>
-            <option value="">Select Product Type</option>
-            @foreach(config('constant.product_type') as $key => $type)
-                <option value="{{ $key }}"
-                    {{ $products->product_type == $key ? 'selected' : '' }}>
-                    {{ $type }}
-                </option>
-            @endforeach
-        </select>
-    </div>
-</div>
+                                <div class="col-md-2">
+                                    <input type="number"
+                                        name="sizes[{{ $index }}][price]"
+                                        class="form-control price-input"
+                                        value="{{ $size->price }}" required>
+                                </div>
 
-<!-- MAIN IMAGE -->
-<div class="row">
-    <div class="col-md-12 mb-3">
-        <label>Main Image</label>
-        <input type="file" class="form-control"
-               name="main_image"
-               onchange="previewImage(event, 'mainImagePreview')">
+                                <div class="col-md-2">
+                                    <input type="number"
+                                        name="sizes[{{ $index }}][discount]"
+                                        class="form-control discount-input"
+                                        value="{{ $size->discount }}">
+                                </div>
 
-        <div class="mt-2">
-            @if($products->mainImage)
-                <img id="mainImagePreview"
-                     src="{{ asset('storage/'.$products->mainImage->image_url) }}"
-                     class="img-thumbnail"
-                     style="max-width:200px;">
-            @else
-                <img id="mainImagePreview"
-                     class="img-thumbnail"
-                     style="display:none;max-width:200px;">
-            @endif
-        </div>
-    </div>
-</div>
+                                <div class="col-md-2">
+                                    <input type="text"
+                                        class="form-control final-price-input"
+                                        value="{{ $size->final_price }}"
+                                        readonly>
+                                </div>
 
-<!-- ADDITIONAL IMAGES -->
-<div class="row">
-    <div class="col-md-12 mb-3">
-        <label>Additional Images</label>
-        <input type="file" class="form-control"
-               name="additional_images[]"
-               multiple
-               onchange="previewAdditionalImages(event)">
+                                <div class="col-md-1 d-flex align-items-center">
+                                    <input type="radio"
+                                        name="default_size"
+                                        value="{{ $index }}"
+                                        {{ $size->is_default ? 'checked' : '' }}>
+                                </div>
+                            </div>
+                            @endforeach
+                        </div>
 
-        <div class="mt-2" id="additionalImagesPreviewContainer">
-            @foreach($products->additionalImages as $img)
-            <div class="d-inline-block me-2 mb-2 position-relative">
-                <img src="{{ asset('storage/'.$img->image_url) }}"
-                     class="img-thumbnail"
-                     style="max-width:150px;">
-                <button type="button"
-                        class="btn btn-danger btn-sm position-absolute"
-                        style="top:5px;right:5px;"
-                        onclick="deleteImage({{ $img->id }}, this)">
-                    &times;
-                </button>
+                        <button type="button"
+                            class="btn btn-sm btn-secondary mb-4"
+                            onclick="addSizeRow()">+ Add Size</button>
+
+                        <hr>
+
+                        {{-- MAIN IMAGE --}}
+                        <div class="mb-3">
+                            <label>Main Image</label>
+                            <input type="file" name="main_image"
+                                class="form-control"
+                                onchange="previewImage(event)">
+                            <img id="mainImagePreview"
+                                src="{{ asset('storage/'.$products->mainImage->image_url) }}"
+                                class="img-thumbnail mt-2"
+                                style="max-width:200px;">
+                        </div>
+
+                        {{-- ADDITIONAL IMAGES --}}
+                        <div class="mb-3">
+                            <label>Additional Images</label>
+                            <input type="file" name="additional_images[]" multiple
+                                class="form-control"
+                                onchange="previewAdditionalImages(event)">
+                            <div id="additionalImagesPreviewContainer" class="mt-2"></div>
+                        </div>
+
+                        <button class="btn btn-primary w-100">Update Product</button>
+
+                    </form>
+
+                </div>
             </div>
-            @endforeach
         </div>
     </div>
 </div>
 
-<!-- STATUS & SUBMIT -->
-<div class="row">
-    <div class="col-md-6 mb-3">
-        <label>Status</label>
-        <select class="form-select" name="is_active" required>
-            <option value="1" {{ $products->is_active == 1 ? 'selected' : '' }}>Active</option>
-            <option value="0" {{ $products->is_active == 0 ? 'selected' : '' }}>Inactive</option>
-        </select>
-    </div>
-
-    <div class="col-md-6 mb-3 d-flex align-items-end">
-        <button class="btn btn-primary w-100">
-            Update Product
-        </button>
-    </div>
-</div>
-
-</form>
-
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- SCRIPTS -->
 <script>
-function previewImage(event, id) {
-    const reader = new FileReader();
-    reader.onload = e => {
-        const img = document.getElementById(id);
-        img.src = e.target.result;
-        img.style.display = 'block';
-    };
-    reader.readAsDataURL(event.target.files[0]);
-}
+    let sizeIndex = {{ $products->sizes->count() }};
 
-function previewAdditionalImages(event) {
-    const container = document.getElementById('additionalImagesPreviewContainer');
-    Array.from(event.target.files).slice(0,3).forEach(file => {
-        const reader = new FileReader();
-        reader.onload = e => {
+
+    function addSizeRow() {
+        const wrapper = document.getElementById('sizePriceWrapper');
+        wrapper.insertAdjacentHTML('beforeend', `
+    <div class="row mb-3 size-row">
+        <div class="col-md-3">
+            <input type="text" name="sizes[${sizeIndex}][label]"
+                   class="form-control" required>
+        </div>
+        <div class="col-md-2">
+            <input type="text" name="sizes[${sizeIndex}][value]"
+                   class="form-control" required>
+        </div>
+        <div class="col-md-2">
+            <input type="number"
+                   name="sizes[${sizeIndex}][price]"
+                   class="form-control price-input" required>
+        </div>
+        <div class="col-md-2">
+            <input type="number"
+                   name="sizes[${sizeIndex}][discount]"
+                   class="form-control discount-input">
+        </div>
+        <div class="col-md-2">
+            <input type="text"
+                   class="form-control final-price-input"
+                   readonly>
+        </div>
+        <div class="col-md-1">
+            <input type="radio" name="default_size" value="${sizeIndex}">
+        </div>
+    </div>
+    `);
+        sizeIndex++;
+    }
+
+    document.addEventListener('input', function(e) {
+        if (e.target.classList.contains('price-input') ||
+            e.target.classList.contains('discount-input')) {
+
+            const row = e.target.closest('.size-row');
+            const price = parseFloat(row.querySelector('.price-input').value) || 0;
+            const discount = parseFloat(row.querySelector('.discount-input').value) || 0;
+            let final = price - (price * discount / 100);
+            row.querySelector('.final-price-input').value = final.toFixed(2);
+        }
+    });
+
+    function previewImage(e) {
+        document.getElementById('mainImagePreview').src =
+            URL.createObjectURL(e.target.files[0]);
+    }
+
+        function previewAdditionalImages(event) {
+        const container = document.getElementById('additionalImagesPreviewContainer');
+        container.innerHTML = ''; // clear old previews
+
+        Array.from(event.target.files).slice(0, 3).forEach(file => {
             const img = document.createElement('img');
-            img.src = e.target.result;
+            img.src = URL.createObjectURL(file);
             img.className = 'img-thumbnail me-2 mb-2';
-            img.style.maxWidth = '150px';
+            img.style.maxWidth = '120px';
+
             container.appendChild(img);
-        };
-        reader.readAsDataURL(file);
-    });
-}
-
-function deleteImage(id, btn) {
-    if(!confirm('Delete this image?')) return;
-
-    fetch("{{ route('admin.products.deleteImage') }}", {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ image_id: id })
-    })
-    .then(res => res.json())
-    .then(data => {
-        if(data.success) btn.parentElement.remove();
-    });
-}
-
-function calculateDiscountedPrice() {
-    const price = parseFloat(document.getElementById('price').value) || 0;
-    const discount = parseFloat(document.getElementById('discount').value) || 0;
-    let final = price - (price * discount / 100);
-    document.getElementById('discounted_price').value = final.toFixed(2);
-}
-
-document.getElementById('price').addEventListener('input', calculateDiscountedPrice);
-document.getElementById('discount').addEventListener('input', calculateDiscountedPrice);
+        });
+    }
 </script>
 
 @endsection

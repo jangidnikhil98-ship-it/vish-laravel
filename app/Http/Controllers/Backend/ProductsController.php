@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Products;
 use App\Models\ProductImages;
+use App\Models\ProductSize;
 use App\Repositories\Backend\ProductsRepository;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManager;
@@ -57,14 +58,14 @@ class ProductsController extends Controller
     }
     public function editProduct($id)
     {
-        $products = Products::with('productImage')->findOrFail($id);
+        $products = Products::with(['productImage', 'sizes'])->findOrFail($id);
 
-        // Separate main & additional images
         $products->mainImage = $products->productImage->where('image_type', 1)->first();
         $products->additionalImages = $products->productImage->where('image_type', 2);
 
         return view('backend.products.edit', compact('products'));
     }
+
 
 
     /**
@@ -146,36 +147,73 @@ class ProductsController extends Controller
             'description' => 'required|string',
             'product_type' => 'required|string',
             'weight' => 'required|numeric',
-            'price' => 'required|numeric',
-            'discount' => 'required|numeric',
-            'width' => 'required|numeric',
-            'height' => 'required|numeric',
             'stock_quantity' => 'required|integer',
             'is_active' => 'required|boolean',
+
+            'sizes' => 'required|array|min:1',
+            'sizes.*.label' => 'required|string',
+            'sizes.*.value' => 'required|string',
+            'sizes.*.price' => 'required|numeric|min:0',
+            'sizes.*.discount' => 'nullable|numeric|min:0|max:100',
+
             'main_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             'additional_images.*' => 'image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $product = Products::findOrFail($id);
 
-        /* ---------------- PRODUCT FIELDS ---------------- */
+        /* ---------------- PRODUCT UPDATE ---------------- */
         $product->update([
-            'product_name' => $request->productName,
-            'description' => $request->description,
-            'weight' => $request->weight,
-            'price' => $request->price,
-            'discount' => $request->discount,
-            'width' => $request->width,
-            'height' => $request->height,
-            'stock_quantity' => $request->stock_quantity,
-            'is_active' => $request->is_active,
-            'product_type' => $request->product_type,
+            'product_name'    => $request->productName,
+            'description'     => $request->description,
+            'weight'          => $request->weight,
+            'stock_quantity'  => $request->stock_quantity,
+            'is_active'       => $request->is_active,
+            'product_type'    => $request->product_type,
         ]);
+
+        /* ---------------- SIZE BASED PRICING ---------------- */
+        $existingSizeIds = $product->sizes()->pluck('id')->toArray();
+        $submittedSizeIds = [];
+
+        foreach ($request->sizes as $index => $size) {
+
+            $finalPrice = $size['price'] -
+                ($size['price'] * ($size['discount'] ?? 0) / 100);
+
+            $data = [
+                'label'       => $size['label'],
+                'value'       => $size['value'],
+                'price'       => $size['price'],
+                'discount'    => $size['discount'] ?? 0,
+                'final_price' => $finalPrice,
+                'is_default'  => ($request->default_size == $index) ? 1 : 0,
+            ];
+
+            // UPDATE EXISTING SIZE
+            if (!empty($size['id'])) {
+                $product->sizes()
+                    ->where('id', $size['id'])
+                    ->update($data);
+
+                $submittedSizeIds[] = $size['id'];
+            }
+            // CREATE NEW SIZE
+            else {
+                $newSize = $product->sizes()->create($data);
+                $submittedSizeIds[] = $newSize->id;
+            }
+        }
+
+        /* ---------------- DELETE REMOVED SIZES ---------------- */
+        $sizesToDelete = array_diff($existingSizeIds, $submittedSizeIds);
+        if (!empty($sizesToDelete)) {
+            $product->sizes()->whereIn('id', $sizesToDelete)->delete();
+        }
 
         /* ---------------- MAIN IMAGE ---------------- */
         if ($request->hasFile('main_image')) {
 
-            // delete old main image
             $oldMain = ProductImages::where('product_id', $product->id)
                 ->where('image_type', 1)
                 ->first();
@@ -185,20 +223,19 @@ class ProductsController extends Controller
                 $oldMain->delete();
             }
 
-            // save new main image
-            $mainImage = $request->file('main_image');
+            $file = $request->file('main_image');
             $name = time() . '_' . uniqid() . '.jpg';
             $path = 'productMediaLibrary/' . $name;
 
             $image = $this->imageManager
-                ->read($mainImage)
+                ->read($file)
                 ->resize(800, 800);
 
             Storage::disk('public')->put($path, $image->toJpeg(90));
 
             ProductImages::create([
                 'product_id' => $product->id,
-                'image_url' => $path,
+                'image_url'  => $path,
                 'image_type' => 1,
             ]);
         }
@@ -206,13 +243,12 @@ class ProductsController extends Controller
         /* ---------------- ADDITIONAL IMAGES ---------------- */
         if ($request->hasFile('additional_images')) {
 
-            $existingCount = ProductImages::where('product_id', $product->id)
+            $count = ProductImages::where('product_id', $product->id)
                 ->where('image_type', 2)
                 ->count();
 
             foreach ($request->file('additional_images') as $file) {
-
-                if ($existingCount >= 3) break;
+                if ($count >= 3) break;
 
                 $name = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
                 $path = 'productMediaLibrary/' . $name;
@@ -225,11 +261,11 @@ class ProductsController extends Controller
 
                 ProductImages::create([
                     'product_id' => $product->id,
-                    'image_url' => $path,
+                    'image_url'  => $path,
                     'image_type' => 2,
                 ]);
 
-                $existingCount++;
+                $count++;
             }
         }
 
@@ -238,103 +274,129 @@ class ProductsController extends Controller
             ->with('success', 'Product updated successfully');
     }
 
+
     public function store(Request $request)
     {
         // Validate the incoming request
+
         $validated = $request->validate([
             'productName' => 'required|string|max:255',
             'description' => 'required|string',
             'product_type' => 'required|string',
             'weight' => 'required|numeric|min:0',
-            'price' => 'required|numeric|min:0',
-            'discount' => 'required|numeric|min:0|max:100',
-            'width' => 'required|numeric|min:0',
-            'height' => 'required|numeric|min:0',
             'stock_quantity' => 'required|integer|min:0',
             'is_active' => 'required|boolean',
-            'main_image' => 'required|file', // most basic check
-            'additional_images' => 'nullable|array|max:3', // Up to 3 additional images
-            'additional_images.*' => 'image|mimes:jpeg,png,jpg|max:2048', // Each image max 2MB
+
+            'sizes' => 'required|array|min:1',
+            'sizes.*.label' => 'required|string|max:50',
+            'sizes.*.value' => 'required|string|max:20',
+            'sizes.*.price' => 'required|numeric|min:0',
+            'sizes.*.discount' => 'nullable|numeric|min:0|max:100',
+
+            'default_size' => 'required|integer',
+
+            'main_image' => 'required|image',
+            'additional_images.*' => 'image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
-        try {
-            $sku = 'PRD-' . strtoupper(substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 6));
-            $slug = $this->generateUniqueSlug($validated['productName']);
-            // Create the product
-            $product = Products::create([
-                'product_name' => $validated['productName'],
-                'sku'            => $sku,
-                'product_name_slug'  => $slug,
-                'description' => $validated['description'],
-                'weight' => $validated['weight'],
-                'price' => $validated['price'],
-                'discount' => $validated['discount'],
-                'width' => $validated['width'],
-                'height' => $validated['height'],
-                'stock_quantity' => $validated['stock_quantity'],
-                'is_active' => $validated['is_active'],
-                'product_type' => $validated['product_type'],
 
+        try {
+
+            /* ---------------------------------
+         | PRODUCT CREATE
+         |---------------------------------*/
+            $sku  = 'PRD-' . strtoupper(Str::random(6));
+            $slug = $this->generateUniqueSlug($validated['productName']);
+
+            $product = Products::create([
+                'product_name'        => $validated['productName'],
+                'sku'                 => $sku,
+                'product_name_slug'   => $slug,
+                'description'         => $validated['description'],
+                'weight'              => $validated['weight'],
+                'width'               => $validated['width'] ?? null,
+                'height'              => $validated['height'] ?? null,
+                'stock_quantity'      => $validated['stock_quantity'],
+                'is_active'           => $validated['is_active'],
+                'product_type'        => $validated['product_type'],
+                'status'              => $validated['is_active'] ? 'active' : 'inactive',
             ]);
 
-            // Handle main image upload
+            /* ---------------------------------
+         | SAVE SIZE PRICES
+         |---------------------------------*/
+            foreach ($request->sizes as $index => $size) {
+
+                $price = $size['price'];
+                $discount = $size['discount'] ?? 0;
+                $finalPrice = $price - ($price * $discount / 100);
+
+                ProductSize::create([
+                    'product_id' => $product->id,
+                    'label' => $size['label'],
+                    'value' => $size['value'],
+                    'price'       => $size['price'],
+                    'final_price' => $finalPrice,
+                    'discount' => $discount,
+                    'is_default' => ($request->default_size == $index),
+                ]);
+            }
+
+            /* ---------------------------------
+         | MAIN IMAGE
+         |---------------------------------*/
             if ($request->hasFile('main_image')) {
+
                 $mainImage = $request->file('main_image');
-                $mainImageName = time() . '_' . uniqid() . '.jpg';
-                $mainImagePath = 'productMediaLibrary/' . $mainImageName;
+                $name = time() . '_' . uniqid() . '.jpg';
+                $path = 'productMediaLibrary/' . $name;
 
                 $image = $this->imageManager
                     ->read($mainImage)
                     ->resize(800, 800);
 
-                Storage::disk('public')->put(
-                    $mainImagePath,
-                    $image->toJpeg(90)
-                );
+                Storage::disk('public')->put($path, $image->toJpeg(90));
 
                 ProductImages::create([
                     'product_id' => $product->id,
-                    'image_url' => $mainImagePath,
-                    'image_type' => 1,
+                    'image_url'  => $path,
+                    'image_type' => 1, // MAIN
                 ]);
             }
 
-            // Handle additional images
+            /* ---------------------------------
+         | ADDITIONAL IMAGES
+         |---------------------------------*/
             if ($request->hasFile('additional_images')) {
-                foreach ($request->file('additional_images') as $additionalImage) {
-                    $additionalImageName = time() . '_' . uniqid() . '.' . $additionalImage->getClientOriginalExtension();
-                    $additionalImagePath = 'productMediaLibrary/' . $additionalImageName;
 
-                    // Resize and save additional image
+                foreach ($request->file('additional_images') as $img) {
+
+                    $name = time() . '_' . uniqid() . '.jpg';
+                    $path = 'productMediaLibrary/' . $name;
+
                     $image = $this->imageManager
-                        ->read($additionalImage)
+                        ->read($img)
                         ->resize(800, 800);
 
-                    Storage::disk('public')->put(
-                        $additionalImagePath,
-                        $image->toJpeg(90)
-                    );
+                    Storage::disk('public')->put($path, $image->toJpeg(90));
 
-                    Storage::disk('public')->put($additionalImagePath, (string) $image->toJpeg(90));
-
-                    // Save additional image to ProductImages table with image_type = 2
                     ProductImages::create([
                         'product_id' => $product->id,
-                        'image_url' => $additionalImagePath,
-                        'image_type' => 2, // Additional image
+                        'image_url'  => $path,
+                        'image_type' => 2, // EXTRA
                     ]);
                 }
             }
 
-            // Redirect with success message
-            return redirect()->route('admin.products.index')->with('success', 'Product added successfully!');
+            return redirect()
+                ->route('admin.products.index')
+                ->with('success', 'Product added successfully');
         } catch (\Exception $e) {
-            // Log the error
-            dd($e->getMessage());
-            Log::error('Error storing product: ' . $e->getMessage());
 
-            // Redirect back with error message
-            return back()->withErrors(['error' => 'Failed to add product. Please try again: ' . $e->getMessage()])->withInput();
+            dd($e->getMessage());
+            return back()
+                ->withErrors(['error' => 'Something went wrong. Please try again'])
+                ->withInput();
         }
     }
 }

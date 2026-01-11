@@ -223,8 +223,17 @@
             <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-duration="500">
                 <div class="gift-confirm">
                     <div class="image-wrapper">
-                        <img src="{{ asset('storage/' .$latestProduct->productImage[0]->image_url) }}" class="default-img"
-                            alt="{{ $latestProduct->name }}">
+                        @if($latestProduct->productImage->isNotEmpty())
+                        <img src="{{ asset('storage/'.$latestProduct->productImage->first()->image_url) }}"
+                            class="default-img"
+                            alt="{{ $latestProduct->product_name }}">
+                        @else
+                        <img src="{{ asset('img/no-image.png') }}"
+                            class="default-img"
+                            alt="No image">
+                        @endif
+
+
                         <div class="overlay"></div>
                     </div>
 
@@ -246,8 +255,16 @@
                 @if($weddingProducts->count() > 0)
                 @foreach ($weddingProducts as $weddingProduct)
                 <div class="item">
-                    <img src="{{ asset('storage/' .$weddingProduct->productImage[0]->image_url) }}" class="default-img"
-                        alt="{{ $weddingProduct->name }}">
+                    @if($weddingProduct->productImage->isNotEmpty())
+                    <img src="{{ asset('storage/'.$weddingProduct->productImage->first()->image_url) }}"
+                        class="default-img"
+                        alt="{{ $weddingProduct->product_name }}">
+                    @else
+                    <img src="{{ asset('img/no-image.png') }}"
+                        class="default-img"
+                        alt="No image">
+                    @endif
+
                 </div>
                 @endforeach
                 @endif
@@ -262,56 +279,70 @@
     <div class="trending-heading">
         <h2 class="site-title">All Time Bestsellers</h2>
     </div>
-    <div class="row g-4">
-        @if($bestsellers->count() > 0)
-        @foreach ($bestsellers as $bestsellersProduct)
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1000">
-            <div class="product-card">
-                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->product_name_slug)}}">
-                    <div class="product-image">
-                        <span class="sale-badge">Sale</span>
-                        <img src="{{ asset('storage/'.$bestsellersProduct->productImage[0]->image_url) }}"
-                            class="default-img"
-                            alt="{{ $bestsellersProduct->product_name }}">
+<div class="row g-4">
+@if($bestsellers->isNotEmpty())
+@foreach ($bestsellers as $bestsellersProduct)
 
-                        @if(isset($bestsellersProduct->productImage[1]))
-                        <img src="{{ asset('storage/'.$bestsellersProduct->productImage[1]->image_url) }}"
-                            class="hover-img"
-                            alt="{{ $bestsellersProduct->product_name }} Hover">
-                        @endif
+@php
+    $images = $bestsellersProduct->productImage ?? collect();
+    $mainImage = $images->first();
+    $hoverImage = $images->skip(1)->first();
+@endphp
 
-                    </div>
-                </a>
-                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->product_name_slug)}}">
-                    <h4>{{ $bestsellersProduct->product_name}}</h4>
-                    <p class="price">
-                        @if(!empty($bestsellersProduct->discount) && $bestsellersProduct->discount > 0)
-                        @php
-                        $discountedPrice = $bestsellersProduct->price
-                        - ($bestsellersProduct->price * $bestsellersProduct->discount / 100);
-                        @endphp
+<div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1000">
+    <div class="product-card">
 
-                        <span class="discounted">
-                            Rs. {{ number_format($discountedPrice, 2) }}
-                        </span>
+        <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
+            <div class="product-image">
+                <span class="sale-badge">Sale</span>
 
-                        <span class="original">
-                            Rs. {{ number_format($bestsellersProduct->price, 2) }}
-                        </span>
-                        @else
-                        <span class="discounted">
-                            Rs. {{ number_format($bestsellersProduct->price, 2) }}
-                        </span>
-                        @endif
-                    </p>
+                {{-- MAIN IMAGE --}}
+                <img src="{{ $mainImage
+                        ? asset('storage/'.$mainImage->image_url)
+                        : asset('img/no-image.png') }}"
+                     class="default-img"
+                     alt="{{ $bestsellersProduct->product_name }}">
 
-                </a>
+                {{-- HOVER IMAGE --}}
+                @if($hoverImage)
+                    <img src="{{ asset('storage/'.$hoverImage->image_url) }}"
+                         class="hover-img"
+                         alt="{{ $bestsellersProduct->product_name }} Hover">
+                @endif
             </div>
-        </div>
-        @endforeach
-        @endif
+        </a>
+
+        <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
+            <h4>{{ $bestsellersProduct->product_name }}</h4>
+
+            <p class="price">
+                @if($bestsellersProduct->discount > 0)
+                    @php
+                        $discountedPrice =
+                            $bestsellersProduct->price -
+                            ($bestsellersProduct->price * $bestsellersProduct->discount / 100);
+                    @endphp
+
+                    <span class="discounted">
+                        Rs. {{ number_format($discountedPrice, 2) }}
+                    </span>
+                    <span class="original">
+                        Rs. {{ number_format($bestsellersProduct->price, 2) }}
+                    </span>
+                @else
+                    <span class="discounted">
+                        Rs. {{ number_format($bestsellersProduct->price, 2) }}
+                    </span>
+                @endif
+            </p>
+        </a>
 
     </div>
+</div>
+@endforeach
+@endif
+</div>
+
     <div class="view-all-wrapper mt-5">
         <button class="view-all-btn">View all</button>
     </div>
@@ -573,6 +604,13 @@
         <!-- Product Card -->
         @if($birthdayProducts->count() > 0)
         @foreach ($birthdayProducts as $product)
+        @php
+        $images = $product->productImage;
+        $price = $product->price;
+        $discount = $product->discount ?? 0;
+        $finalPrice = $price - ($price * $discount / 100);
+        @endphp
+
         <div class="col-12 col-sm-6 col-md-4 col-lg-3">
             <div class="product-card">
                 <a href="{{route('frontend.page.productDetails',$bestsellersProduct->product_name_slug)}}">
@@ -584,20 +622,32 @@
                             alt="{{ $product->name }} Hover">
                     </div>
                 </a>
-                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->product_name_slug)}}">
-                    <h4>{{ $product->product_name }}</h4>
-                    <p class="price">
-                        @if (isset($product->price) && isset($product->discount))
-                        @php
-                        $discountPrice = $product->price - ($product->price * $product->discount_percentage / 100);
-                        @endphp
-                        <span class="discounted">Rs. {{ number_format($discountPrice, 2) }}</span>
-                        <span class="original">Rs. {{ number_format($product->price, 2) }}</span>
-                        @else
-                        <span class="price">Rs. {{ number_format($product->price, 2) }}</span>
+                <a href="{{ route('frontend.page.productDetails', $product->product_name_slug) }}">
+                    <div class="product-image">
+                        <span class="sale-badge">Sale</span>
+
+                        <img src="{{ asset('storage/'.$images->first()->image_url ?? 'img/no-image.png') }}"
+                            class="default-img"
+                            alt="{{ $product->product_name }}">
+
+                        @if($images->count() > 1)
+                        <img src="{{ asset('storage/'.$images->get(1)->image_url) }}"
+                            class="hover-img"
+                            alt="{{ $product->product_name }} Hover">
                         @endif
-                    </p>
+                    </div>
                 </a>
+
+                <h4>{{ $product->product_name }}</h4>
+
+                <p class="price">
+                    @if($discount > 0)
+                    <span class="discounted">Rs. {{ number_format($finalPrice, 2) }}</span>
+                    <span class="original">Rs. {{ number_format($price, 2) }}</span>
+                    @else
+                    <span class="discounted">Rs. {{ number_format($price, 2) }}</span>
+                    @endif
+                </p>
             </div>
         </div>
         @endforeach

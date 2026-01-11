@@ -8,6 +8,7 @@ use App\Models\Basket;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Str;
+use App\Models\ProductSize;
 
 class BasketController extends Controller
 {
@@ -17,12 +18,10 @@ class BasketController extends Controller
         // Validate the incoming request
         $validatedData = $request->validate([
             'product_id' => 'required|exists:products,id',
-            'product_type' => 'required|in:frame,slice', // Adjust based on your product types
+            'product_type' => 'required',
             'quantity' => 'required|integer|min:1',
-            'price' => 'required|numeric|min:0',
-            'size' => 'required|string',
+            'size' => 'required|exists:product_sizes,id',
             'variation' => 'required|in:one_side,both_sides',
-            'gift_wrapping' => 'required|in:yes,no',
             'front_message' => 'required|string|max:255',
             'back_message' => 'nullable|string|max:255',
             'front_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -30,6 +29,14 @@ class BasketController extends Controller
         ]);
 
         try {
+
+            $size = ProductSize::findOrFail($validatedData['size']);
+            $finalPrice = $size->price;
+            if ($size->discount > 0) {
+                $finalPrice = $size->price - ($size->price * $size->discount / 100);
+            }
+
+            $totalPrice = $finalPrice * $validatedData['quantity'];
             // Handle file uploads
             $frontImagePath = $request->file('front_image')->store('product_customizations', 'public');
 
@@ -51,9 +58,9 @@ class BasketController extends Controller
             }
             $basketItem->product_id = $validatedData['product_id'];
             $basketItem->quantity = $validatedData['quantity'];
-            $basketItem->price = $validatedData['price'];
+            $basketItem->price = $finalPrice;
             $basketItem->product_type = $validatedData['product_type'];
-            $basketItem->product_size = $validatedData['size'];
+            $basketItem->product_size = $size->id;
             $basketItem->front_image_url = $frontImagePath;
             $basketItem->back_image_url = $backImagePath;
             $basketItem->front_print_text = $validatedData['front_message'];
@@ -61,8 +68,6 @@ class BasketController extends Controller
             $basketItem->product_mode = 'basket';
             $basketItem->guest_id = $guest_id;
             $basketItem->user_id = Auth::user()->id ?? null;
-            $basketItem->variation_option = $validatedData['variation'];
-            $basketItem->gift_wrap = $validatedData['gift_wrapping'];
 
             // If you have user authentication, associate with current user
             if (auth()->check()) {
@@ -86,29 +91,39 @@ class BasketController extends Controller
     public function updateQuantity(Request $request)
     {
         $request->validate([
-            'basket_id' => 'required|integer|exists:basket,id',
-            'quantity' => 'required|integer|min:1',
+            'basket_id' => 'required|exists:basket,id',
+            'quantity'  => 'required|integer|min:1',
         ]);
 
-        $basket = Basket::find($request->basket_id);
+        $basket = Basket::with('product')->findOrFail($request->basket_id);
+
+        // ✅ Update ONLY quantity
         $basket->quantity = $request->quantity;
-        $basket->price = $basket->productsItems->price * $request->quantity;
         $basket->save();
 
-        // Recalculate total basket amount
-        $totalAmount = Basket::where(function ($query) {
-            Auth::check()
-                ? $query->where('user_id', Auth::id())
-                : $query->where('guest_id', Cookie::get('guest_id'));
-        })->sum(\DB::raw('price'));
+        // ✅ Item total = unit price × quantity
+        $itemTotal = $basket->price * $basket->quantity;
+
+        // ✅ Recalculate basket total
+        $totalAmount = Basket::where('product_mode', 'basket')
+            ->where(function ($query) {
+                if (Auth::check()) {
+                    $query->where('user_id', Auth::id());
+                } else {
+                    $query->where('guest_id', Cookie::get('guest_id'));
+                }
+            })
+            ->get()
+            ->sum(fn($item) => $item->price * $item->quantity);
 
         return response()->json([
-            'success' => true,
-            'quantity' => $basket->quantity,
-            'item_total' => number_format($basket->price, 2),
-            'total_amount' => number_format($totalAmount, 2),
+            'success'       => true,
+            'quantity'      => $basket->quantity,
+            'item_total'    => number_format($itemTotal, 2),
+            'total_amount'  => number_format($totalAmount, 2),
         ]);
     }
+
 
     public function delete(Request $request)
     {

@@ -1,6 +1,15 @@
 @extends('frontend.layouts.app')
 @section('content')
+<style>
+  /* Fix autofill & prefilled input text visibility */
+.checkout-container input,
+.checkout-container select,
+.checkout-container textarea {
+    color: #000 !important;   /* visible text */
+    background-color: #fff;
+}
 
+</style>
 <div class="container checkout-container">
   <div class="d-flex justify-content-between align-items-center mb-4">
     <a href="{{ route('frontend.auth.loginForm') }}" class="donate-btn">Login</a>
@@ -15,7 +24,12 @@
           @csrf
 
           <div class="from-typedrt">
-            <input type="email" name="email" class="form-control mb-0" placeholder="Email" required />
+            <input type="email" name="email"
+              value="{{ old('email', $lastShipping->email ?? '') }}"
+              class="form-control mb-0"
+              placeholder="Email"
+              required>
+
             <h5>Delivery</h5>
             <div class="row">
               <div class="col-md-6 mb-3">
@@ -26,40 +40,62 @@
             </div>
             <div class="row mb-3">
               <div class="col-md-6">
-                <input type="text" name="first_name" class="form-control" placeholder="First name" required />
+                <input type="text" name="first_name"
+                  value="{{ old('first_name', $lastShipping->first_name ?? '') }}"
+                  class="form-control"
+                  placeholder="First name"
+                  required>
               </div>
               <div class="col-md-6">
-                <input type="text" name="last_name" class="form-control" placeholder="Last name" required />
+                <input type="text" name="last_name"
+                  value="{{ old('last_name', $lastShipping->last_name ?? '') }}"
+                  class="form-control"
+                  placeholder="Last name"
+                  required>
               </div>
             </div>
-            <input type="text" name="address" class="form-control mb-3" placeholder="Address" required />
+            <input type="text" name="address" class="form-control mb-3" placeholder="Address" value="{{ old('address', $lastShipping->address ?? '') }}" required />
             <input type="text" name="apartment" class="form-control mb-3"
-              placeholder="Apartment, suite, etc. (optional)" />
+              placeholder="Apartment, suite, etc. (optional)" value="{{ old('apartment', $lastShipping->apartment ?? '') }}" />
             <div class="row mb-3">
               <div class="col-md-6">
-                <input type="text" name="city" class="form-control" placeholder="City" required />
+                <input type="text" name="city" class="form-control" placeholder="City" required value="{{ old('city', $lastShipping->city ?? '') }}" />
               </div>
               <div class="col-md-4">
                 <select class="form-select" name="state" required>
                   @foreach($indianStates as $state)
-                  <option value="{{ $state }}" {{ old('state')==$state ? 'selected' : '' }}>{{ $state }}</option>
+                  <option value="{{ $state }}"
+                    {{ old('state', $lastShipping->state ?? '') == $state ? 'selected' : '' }}>
+                    {{ $state }}
+                  </option>
                   @endforeach
                 </select>
+
 
               </div>
               <div class="col-md-2">
 
-                <input type="text" name="pincode" id="pincode" class="form-control" placeholder="PIN code" maxlength="6"
+                <input type="text" name="pincode" id="pincode" class="form-control" placeholder="PIN code" maxlength="6" value="{{ old('pincode', $lastShipping->pincode ?? '') }}"
                   required />
                 <small id="pincode-error" class="text-danger d-none">Invalid PIN code</small>
 
               </div>
             </div>
-            <input type="text" name="phone" class="form-control mb-1" placeholder="Phone" required />
+            <input type="text" name="phone" class="form-control mb-1" placeholder="Phone" value="{{ old('phone', $lastShipping->phone ?? '') }}" required />
             <div class="form-check mb-0">
-              <input class="form-check-input" type="checkbox" id="saveInfo" />
-              <label class="form-check-label" for="saveInfo">Save this information for next time</label>
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="saveInfo"
+                name="is_save"
+                value="1"
+                {{ ($lastShipping && $lastShipping->is_save) ? 'checked' : '' }}>
+
+              <label class="form-check-label" for="saveInfo">
+                Save this information for next time
+              </label>
             </div>
+
           </div>
           <div class="payment-cardmethod">
             <h2>Shipping method</h2>
@@ -75,7 +111,7 @@
               <img src="https://img.icons8.com/color/48/000000/rupay.png" height="24" alt="RuPay" />
             </div>
             <p class="small text-muted">
-              After clicking "Pay now", you will be redirected to  Payment Gateway to complete your purchase
+              After clicking "Pay now", you will be redirected to Payment Gateway to complete your purchase
               securely.
             </p>
           </div>
@@ -117,11 +153,6 @@
                 <strong>{{ $item->productsItems->product_name }}</strong>
                 <p>
                   <strong>Size:</strong> {{ $item->product_size }} Inches,<br>
-                  <strong>Variation Option:</strong>
-                  @if($item->variation_option === 'both_sides') Both Sides Photos & Message*
-                  @elseif($item->variation_option === 'one_side') One Side Photos & Message*
-                  @endif,<br>
-                  <strong>Gift Wrap?:</strong> {{ $item->gift_wrap === 'yes' ? 'Yes' : 'No' }}
                 </p>
                 <p class="mb-0 small">Qty: {{ $item->quantity }}</p>
               </div>
@@ -182,14 +213,14 @@
 <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
 
 <script>
-  $('#pincode').on('keyup', function () {
+  $('#pincode').on('keyup', function() {
     const pincode = $(this).val();
 
     if (pincode.length === 6 && $.isNumeric(pincode)) {
       $.ajax({
         url: `https://api.postalpincode.in/pincode/${pincode}`,
         method: 'GET',
-        success: function (response) {
+        success: function(response) {
           if (
             response[0].Status === 'Success' &&
             response[0].PostOffice &&
@@ -202,7 +233,7 @@
             $('#pincode').removeClass('is-valid').addClass('is-invalid');
           }
         },
-        error: function () {
+        error: function() {
           $('#pincode-error').text('Error validating PIN code').removeClass('d-none');
           $('#pincode').removeClass('is-valid').addClass('is-invalid');
         }
@@ -217,13 +248,13 @@
 <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
 
 <script>
-  $(document).ready(function () {
+  $(document).ready(function() {
     // Billing address toggle
-    $('#diffBilling').on('change', function () {
+    $('#diffBilling').on('change', function() {
       $('#billing-address-fields').removeClass('d-none');
     });
 
-    $('#sameBilling').on('change', function () {
+    $('#sameBilling').on('change', function() {
       $('#billing-address-fields').addClass('d-none');
     });
 
@@ -286,10 +317,10 @@
       },
       errorElement: 'small',
       errorClass: 'text-danger',
-      highlight: function (element) {
+      highlight: function(element) {
         $(element).addClass('is-invalid');
       },
-      unhighlight: function (element) {
+      unhighlight: function(element) {
         $(element).removeClass('is-invalid');
       },
       submitHandler: function(form) {
@@ -299,14 +330,14 @@
     });
 
     // PIN code validation
-    $('#pincode').on('keyup', function () {
+    $('#pincode').on('keyup', function() {
       const pincode = $(this).val();
 
       if (pincode.length === 6 && $.isNumeric(pincode)) {
         $.ajax({
           url: `https://api.postalpincode.in/pincode/${pincode}`,
           method: 'GET',
-          success: function (response) {
+          success: function(response) {
             if (
               response[0].Status === 'Success' &&
               response[0].PostOffice &&
@@ -319,7 +350,7 @@
               $('#pincode').removeClass('is-valid').addClass('is-invalid');
             }
           },
-          error: function () {
+          error: function() {
             $('#pincode-error').text('Error validating PIN code').removeClass('d-none');
             $('#pincode').removeClass('is-valid').addClass('is-invalid');
           }
@@ -333,7 +364,7 @@
     // Razorpay payment integration
     $('#rzp-button').on('click', function(e) {
       e.preventDefault();
-      
+
       // Validate form first
       if (!$('#checkout-form').valid()) {
         return false;
@@ -343,7 +374,21 @@
       $(this).prop('disabled', true).html('Processing...');
 
       // Get form data
+      // Ensure is_save is sent even via AJAX
+      if ($('#saveInfo').is(':checked')) {
+        if (!$('input[name="is_save"]').length) {
+          $('<input>').attr({
+            type: 'hidden',
+            name: 'is_save',
+            value: '1'
+          }).appendTo('#checkout-form');
+        }
+      } else {
+        $('input[name="is_save"]').remove();
+      }
+
       const formData = $('#checkout-form').serialize();
+
 
       // Make AJAX call to create order
       $.ajax({
@@ -361,7 +406,7 @@
               "description": "Order Payment",
               "image": "{{ asset('path/to/your/logo.png') }}",
               "order_id": response.order_id,
-              "handler": function (response) {
+              "handler": function(response) {
                 // Handle successful payment
                 window.location.href = "{{ route('frontend.payment.success') }}?payment_id=" + response.razorpay_payment_id;
               },
@@ -380,9 +425,9 @@
 
             var rzp1 = new Razorpay(options);
             rzp1.open();
-            
+
             // Re-enable button if user closes payment modal
-            rzp1.on('payment.failed', function (response) {
+            rzp1.on('payment.failed', function(response) {
               $('#rzp-button').prop('disabled', false).html('Pay now');
             });
           } else {

@@ -26,6 +26,10 @@ class Basket extends Model
     protected $hidden = [];
     protected $casts = [];
 
+    public function product()
+    {
+        return $this->belongsTo(Products::class, 'product_id', 'id');
+    }
     public function productsItems()
     {
         return $this->belongsTo(Products::class, 'product_id', 'id');
@@ -34,5 +38,10 @@ class Basket extends Model
     public function address()
     {
         return $this->belongsTo(Address::class, 'address_id', 'id');
+    }
+
+    public function size()
+    {
+        return $this->belongsTo(ProductSize::class, 'product_size', 'id');
     }
 }

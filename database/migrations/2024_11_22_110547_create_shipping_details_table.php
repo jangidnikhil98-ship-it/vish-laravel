@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('shipping_details', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('order_id');
+            $table->unsignedBigInteger('user_id');
+            $table->string('guest_id')->nullable();
             $table->string('first_name')->nullable();
             $table->string('last_name')->nullable();
             $table->string('email')->nullable();
@@ -23,6 +25,7 @@ return new class extends Migration
             $table->string('city')->nullable();
             $table->string('state')->nullable();
             $table->string('pincode', 6);
+            $table->unsignedTinyInteger('is_save')->default(0);
             $table->timestamps();
         });
     }
