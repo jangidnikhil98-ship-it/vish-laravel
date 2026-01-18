@@ -575,6 +575,84 @@ header.header {
     color: #623a18;
     font-weight: 700;
 }
+
+
+.social-media a i{
+   font-size: 18px;
+   color: #fff;
+}
+
+
+.social-media a i:hover{
+  color: #f8f8f8;
+}
+
+.call-data a{
+  color: #fff;
+  font-size: 16px;
+}
+
+
+.save-usecode p{
+  font-size: 16px;
+  margin-bottom: 0px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.call-data {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    column-gap: 10px;
+}
+
+.main-header-new .row{
+  align-items: center;
+}
+.search-user{
+  display: flex;
+  align-items: center;
+  column-gap: 12px;
+}
+.search-user a i{
+  color: #5C5C5C;
+  font-size: 20px;
+}
+
+.shopping-bag{
+  position: relative;
+}
+
+.shopping-bag span {
+    position: absolute;
+    background: #D40000;
+    color: #fff;
+    border-radius: 100%;
+    width: 15px;
+    height: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 0px;
+    left: 10px;
+    font-size: 12px;
+    text-align: center;
+}
+
+main-header-new {
+    background: linear-gradient(rgba(96, 56, 19, 0.9), rgba(96, 56, 19, 0.9)), url(../img/main-header-bg.svg) no-repeat center;
+    background-size: cover;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0px 30px;
+}
+
+.nav-item a, .nav-item span {
+    text-decoration: none;
+    color: #000;
+}
  
     @media (max-width: 768px) {
       .category-item {
