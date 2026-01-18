@@ -640,7 +640,7 @@ header.header {
     text-align: center;
 }
 
-main-header-new {
+.main-header-new {
     background: linear-gradient(rgba(96, 56, 19, 0.9), rgba(96, 56, 19, 0.9)), url(../img/main-header-bg.svg) no-repeat center;
     background-size: cover;
     height: 60px;
@@ -2180,6 +2180,12 @@ nav#nav {
     text-align: center;
     color: #fff;
     text-transform: uppercase;
+    transition: 0.2s ease-in all;
+    border-color: rgb(97 58 24);
+}
+.go-basket a:hover{
+  background: rgb(145, 87, 36);
+  transition: 0.2s ease-in all;
 }
  
 .go-basket{
@@ -2447,8 +2453,12 @@ a.gobasket{
     max-width: 15px;
 }
  
-.add-productbasket .offcanvas-body{
+.add-productbasket .offcanvas-body {
     padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    width: 100%;
 }
  
 .pd-list {

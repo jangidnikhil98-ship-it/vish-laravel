@@ -12,8 +12,8 @@ class HomeController extends Controller
     public function index(Request $request)
     {
         // Get all products with images
-        $allProducts = Products::with('productImage')
-            ->orderBy('created_at', 'desc')
+        $allProducts = Products::with('productImage')->where('status','active')
+            ->orderBy('created_at', 'desc')->with('sizes')
             ->get();
 
         // 6 Birthday + 6 Anniversary
