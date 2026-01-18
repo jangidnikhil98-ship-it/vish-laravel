@@ -80,7 +80,7 @@
                     <div class="safe-payment">
                         <img src="{{ asset('img/frontend/free-shiping.svg')}}" class="img-fluid" alt="free" />
                         <h2>Free Delivery</h2>
-                        <p>Orders Over $120</p>
+                        <p>Orders Over 299</p>
                     </div>
                 </div>
 
@@ -88,7 +88,7 @@
                     <div class="safe-payment">
                         <img src="{{ asset('img/frontend/refund.svg')}}" class="img-fluid" alt="free" />
                         <h2>Get Refund</h2>
-                        <p>Within 30 Days Returns</p>
+                        <p>Within 7 Days Returns</p>
                     </div>
                 </div>
 

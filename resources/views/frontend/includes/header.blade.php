@@ -43,7 +43,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
       </div>
       <div class="col-md-4">
         <div class="call-data">
-          <a href=""> <i class="fa-solid fa-phone"></i> +91 9876543210 </a>
+          <a href=""> <i class="fa-solid fa-phone"></i> +91 8824942813 </a>
         </div>
       </div>
 
