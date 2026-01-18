@@ -1,20 +1,49 @@
 @extends('frontend.layouts.app')
 @section('content')
-<section class="hero">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-5">
-                <div class="best-shop" data-aos="fade-up" data-aos-duration="500" data-aos-easing="ease-in-sine">
-                    <h6>Best Gift Shop</h6><br>
-                    <span class="typewriter-text"></span>
-                    <p>
-                        There are many variations of passages orem psum available but the majority
-                        have suffered.
-                    </p>
+<section class="hero-banner">
+    <div id="carouselExampleCaptions" class="carousel slide">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="{{ asset('img/frontend/banner.png')}}" class="d-block w-100" alt="...">
+                <div class="carousel-caption ">
+                    <span>Choose the Perfect Personalized Wooden Gifts</span>
+                    <h5>Create lasting memories with custom <br> wooden engraved gifts</h5>
+                    <p>Shop beautifully handcrafted personalized wooden photo frames, plaques, and unique gifts <br> for birthdays, weddings, anniversaries, and special occasions.</p>
+                    <button>Shop Now</button>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="{{ asset('img/frontend/banner.png')}}" class="d-block w-100" alt="...">
+                <div class="carousel-caption ">
+                    <span>Choose the Perfect Personalized Wooden Gifts</span>
+                    <h5>Create lasting memories with custom <br> wooden engraved gifts</h5>
+                    <p>Shop beautifully handcrafted personalized wooden photo frames, plaques, and unique gifts <br> for birthdays, weddings, anniversaries, and special occasions.</p>
+                    <button>Shop Now</button>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="{{ asset('img/frontend/banner.png')}}" class="d-block w-100" alt="...">
+                <div class="carousel-caption ">
+                    <span>Choose the Perfect Personalized Wooden Gifts</span>
+                    <h5>Create lasting memories with custom <br> wooden engraved gifts</h5>
+                    <p>Shop beautifully handcrafted personalized wooden photo frames, plaques, and unique gifts <br> for birthdays, weddings, anniversaries, and special occasions.</p>
                     <button>Shop Now</button>
                 </div>
             </div>
         </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
     </div>
 </section>
 <a href="https://wa.me/918824942813?text=Hello%20there!"
@@ -41,90 +70,77 @@
 
 
 </a>
-<section class="best-service">
-    <div class="container">
-        <div class="row" data-aos="fade-up" data-aos-duration="1000">
-            <div class="col-xxl-3 col-lg-3 col-md-6 col-sm-6">
-                <div class="free-delivery">
-                    <div class="delivery-icon">
-                        <i class="fa-solid fa-truck"></i>
-                    </div>
-                    <div class="delvery-content">
-                        <h6>Free Delivery</h6>
+
+
+<div class="shipping-system">
+    <section class="shipping-categry">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="safe-payment">
+                        <img src="{{ asset('img/frontend/free-shiping.svg')}}" class="img-fluid" alt="free" />
+                        <h2>Free Delivery</h2>
                         <p>Orders Over $120</p>
                     </div>
                 </div>
-            </div>
 
-
-            <div class="col-xxl-3 col-lg-3 col-md-6 col-sm-6">
-                <div class="free-delivery">
-                    <div class="delivery-icon">
-                        <i class="fa-solid fa-arrows-rotate"></i>
-                    </div>
-                    <div class="delvery-content">
-                        <h6>Get Refund</h6>
+                <div class="col-md-3">
+                    <div class="safe-payment">
+                        <img src="{{ asset('img/frontend/refund.svg')}}" class="img-fluid" alt="free" />
+                        <h2>Get Refund</h2>
                         <p>Within 30 Days Returns</p>
                     </div>
                 </div>
-            </div>
 
-
-            <div class="col-xxl-3 col-lg-3 col-md-6 col-sm-6">
-                <div class="free-delivery">
-                    <div class="delivery-icon">
-                        <i class="fa-solid fa-credit-card"></i>
-                    </div>
-                    <div class="delvery-content">
-                        <h6>Safe Payment</h6>
+                <div class="col-md-3">
+                    <div class="safe-payment">
+                        <img src="{{ asset('img/frontend/safe-payment.svg')}}" class="img-fluid" alt="free" />
+                        <h2>Safe Payment</h2>
                         <p>100% Secure Payment</p>
                     </div>
                 </div>
-            </div>
 
-
-            <div class="col-xxl-3 col-lg-3 col-md-6 col-sm-6">
-                <div class="free-delivery">
-                    <div class="delivery-icon">
-                        <i class="fa-solid fa-headset"></i>
-                    </div>
-                    <div class="delvery-content">
-                        <h6>24/7 Support</h6>
+                <div class="col-md-3">
+                    <div class="safe-payment">
+                        <img src="{{ asset('img/frontend/support.svg')}}" class="img-fluid" alt="free" />
+                        <h2>24/7 Support</h2>
                         <p>Feel Free To Call Us</p>
                     </div>
                 </div>
             </div>
-
-
-
-
         </div>
-    </div>
-</section>
+    </section>
+</div>
+
+
+
 
 <section class="category-section py-5">
     <div class="container">
+        <div class="our-catgery-heading">
+            <h2>Our Category <span></span> </h2>
+
+        </div>
         <div class="row text-center justify-content-center g-4">
-            <div class="col-6 col-sm-6 col-md-3 col-lg-3 " data-aos="fade-up" data-aos-duration="500">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
                 <div class="category-item">
                     <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid mb-2" />
                     <p>Birthday</p>
                 </div>
             </div>
-            <div class="col-6 col-sm-6 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="600">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="600">
                 <div class="category-item">
-                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Father's Day" class="img-fluid mb-2" />
-                    <p>Father's Day</p>
+                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Miniature Frame" class="img-fluid mb-2" />
+                    <p>Miniature Frame</p>
                 </div>
             </div>
-            <div class="col-6 col-sm-6 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="700">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="700">
                 <div class="category-item">
-                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Wedding & Anniversary"
-                        class="img-fluid mb-2" />
+                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Wedding & Anniversary" class="img-fluid mb-2" />
                     <p>Wedding & Anniversary</p>
                 </div>
             </div>
-            <div class="col-6 col-sm-6 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="800">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="800">
                 <div class="category-item">
                     <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Mother's Day" class="img-fluid mb-2" />
                     <p>Mother's Day</p>
@@ -136,74 +152,140 @@
 </section>
 
 
+<!-- <section class="category-section py-5">
+  <div class="container">
+    <div class="our-catgery-heading">
+       <h2>Anniversary Special  <span></span> </h2>
+      
+    </div>
+    <div class="row text-center justify-content-center g-4">
+      <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+        <div class="category-item-annivesary">
+          <div class="birthday-item">
+          <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid " />
+          </div>
+          <div class="artificial-engvraed">
+          <p>Artificial Wooden Engraved Plaque with 3D printed bark for Wedding Anniversary</p>
+          <div class="product-price">
+          <h2>₹390.00</h2>
+          <h6>₹730.00</h6>
+          </div>
+          </div>
+        </div>
+      </div>
+       <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+        <div class="category-item-annivesary">
+          <div class="birthday-item">
+          <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid " />
+          </div>
+          <div class="artificial-engvraed">
+          <p>Artificial Wooden Engraved Plaque with 3D printed bark for Wedding Anniversary</p>
+          <div class="product-price">
+          <h2>₹390.00</h2>
+          <h6>₹730.00</h6>
+          </div>
+          </div>
+        </div>
+      </div>
+
+       <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+        <div class="category-item-annivesary">
+          <div class="birthday-item">
+          <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid " />
+          </div>
+          <div class="artificial-engvraed">
+          <p>Artificial Wooden Engraved Plaque with 3D printed bark for Wedding Anniversary</p>
+          <div class="product-price">
+          <h2>₹390.00</h2>
+          <h6>₹730.00</h6>
+          </div>
+          </div>
+        </div>
+      </div>
 
 
+       <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+        <div class="category-item-annivesary">
+          <div class="birthday-item">
+          <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid " />
+          </div>
+          <div class="artificial-engvraed">
+          <p>Artificial Wooden Engraved Plaque with 3D printed bark for Wedding Anniversary</p>
+          <div class="product-price">
+          <h2>₹390.00</h2>
+          <h6>₹730.00</h6>
+          </div>
+          </div>
+        </div>
+      </div>
+    
+    </div>
+  </div>
+</section> -->
+
+<!-- 
+<section class="category-section py-5">
+    <div class="container">
+        <div class="our-catgery-heading">
+            <h2>Birthday And Anniversary Special<span></span> </h2>
+            @if($birthdayProducts->count() > 0)
+            @foreach ($birthdayProducts as $product)
+            @php
+            $images = $product->productImage;
+            $price = $product->price;
+            $discount = $product->discount ?? 0;
+            $finalPrice = $price - ($price * $discount / 100);
+            @endphp
+        </div>
+        <div class="row text-center justify-content-center g-4">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+                <div class="category-item-annivesary">
+                    <a href="{{route('frontend.page.productDetails',$product->product_name_slug)}}">
+                        <div class="birthday-item">
+                            <img src="{{ asset('storage/' .$product->productImage[0]->image_url) }}" class="default-img"
+                                alt="{{ $product->name }}">
+                        </div>
+                    </a>
+                     <a href="{{route('frontend.page.productDetails',$product->product_name_slug)}}">
+                        <div class="artificial-engvraed">
+                            <p>{{ $product->product_name }}</p>
+                            <div class="product-price">
+                                @if($discount > 0)
+                                <h2>₹{{ number_format($finalPrice, 2) }} </h2>
+                                <h6>₹{{ number_format($price, 2) }}</h6>
+                                @else
+                                <h6>₹{{ number_format($price, 2) }}</h6>
+                                @endif
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            @endforeach
+            @endif
+        </div>
+    </div>
+</section> -->
 
 
 <section class="why-chooseus">
     <div class="container">
         <div class="row">
-            <div class="col-xl-5 col-lg-5 col-md-12" data-aos="fade-up" data-aos-duration="500">
-                <div class="proud-premium">
-                    <h6>Why Choose Us</h6>
-                    <h2>We Provide Premium Quality Gifts For You</h2>
-                </div>
-            </div>
-
-            <div class="col-xl-7 col-lg-7 col-md-12" data-aos="fade-up" data-aos-duration="600">
+            <div class="col-md-6" data-aos="fade-up" data-aos-duration="600">
                 <div class="there-many">
-                    <div class="gift-items">
-                        <img src="{{ asset('img/frontend/many.jpg')}}" class="img-fluid" alt="many">
-                    </div>
-                    <div class="avilabe-majority">
-                        <p>There are many variations of passages available but the majority have suffered you are going
-                            to use a passage you need to be sure alteration in some form by injected humour randomised
-                            words even slightly believable.</p>
-                    </div>
+                    <img src="{{ asset('img/frontend/about.png')}}" class="img-fluid" alt="many">
                 </div>
             </div>
+            <div class="col-md-6" data-aos="fade-up" data-aos-duration="500">
+                <div class="proud-premium">
+                    <h6>About Vishwakarma Gifts</h6>
+                    <p>Vishwakarma Gifts is a trusted online destination for personalized wooden engraved gifts in India, crafted with care, creativity, and precision. We specialize in custom wooden photo frames, engraved wooden plaques, name boards, keychains, and unique gifting solutions designed to turn special moments into lifelong memories.</br></br>
 
-            <div class="col-md-4" data-aos="fade-up" data-aos-duration="700">
+                        Each product at Vishwakarma Gifts is handcrafted using premium-quality wood and customized with advanced engraving techniques to ensure fine detailing and long-lasting finish. Whether it’s a birthday, wedding, anniversary, Mother’s Day, or a special occasion, our personalized wooden gifts add a warm and emotional touch to every celebration.</br></br>
 
-                <div class="trusted-partner">
-                    <div class="trusted-logo">
-                        <img src="{{ asset('img/frontend/warranty.svg')}}" class="img-fluid" alt="svg')}}">
-                    </div>
-                    <div class="trus-content">
-                        <h6>Trusted Partner</h6>
-                        <p>It is a long established fact that a reader will be distracted by the readable content of a
-                            page when looking at its layout.</p>
-                    </div>
-                </div>
-            </div>
+                        We believe that gifts should be meaningful, eco-friendly, and timeless. That’s why our wooden engraved products are thoughtfully designed to reflect love, emotions, and individuality. With easy customization, secure online payments, and reliable delivery across India, Vishwakarma Gifts makes personalized gifting simple and special.</br></br>
 
-            <div class="col-md-4" data-aos="fade-up" data-aos-duration="800">
-
-                <div class="trusted-partner">
-                    <div class="trusted-logo">
-                        <img src="{{ asset('img/frontend/price.svg')}}" class="img-fluid" alt="svg')}}">
-                    </div>
-                    <div class="trus-content">
-                        <h6>Affordable Price</h6>
-                        <p>It is a long established fact that a reader will be distracted by the readable content of a
-                            page when looking at its layout.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4" data-aos="fade-up" data-aos-duration="900">
-                <div class="trusted-partner">
-                    <div class="trusted-logo">
-                        <img src="{{ asset('img/frontend/delivery.svg')}}" class="img-fluid" alt="svg')}}">
-                    </div>
-                    <div class="trus-content">
-                        <h6>Free Shipping</h6>
-                        <p>It is a long established fact that a reader will be distracted by the readable content of a
-                            page when looking at its layout.
-
-                        </p>
-                    </div>
+                        Choose Vishwakarma Gifts to celebrate your moments with beautifully crafted customized wooden gifts that speak from the heart.</p>
                 </div>
             </div>
         </div>
@@ -211,32 +293,47 @@
 </section>
 
 
-<section class="oulatestgift">
-    <div class="our-latestproduct">
-        <h2>Our Latest Product</h2>
-    </div>
+<section class="category-section py-5">
     <div class="container">
-        <div class="row">
-            @if($latestProducts->count() > 0)
-            @foreach ($latestProducts as $latestProduct)
-            {{-- {{dd($latestProduct->productImage[0]->image_url);}} --}}
-            <div class="col-xl-3 col-lg-3 col-md-4 col-sm-6" data-aos="fade-up" data-aos-duration="500">
-                <div class="gift-confirm">
-                    <div class="image-wrapper">
-                        @if($latestProduct->productImage->isNotEmpty())
-                        <img src="{{ asset('storage/'.$latestProduct->productImage->first()->image_url) }}"
-                            class="default-img"
-                            alt="{{ $latestProduct->product_name }}">
-                        @else
-                        <img src="{{ asset('img/no-image.png') }}"
-                            class="default-img"
-                            alt="No image">
-                        @endif
+        <div class="our-catgery-heading alltimebest">
+            <h2>All Time Bestsellers <span></span> </h2>
+            <button>View All</button>
+        </div>
+        <div class="row text-center justify-content-center g-4">
+            @if($bestsellers->isNotEmpty())
+            @foreach ($bestsellers as $bestsellersProduct)
 
+            @php
+            $images = $bestsellersProduct->productImage ?? collect();
+            $mainImage = $images->first();
+            $hoverImage = $images->skip(1)->first();
+            @endphp
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+                <div class="category-item-annivesary">
+                    <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
+                        <div class="birthday-item">
+                            <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid " />
+                        </div>
+                    </a>
+                    <div class="artificial-engvraed">
+                        <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
+                            <p>{{ $bestsellersProduct->product_name }}</p>
+                            <div class="product-price">
+                                @if($bestsellersProduct->discount > 0)
+                                @php
+                                $discountedPrice =
+                                $bestsellersProduct->price -
+                                ($bestsellersProduct->price * $bestsellersProduct->discount / 100);
+                                @endphp
 
-                        <div class="overlay"></div>
+                                <h2>₹{{ number_format($discountedPrice, 2) }}</h2>
+                                <h6>₹{{ number_format($bestsellersProduct->price, 2) }}</h6>
+                                @else
+                                {{ number_format($bestsellersProduct->price, 2) }}
+                                @endif
+                            </div>
+                        </a>
                     </div>
-
                 </div>
             </div>
             @endforeach
@@ -245,453 +342,195 @@
     </div>
 </section>
 
-<section class="trending-items">
-    <div class="container">
-        <div class="trending-heading">
-            <h2 class="site-title">Trending Items</h2>
-        </div>
-        <div class="row" data-aos="fade-up" data-aos-duration="1000">
-            <div class="owl-carousel owl-theme owl-carousel5">
-                @if($weddingProducts->count() > 0)
-                @foreach ($weddingProducts as $weddingProduct)
-                <div class="item">
-                    @if($weddingProduct->productImage->isNotEmpty())
-                    <img src="{{ asset('storage/'.$weddingProduct->productImage->first()->image_url) }}"
-                        class="default-img"
-                        alt="{{ $weddingProduct->product_name }}">
-                    @else
-                    <img src="{{ asset('img/no-image.png') }}"
-                        class="default-img"
-                        alt="No image">
-                    @endif
-
-                </div>
-                @endforeach
-                @endif
-            </div>
-        </div>
-    </div>
-</section>
 
 
-
-<section class="product-section container">
-    <div class="trending-heading">
-        <h2 class="site-title">All Time Bestsellers</h2>
-    </div>
-<div class="row g-4">
-@if($bestsellers->isNotEmpty())
-@foreach ($bestsellers as $bestsellersProduct)
-
-@php
-    $images = $bestsellersProduct->productImage ?? collect();
-    $mainImage = $images->first();
-    $hoverImage = $images->skip(1)->first();
-@endphp
-
-<div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-duration="1000">
-    <div class="product-card">
-
-        <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
-            <div class="product-image">
-                <span class="sale-badge">Sale</span>
-
-                {{-- MAIN IMAGE --}}
-                <img src="{{ $mainImage
-                        ? asset('storage/'.$mainImage->image_url)
-                        : asset('img/no-image.png') }}"
-                     class="default-img"
-                     alt="{{ $bestsellersProduct->product_name }}">
-
-                {{-- HOVER IMAGE --}}
-                @if($hoverImage)
-                    <img src="{{ asset('storage/'.$hoverImage->image_url) }}"
-                         class="hover-img"
-                         alt="{{ $bestsellersProduct->product_name }} Hover">
-                @endif
-            </div>
-        </a>
-
-        <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
-            <h4>{{ $bestsellersProduct->product_name }}</h4>
-
-            <p class="price">
-                @if($bestsellersProduct->discount > 0)
-                    @php
-                        $discountedPrice =
-                            $bestsellersProduct->price -
-                            ($bestsellersProduct->price * $bestsellersProduct->discount / 100);
-                    @endphp
-
-                    <span class="discounted">
-                        Rs. {{ number_format($discountedPrice, 2) }}
-                    </span>
-                    <span class="original">
-                        Rs. {{ number_format($bestsellersProduct->price, 2) }}
-                    </span>
-                @else
-                    <span class="discounted">
-                        Rs. {{ number_format($bestsellersProduct->price, 2) }}
-                    </span>
-                @endif
-            </p>
-        </a>
-
-    </div>
-</div>
-@endforeach
-@endif
-</div>
-
-    <div class="view-all-wrapper mt-5">
-        <button class="view-all-btn">View all</button>
-    </div>
-</section>
 
 <section class="testimonails secP">
-    <div class="premium-domainheading mb-2">
-        <h2 style="color: rgba(24, 24, 24, 1);">Testimonials
-            <span></span>
-        </h2>
-        <p style="color: rgba(94, 94, 94, 1);"> Hear from people who made it big</p>
-    </div>
     <div class="container">
+
+        <div class="premium-domainheading mb-2">
+            <p>Testimonials
+            </p>
+            <h2> People’s Say About Our <br>Gifts <span></span>
+            </h2>
+        </div>
         <div class="owl-carousel owl-theme owl-carousel2">
             <div class="item">
                 <div class="testimonails-slider">
-                    <div class="client-images">
-                        <img src="{{ asset('img/frontend/01.jpg')}}" class="img-fluid" alt="client">
-                    </div>
-                    <div class="rating-review">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>“Purchasing my Web3 domain was seamless! Now I use my domain as my wallet address, making
-                        transactions much easier. The process was quick, and the support team was incredibly helpful."
-                    </p>
-                    <div class="client-name">
+                    <div class="bcd-slider">
+                        <div class="client-images">
+                            <img src="{{ asset('img/frontend/bhanu.png')}}" class="img-fluid" alt="client">
+                        </div>
                         <div class="profile-name-t">
-                            <h6>Emma T. </h6>
-                            <p>– Blockchain Developer</p>
+                            <h6>Bhanu Jangid</h6>
+                        </div>
+                    </div>
+
+                    <p>“I ordered a custom wooden engraved photo frame from Vishwakarma Gifts and the quality exceeded my expectations. The engraving was clean, the wood finish was premium, and delivery was on time. One of the best websites for personalized wooden gifts in India."</p>
+                    <div class="client-name">
+                        <div class="rating-review">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
                         </div>
                         <div class="profile-name">
-                            <i class="fa-solid fa-thumbs-up"></i>
-                            <h6> Testimonails</h6>
+                            <img src="{{ asset('img/frontend/quote.svg')}}" class="img-fluid" alt="quote" />
                         </div>
                     </div>
                 </div>
             </div>
             <div class="item">
                 <div class="testimonails-slider">
-                    <div class="client-images">
-                        <img src="{{ asset('img/frontend/01.jpg')}}" class="img-fluid" alt="client">
-                    </div>
-                    <div class="rating-review">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>“Purchasing my Web3 domain was seamless! Now I use my domain as my wallet address, making
-                        transactions much easier. The process was quick, and the support team was incredibly helpful."
-                    </p>
-                    <div class="client-name">
+                    <div class="bcd-slider">
+                        <div class="client-images">
+                            <img src="{{ asset('img/frontend/krish.png')}}" class="img-fluid" alt="client">
+                        </div>
                         <div class="profile-name-t">
-                            <h6>Emma T. </h6>
-                            <p>– Blockchain Developer</p>
+                            <h6>Krishan Kumawat </h6>
+                        </div>
+                    </div>
+
+                    <p>“Vishwakarma Gifts offers beautiful customized wooden engraving gifts. I ordered a name-engraved wooden plaque and it looked elegant and classy. Perfect for gifting on birthdays and special occasions."</p>
+                    <div class="client-name">
+                        <div class="rating-review">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
                         </div>
                         <div class="profile-name">
-                            <i class="fa-solid fa-thumbs-up"></i>
-                            <h6> Testimonails</h6>
+                            <img src="{{ asset('img/frontend/quote.svg')}}" class="img-fluid" alt="quote" />
                         </div>
                     </div>
                 </div>
             </div>
             <div class="item">
                 <div class="testimonails-slider">
-                    <div class="client-images">
-                        <img src="{{ asset('img/frontend/01.jpg')}}" class="img-fluid" alt="client">
-                    </div>
-                    <div class="rating-review">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>“Purchasing my Web3 domain was seamless! Now I use my domain as my wallet address, making
-                        transactions much easier. The process was quick, and the support team was incredibly helpful."
-                    </p>
-                    <div class="client-name">
+                    <div class="bcd-slider">
+                        <div class="client-images">
+                            <img src="{{ asset('img/frontend/abhi.png')}}" class="img-fluid" alt="client">
+                        </div>
                         <div class="profile-name-t">
-                            <h6>Emma T. </h6>
-                            <p>– Blockchain Developer</p>
+                            <h6>Abhishek</h6>
+                        </div>
+                    </div>
+
+                    <p>“I surprised my wife with a personalized wooden photo frame from Vishwakarma Gifts. The detailing was outstanding and the product felt premium. Fast delivery and great packaging. Highly recommended!"</p>
+                    <div class="client-name">
+                        <div class="rating-review">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
                         </div>
                         <div class="profile-name">
-                            <i class="fa-solid fa-thumbs-up"></i>
-                            <h6> Testimonails</h6>
+                            <img src="{{ asset('img/frontend/quote.svg')}}" class="img-fluid" alt="quote" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="item">
+                <div class="testimonails-slider">
+                    <div class="bcd-slider">
+                        <div class="client-images">
+                            <img src="{{ asset('img/frontend/abhi1.png')}}" class="img-fluid" alt="client">
+                        </div>
+                        <div class="profile-name-t">
+                            <h6>Abhi</h6>
+                        </div>
+                    </div>
+
+                    <p>“I ordered multiple products including a personalized wooden keychain and photo stand. The craftsmanship was excellent and the engraving was very precise. Vishwakarma Gifts is now my favorite store for custom wooden gifts online."</p>
+                    <div class="client-name">
+                        <div class="rating-review">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="profile-name">
+                            <img src="{{ asset('img/frontend/quote.svg')}}" class="img-fluid" alt="quote" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="testimonails-slider">
+                    <div class="bcd-slider">
+                        <div class="client-images">
+                            <img src="{{ asset('img/frontend/ankit.png')}}" class="img-fluid" alt="client">
+                        </div>
+                        <div class="profile-name-t">
+                            <h6>Ankit</h6>
+                        </div>
+                    </div>
+
+                    <p>“Searching for a reliable site for custom wooden engraved gifts, I found Vishwakarma Gifts. Easy customization, smooth checkout, and timely delivery across India. Totally satisfied with my purchase."</p>
+                    <div class="client-name">
+                        <div class="rating-review">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="profile-name">
+                            <img src="{{ asset('img/frontend/quote.svg')}}" class="img-fluid" alt="quote" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item">
+                <div class="testimonails-slider">
+                    <div class="bcd-slider">
+                        <div class="client-images">
+                            <img src="{{ asset('img/frontend/sachin.png')}}" class="img-fluid" alt="client">
+                        </div>
+                        <div class="profile-name-t">
+                            <h6>Chinnu</h6>
+                        </div>
+                    </div>
+                    <p>“The personalized wooden gift from Vishwakarma Gifts was beautifully crafted. The eco-friendly wooden material and neat engraving made it a perfect gift for birthdays and festivals."</p>
+                    <div class="client-name">
+                        <div class="rating-review">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="profile-name">
+                            <img src="{{ asset('img/frontend/quote.svg')}}" class="img-fluid" alt="quote" />
                         </div>
                     </div>
                 </div>
             </div>
             <div class="item">
                 <div class="testimonails-slider">
-                    <div class="client-images">
-                        <img src="{{ asset('img/frontend/01.jpg')}}" class="img-fluid" alt="client">
-                    </div>
-                    <div class="rating-review">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>“Purchasing my Web3 domain was seamless! Now I use my domain as my wallet address, making
-                        transactions much easier. The process was quick, and the support team was incredibly helpful."
-                    </p>
-                    <div class="client-name">
+                    <div class="bcd-slider">
+                        <div class="client-images">
+                            <img src="{{ asset('img/frontend/hema.png')}}" class="img-fluid" alt="client">
+                        </div>
                         <div class="profile-name-t">
-                            <h6>Emma T. </h6>
-                            <p>– Blockchain Developer</p>
+                            <h6>Hemant</h6>
+                        </div>
+                    </div>
+                    <p>“Excellent service and premium quality products. The team at Vishwakarma Gifts helped me with customization and delivered exactly what I wanted. Best personalized gift store in India."</p>
+                    <div class="client-name">
+                        <div class="rating-review">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
                         </div>
                         <div class="profile-name">
-                            <i class="fa-solid fa-thumbs-up"></i>
-                            <h6> Testimonails</h6>
+                            <img src="{{ asset('img/frontend/quote.svg')}}" class="img-fluid" alt="quote" />
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="item">
-                <div class="testimonails-slider">
-                    <div class="client-images">
-                        <img src="{{ asset('img/frontend/01.jpg')}}" class="img-fluid" alt="client">
-                    </div>
-                    <div class="rating-review">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>“Purchasing my Web3 domain was seamless! Now I use my domain as my wallet address, making
-                        transactions much easier. The process was quick, and the support team was incredibly helpful."
-                    </p>
-                    <div class="client-name">
-                        <div class="profile-name-t">
-                            <h6>Emma T. </h6>
-                            <p>– Blockchain Developer</p>
-                        </div>
-                        <div class="profile-name">
-                            <i class="fa-solid fa-thumbs-up"></i>
-                            <h6> Testimonails</h6>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="item">
-                <div class="testimonails-slider">
-                    <div class="client-images">
-                        <img src="{{ asset('img/frontend/01.jpg')}}" class="img-fluid" alt="client">
-                    </div>
-                    <div class="rating-review">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>“Purchasing my Web3 domain was seamless! Now I use my domain as my wallet address, making
-                        transactions much easier. The process was quick, and the support team was incredibly helpful."
-                    </p>
-                    <div class="client-name">
-                        <div class="profile-name-t">
-                            <h6>Emma T. </h6>
-                            <p>– Blockchain Developer</p>
-                        </div>
-                        <div class="profile-name">
-                            <i class="fa-solid fa-thumbs-up"></i>
-                            <h6> Testimonails</h6>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="item">
-                <div class="testimonails-slider">
-                    <div class="client-images">
-                        <img src="{{ asset('img/frontend/01.jpg')}}" class="img-fluid" alt="client">
-                    </div>
-                    <div class="rating-review">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>“Purchasing my Web3 domain was seamless! Now I use my domain as my wallet address, making
-                        transactions much easier. The process was quick, and the support team was incredibly helpful."
-                    </p>
-                    <div class="client-name">
-                        <div class="profile-name-t">
-                            <h6>Emma T. </h6>
-                            <p>– Blockchain Developer</p>
-                        </div>
-                        <div class="profile-name">
-                            <i class="fa-solid fa-thumbs-up"></i>
-                            <h6> Testimonails</h6>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="item">
-                <div class="testimonails-slider">
-                    <div class="client-images">
-                        <img src="{{ asset('img/frontend/01.jpg')}}" class="img-fluid" alt="client">
-                    </div>
-                    <div class="rating-review">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>“Purchasing my Web3 domain was seamless! Now I use my domain as my wallet address, making
-                        transactions much easier. The process was quick, and the support team was incredibly helpful."
-                    </p>
-                    <div class="client-name">
-                        <div class="profile-name-t">
-                            <h6>Emma T. </h6>
-                            <p>– Blockchain Developer</p>
-                        </div>
-                        <div class="profile-name">
-                            <i class="fa-solid fa-thumbs-up"></i>
-                            <h6> Testimonails</h6>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="item">
-                <div class="testimonails-slider">
-                    <div class="client-images">
-                        <img src="{{ asset('img/frontend/01.jpg')}}" class="img-fluid" alt="client">
-                    </div>
-                    <div class="rating-review">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>“Purchasing my Web3 domain was seamless! Now I use my domain as my wallet address, making
-                        transactions much easier. The process was quick, and the support team was incredibly helpful."
-                    </p>
-                    <div class="client-name">
-                        <div class="profile-name-t">
-                            <h6>Emma T. </h6>
-                            <p>– Blockchain Developer</p>
-                        </div>
-                        <div class="profile-name">
-                            <i class="fa-solid fa-thumbs-up"></i>
-                            <h6> Testimonails</h6>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-
-        </div>
-
-    </div>
-</section>
-<section class="product-section container">
-    <h2 class="mb-4">Birthday And Anniversary Special</h2>
-    <div class="row g-4">
-        <!-- Product Card -->
-        @if($birthdayProducts->count() > 0)
-        @foreach ($birthdayProducts as $product)
-        @php
-        $images = $product->productImage;
-        $price = $product->price;
-        $discount = $product->discount ?? 0;
-        $finalPrice = $price - ($price * $discount / 100);
-        @endphp
-
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-            <div class="product-card">
-                <a href="{{route('frontend.page.productDetails',$bestsellersProduct->product_name_slug)}}">
-                    <div class="product-image">
-                        <span class="sale-badge">Sale</span>
-                        <img src="{{ asset('storage/' .$product->productImage[0]->image_url) }}" class="default-img"
-                            alt="{{ $product->name }}">
-                        <img src="{{ asset('storage/' .$product->productImage[1]->image_url) }}" class="hover-img"
-                            alt="{{ $product->name }} Hover">
-                    </div>
-                </a>
-                <a href="{{ route('frontend.page.productDetails', $product->product_name_slug) }}">
-                    <div class="product-image">
-                        <span class="sale-badge">Sale</span>
-
-                        <img src="{{ asset('storage/'.$images->first()->image_url ?? 'img/no-image.png') }}"
-                            class="default-img"
-                            alt="{{ $product->product_name }}">
-
-                        @if($images->count() > 1)
-                        <img src="{{ asset('storage/'.$images->get(1)->image_url) }}"
-                            class="hover-img"
-                            alt="{{ $product->product_name }} Hover">
-                        @endif
-                    </div>
-                </a>
-
-                <h4>{{ $product->product_name }}</h4>
-
-                <p class="price">
-                    @if($discount > 0)
-                    <span class="discounted">Rs. {{ number_format($finalPrice, 2) }}</span>
-                    <span class="original">Rs. {{ number_format($price, 2) }}</span>
-                    @else
-                    <span class="discounted">Rs. {{ number_format($price, 2) }}</span>
-                    @endif
-                </p>
-            </div>
-        </div>
-        @endforeach
-        @endif
-
-    </div>
-    <div class="view-all-wrapper mt-5">
-        <button class="view-all-btn">View all</button>
-    </div>
-</section>
-
-
-<section class="stats-section container py-5">
-    <div class="row text-center justify-content-center g-4">
-        <div class="col-6 col-sm-6 col-md-3">
-            <div class="stat-item mx-auto">
-                <img src="https://cdn-icons-png.flaticon.com/512/2583/2583369.png" alt="Happy Customers"
-                    class="img-fluid mb-3" />
-                <h3>15,000+</h3>
-                <p>Happy Customers</p>
-            </div>
-        </div>
-        <div class="col-6 col-sm-6 col-md-3">
-            <div class="stat-item mx-auto">
-                <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Cities Covered"
-                    class="img-fluid mb-3" />
-                <h3>3,500+</h3>
-                <p>Cities Covered</p>
-            </div>
-        </div>
-        <div class="col-6 col-sm-6 col-md-3">
-            <div class="stat-item mx-auto">
-                <img src="https://cdn-icons-png.flaticon.com/512/197/197419.png" alt="Made in India"
-                    class="img-fluid mb-3" />
-                <h3>100%</h3>
-                <p>Made In India</p>
-            </div>
-        </div>
-        <div class="col-6 col-sm-6 col-md-3">
-            <div class="stat-item mx-auto">
-                <img src="https://cdn-icons-png.flaticon.com/512/1048/1048318.png" alt="On-Time Delivery"
-                    class="img-fluid mb-3" />
-                <h3>On-Time Delivery</h3>
-                <p>Assurance</p>
             </div>
         </div>
     </div>

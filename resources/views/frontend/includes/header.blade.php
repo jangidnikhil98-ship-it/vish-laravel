@@ -24,55 +24,74 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
 });
 @endphp
 
-<header class="header main-header">
-  <nav class="navbar navbar-expand-lg">
-    <div class="container-fluid">
-
-      {{-- LOGO --}}
-      <a class="navbar-brand logo d-flex align-items-center" href="{{ route('frontend.index') }}">
-        <img src="{{ asset('img/frontend/logo.png') }}" class="logo-img me-2" alt="Logo">
-      </a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-        data-bs-target="#navbarSupportedContent">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      {{-- MENU --}}
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link active" href="{{ route('frontend.index') }}">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Wedding & Anniversary</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ route('frontend.page.blogsPage') }}">News & Blog</a></li>
-        </ul>
+<section class="main-header-new">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="social-media">
+          <a href=""> <i class="fa-brands fa-facebook"></i> </a>
+          <a href=""> <i class="fa-brands fa-instagram"></i> </a>
+          <a href=""> <i class="fa-brands fa-youtube"></i> </a>
+        </div>
       </div>
 
-      {{-- RIGHT ICONS --}}
-      <div class="srch-g d-flex align-items-center">
+      <div class="col-md-4">
+        <div class="save-usecode">
+          <p>Save upto 5% : Orders Above Rs. 500! : Use Code: VISHWA05</p>
+        </div>
 
-        {{-- CART --}}
-        <li class="nav-item proudcu-counter">
-          <a class="nav-link position-relative"
-            data-bs-toggle="offcanvas"
-            href="#offcanvasExample">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span class="badge rounded-pill bg-danger position-absolute">
-              {{ $basketCount }}
-            </span>
-          </a>
-        </li>
-
-        {{-- USER --}}
-        <li class="nav-item">
-          <a class="nav-link" href="{{ route('frontend.page.dashboard') }}">
-            <i class="fa-solid fa-user"></i>
-          </a>
-        </li>
-
+      </div>
+      <div class="col-md-4">
+        <div class="call-data">
+          <a href=""> <i class="fa-solid fa-phone"></i> +91 9876543210 </a>
+        </div>
       </div>
 
     </div>
+
+  </div>
+
+</section>
+
+<header class="main-header">
+  <div class="logo">
+    <a href="{{ route('frontend.index') }}">
+      <img src="{{ asset('img/frontend/logo.svg') }}" class="logo-img me-2" alt="Logo">
+    </a>
+  </div>
+  <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+
+  <nav class="main-nav" id="nav">
+    <ul class="nav-list">
+      <li class="nav-item"><a href="{{ route('frontend.index') }}">Home</a></li>
+      <li class="nav-item dropdown">
+        <span>Shop<span class="arrow">&#9662;</span></span>
+        <ul class="dropdown-menu">
+          <li>Birthday</li>
+          <li>Wedding & Anniversay</li>
+          <li>Bestseller</li>
+          <li>Natural Wooden Slice</li>
+          <li>Rectangle Wooden Frame</li>
+        </ul>
+      </li>
+      <li class="nav-item"><a href="{{ route('frontend.page.blogsPage') }}">News & Blogs</a></li>
+      <li class="nav-item"><span>Wedding & Anniversary</span></li>
+      <li class="nav-item"><a href="{{route('frontend.page.contactUs')}}">Contact us</a></li>
+    </ul>
   </nav>
+
+  <div class="search-user">
+    <a href=""> <i class="fa-solid fa-magnifying-glass"></i> </a>
+    <a href="{{ route('frontend.page.dashboard') }}"> <i class="fa-regular fa-user"></i> </a>
+    <a class="shopping-bag nav-link position-relative"
+      data-bs-toggle="offcanvas"
+      href="#offcanvasExample">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="badge rounded-pill bg-danger position-absolute">
+        {{ $basketCount }}
+      </span>
+    </a>
+  </div>
 </header>
 
 {{-- ===================== BASKET OFFCANVAS ===================== --}}

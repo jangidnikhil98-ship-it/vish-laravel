@@ -4,11 +4,20 @@
 <head>
     <!-- Google Tag Manager -->
     <script>
-        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-WBNP9RRV');
+        (function(w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WBNP9RRV');
     </script>
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
@@ -20,7 +29,12 @@
     <title>{{ config('app.name', 'vishwakarmagifts') }}</title>
     <link href="{{ asset('css/frontend/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/toastr.min.css') }}" rel="stylesheet">
+
+    @if (Route::is('frontend.index'))
+    <link href="{{ asset('css/frontend/indexpage.css') }}" rel="stylesheet">
+    @else
     <link href="{{ asset('css/frontend/style.css') }}" rel="stylesheet">
+    @endif
     <link href="{{ asset('css/frontend/owl.carousel.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/owl.theme.default.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" type="text/css"
@@ -59,4 +73,5 @@
         }
     </script>
 </body>
+
 </html>
