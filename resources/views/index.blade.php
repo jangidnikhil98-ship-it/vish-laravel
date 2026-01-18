@@ -206,18 +206,13 @@
                         <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
                             <p>{{ $bestsellersProduct->product_name }}</p>
                             <div class="product-price">
-                                @if($bestsellersProduct->discount > 0)
                                 @php
-                                $discountedPrice =
-                                $bestsellersProduct->price -
-                                ($bestsellersProduct->price * $bestsellersProduct->discount / 100);
+                                $defaultSize = $bestsellersProduct->sizes->where('is_default', 1)->first()
+                                ?? $bestsellersProduct->sizes->first();
                                 @endphp
-
-                                <h2>₹{{ number_format($discountedPrice, 2) }}</h2>
-                                <h6>₹{{ number_format($bestsellersProduct->price, 2) }}</h6>
-                                @else
-                                {{ number_format($bestsellersProduct->price, 2) }}
-                                @endif
+                                <h2>₹{{ number_format($defaultSize->final_price, 2) }}</h2>
+                                <h6>₹{{ number_format($defaultSize->price, 2) }}</h6>
+                                 
                             </div>
                         </a>
                     </div>
