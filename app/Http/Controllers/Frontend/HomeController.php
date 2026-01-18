@@ -11,34 +11,55 @@ class HomeController extends Controller
 {
     public function index(Request $request)
     {
-        // Get all products with their images
+        // Get all products with images
         $allProducts = Products::with('productImage')
             ->orderBy('created_at', 'desc')
             ->get();
 
-        // Define the types you want to filter and their variable names
+        // 6 Birthday + 6 Anniversary
+        // 6 Round first
+        $roundProducts = $allProducts
+            ->where('product_for', 'round')
+            ->take(6);
+
+        // then 6 Square
+        $squareProducts = $allProducts
+            ->where('product_for', 'square')
+            ->take(6);
+
+        // ✅ ROUND will appear first in Blade
+        $bestsellers = $roundProducts->merge($squareProducts);
+
+
+        // Product sections
         $productTypes = [
-            'birthdayProducts' => 'frame',
-            'weddingProducts' => 'frame',
-            'fathersDayProducts' => 'frame',
-            'mothersDayProducts' => 'frame',
-            'teachersDayProducts' => 'frame',
-            'trendingProducts' => 'frame',
-            'bestsellers' => 'frame',
-            'framesProducts' => 'frame',
-            'slicesProducts' => 'frame',
-            'latestProducts' => 'frame',
+            'birthdayProducts'     => 'Birthday',
+            'weddingProducts'      => 'Wedding',
+            'fathersDayProducts'   => 'FathersDay',
+            'mothersDayProducts'   => 'MothersDay',
+            'teachersDayProducts'  => 'TeachersDay',
+            'trendingProducts'     => 'Trending',
+            'framesProducts'       => 'Frame',
+            'slicesProducts'       => 'Slice',
+            'latestProducts'       => 'Latest',
         ];
 
-        // Filter and limit the products
         $filteredProducts = [];
         foreach ($productTypes as $key => $type) {
-            $filteredProducts[$key] = $allProducts->where('product_type', $type)->take(8);
+            $filteredProducts[$key] = $allProducts
+                ->where('product_type', $type)
+                ->take(8);
         }
 
-        // Pass all filtered products to the view
-        return view('index', $filteredProducts);
+        // ✅ Pass data correctly
+        return view('index', array_merge(
+            $filteredProducts,
+            [
+                'bestsellers' => $bestsellers
+            ]
+        ));
     }
+
 
 
     public function search(Request $request)

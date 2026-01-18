@@ -297,6 +297,8 @@ class ProductsController extends Controller
 
             'main_image' => 'required|image',
             'additional_images.*' => 'image|mimes:jpeg,png,jpg|max:2048',
+            'product_for' => 'required|string|in:round,square',
+
         ]);
 
 
@@ -320,6 +322,7 @@ class ProductsController extends Controller
                 'is_active'           => $validated['is_active'],
                 'product_type'        => $validated['product_type'],
                 'status'              => $validated['is_active'] ? 'active' : 'inactive',
+                'product_for'         => $validated['product_for'],
             ]);
 
             /* ---------------------------------

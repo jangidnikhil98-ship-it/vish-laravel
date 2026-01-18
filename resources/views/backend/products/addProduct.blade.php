@@ -124,6 +124,19 @@
     </div>
 </div>
 
+<!-- PRODUCT SHAPE -->
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label>Product Shape</label>
+        <select name="product_for" class="form-control" required>
+            <option value="">Select Shape</option>
+            <option value="round" {{ old('product_for') == 'round' ? 'selected' : '' }}>Round Frame</option>
+            <option value="square" {{ old('product_for') == 'square' ? 'selected' : '' }}>Square Frame</option>
+        </select>
+    </div>
+</div>
+
+
 <hr>
 
 <!-- SIZE BASED PRICING -->
