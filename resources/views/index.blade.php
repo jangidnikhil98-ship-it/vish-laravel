@@ -195,7 +195,11 @@
                 <div class="category-item-annivesary">
                     <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
                         <div class="birthday-item">
-                            <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid " />
+                            <img src="{{ $mainImage
+                        ? asset('storage/'.$mainImage->image_url)
+                        : asset('img/no-image.png') }}"
+                                class="default-img"
+                                alt="{{ $bestsellersProduct->product_name }}">
                         </div>
                     </a>
                     <div class="artificial-engvraed">
