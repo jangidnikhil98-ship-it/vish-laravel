@@ -180,7 +180,11 @@
     <div class="container">
         <div class="our-catgery-heading alltimebest">
             <h2>All Time Bestsellers <span></span> </h2>
-            <button>View All</button>
+            <a href="{{ route('frontend.page.products', ['type' => 'bestseller']) }}"
+                class="view-all-btn">
+                View All Bestsellers
+            </a>
+
         </div>
         <div class="row text-center justify-content-center g-4">
             @if($bestsellers->isNotEmpty())
@@ -212,7 +216,7 @@
                                 @endphp
                                 <h2>₹{{ number_format($defaultSize->final_price, 2) }}</h2>
                                 <h6>₹{{ number_format($defaultSize->price, 2) }}</h6>
-                                 
+
                             </div>
                         </a>
                     </div>

@@ -101,11 +101,31 @@ class PageController extends Controller
 
     public function products(Request $request)
     {
-        $allProducts = Products::with('productImage')
-            ->orderBy('created_at', 'desc')
-            ->paginate(16);
+        $query = Products::with('productImage', 'sizes')->with('sizes')
+            ->where('status', 'active');
+
+        // Category filter
+        // if ($request->filled('category')) {
+        //     $query->where('product_type', $request->category);
+        // }
+
+        // // Bestseller filter
+        // if ($request->filled('type') && $request->type === 'bestseller') {
+        //     $query->where('product_type', 1);
+        // }
+
+        // // Shape filter
+        // if ($request->filled('shape')) {
+        //     $query->where('shape', $request->shape);
+        // }
+
+        $allProducts = $query->orderBy('created_at', 'desc')
+            ->paginate(16)
+            ->withQueryString(); // 🔥 keep filters on pagination
+
         return view('frontend.pages.all_products', compact('allProducts'));
     }
+
 
     public function contactusSubmit(Request $request)
     {

@@ -26,6 +26,7 @@ class HomeController extends Controller
         $squareProducts = $allProducts
             ->where('product_for', 'square')
             ->take(6);
+        // $ourCategory = $allProducts
 
         // ✅ ROUND will appear first in Blade
         $bestsellers = $roundProducts->merge($squareProducts);

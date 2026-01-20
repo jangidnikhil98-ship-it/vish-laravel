@@ -1835,18 +1835,20 @@ body {
   z-index: 999;
 }
 
-.dropdown-menu li {
+.dropdown-menu li a {
   padding: 10px 20px;
   color: #333;
   transition: background 0.3s;
   font-size: 14px;
+  width: 100%;
+  display: inline-block;
 }
 nav#nav {
     display: flex;
     align-items: center;
     column-gap: 50px;
 }
-.dropdown-menu li:hover {
+.dropdown-menu li a:hover {
     background-color: #603813e6;
     color: #fff;
 }

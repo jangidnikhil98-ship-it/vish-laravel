@@ -67,11 +67,14 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
       <li class="nav-item dropdown">
         <span>Shop<span class="arrow">&#9662;</span></span>
         <ul class="dropdown-menu">
-          <li>Birthday</li>
-          <li>Wedding & Anniversay</li>
-          <li>Bestseller</li>
-          <li>Natural Wooden Slice</li>
-          <li>Rectangle Wooden Frame</li>
+          <li><a href="{{ route('frontend.page.products', ['type' => 'bestseller']) }}">Bestseller</a></li>
+          <li><a href="{{ route('frontend.page.products', ['type' => 'birthday']) }}">Birthday</a></li>
+          <li><a href="{{ route('frontend.page.products', ['type' => 'wedding-anniversay']) }}">Wedding & Anniversay</a></li>
+          <li><a href="{{ route('frontend.page.products', ['type' => 'mothers-day']) }}">Mothers Day</a></li>
+          <li><a href="{{ route('frontend.page.products', ['type' => 'fathers-day']) }}">Fathers Day</a></li>
+          <li><a href="{{ route('frontend.page.products', ['type' => 'teachers-day']) }}">Teachers Day</a></li>
+          <li><a href="{{ route('frontend.page.products', ['type' => 'natural-wooden-slice']) }}">Natural Wooden Slice</a></li>
+          <li><a href="{{ route('frontend.page.products', ['type' => 'rectangle-wooden-frame']) }}">Rectangle Wooden Frame</a></li>
         </ul>
       </li>
       <li class="nav-item"><a href="{{ route('frontend.page.blogsPage') }}">News & Blogs</a></li>

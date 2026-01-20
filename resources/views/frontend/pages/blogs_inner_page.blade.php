@@ -2,7 +2,7 @@
 @section('content')
 <!-- Blog Single Hero Section -->
 <section class="inner-banner">
-    <h2>{{$innerblog->title}}</h2>
+    <h2>News & Blogs</h2>
 </section>
 
 <!-- Blog Single Content -->
