@@ -425,66 +425,55 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    // Wait for the document to be fully loaded
-    $(document).ready(function() {
-        AOS.init();
+$(document).ready(function () {
 
-        $('.owl-carousel5').owlCarousel({
-            loop: true,
-            margin: 10,
-            nav: true,
-            responsive: {
-                0: {
-                    items: 1
-                },
-                600: {
-                    items: 2
-                },
-                1000: {
-                    items: 4
-                }
-            }
-        });
-
-        $('.owl-carousel2').owlCarousel({
-            loop: true,
-            margin: 10,
-            nav: true,
-            responsive: {
-                0: {
-                    items: 1
-                },
-                600: {
-                    items: 2
-                },
-                1000: {
-                    items: 3
-                }
-            }
-        });
-
-        $('.owl-carousel').owlCarousel({
-            loop: true,
-            margin: 10,
-            nav: true,
-            responsive: {
-                0: {
-                    items: 1
-                },
-                600: {
-                    items: 3
-                },
-                1000: {
-                    items: 1
-                }
-            }
-        });
-
-        // Menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            document.getElementById('nav').classList.toggle('show');
-        });
+    AOS.init({
+        once: true,
+        disable: 'mobile'
     });
+
+    function initCarousel(selector, itemsDesktop) {
+        if ($(selector).length) {
+            $(selector).owlCarousel({
+                loop: true,
+                margin: 10,
+                nav: true,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 3000,
+                autoplayHoverPause: true,
+                touchDrag: true,
+                mouseDrag: true,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    600: {
+                        items: 2
+                    },
+                    1000: {
+                        items: itemsDesktop
+                    }
+                }
+            });
+        }
+    }
+
+    initCarousel('.owl-carousel5', 4);
+    initCarousel('.owl-carousel2', 3);
+    initCarousel('.owl-carousel', 1);
+
+    // Mobile menu toggle (safe check)
+    const menuToggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('nav');
+
+    if (menuToggle && nav) {
+        menuToggle.addEventListener('click', function () {
+            nav.classList.toggle('show');
+        });
+    }
+});
+
 
     // Typewriter effect (can stay outside as it uses DOMContentLoaded)
     const text = "Choose Perfect\nGifts From Us";

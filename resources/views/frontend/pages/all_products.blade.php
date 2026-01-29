@@ -111,8 +111,8 @@ if(request('type') == 'bestseller') $title = 'Bestseller Wooden Gifts';
                                 $defaultSize = $bestsellersProduct->sizes->where('is_default', 1)->first()
                                 ?? $bestsellersProduct->sizes->first();
                                 @endphp
-                                <h2>₹45</h2>
-                                <h6>₹45</h6>
+                                <h2>₹{{ number_format($defaultSize->final_price, 2) }}</h2>
+                                <h6>₹{{ number_format($defaultSize->price, 2) }}</h6>
 
                             </div>
                         </a>
