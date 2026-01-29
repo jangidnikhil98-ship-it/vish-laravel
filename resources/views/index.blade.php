@@ -121,26 +121,26 @@
             <h2>Our Category <span></span> </h2>
 
         </div>
-        <div class="row text-center justify-content-center g-4">
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+        <div class="row text-center justify-content-center g-4 category-slider">
+            <div class="col-12 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
                 <div class="category-item">
                     <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Birthday" class="img-fluid mb-2" />
                     <p>Birthday</p>
                 </div>
             </div>
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="600">
+            <div class="col-12 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="600">
                 <div class="category-item">
                     <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Miniature Frame" class="img-fluid mb-2" />
                     <p>Miniature Frame</p>
                 </div>
             </div>
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="700">
+            <div class="col-12 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="700">
                 <div class="category-item">
                     <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Wedding & Anniversary" class="img-fluid mb-2" />
                     <p>Wedding & Anniversary</p>
                 </div>
             </div>
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="800">
+            <div class="col-12 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="800">
                 <div class="category-item">
                     <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Mother's Day" class="img-fluid mb-2" />
                     <p>Mother's Day</p>

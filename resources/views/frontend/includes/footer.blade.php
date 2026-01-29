@@ -34,3 +34,105 @@
     </div>
   </div>
 </footer>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Wait for the document to be fully loaded
+    $(document).ready(function() {
+        AOS.init();
+
+        $('.owl-carousel5').owlCarousel({
+            loop: true,
+            margin: 10,
+            nav: true,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 2
+                },
+                1000: {
+                    items: 4
+                }
+            }
+        });
+
+        $('.owl-carousel2').owlCarousel({
+            loop: true,
+            margin: 10,
+            nav: true,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 2
+                },
+                1000: {
+                    items: 3
+                }
+            }
+        });
+
+        $('.owl-carousel').owlCarousel({
+            loop: true,
+            margin: 10,
+            nav: true,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 3
+                },
+                1000: {
+                    items: 1
+                }
+            }
+        });
+
+        // Menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('nav').classList.toggle('show');
+        });
+    });
+
+    // Typewriter effect (can stay outside as it uses DOMContentLoaded)
+    const text = "Choose Perfect\nGifts From Us";
+    const target = document.querySelector(".typewriter-text");
+    let index = 0;
+    let isDeleting = false;
+
+    function typeWriter() {
+        if (!isDeleting) {
+            const char = text.charAt(index);
+            target.innerHTML += char === "\n" ? "<br>" : char;
+            index++;
+
+            if (index <= text.length) {
+                setTimeout(typeWriter, 80);
+            } else {
+                setTimeout(() => {
+                    isDeleting = true;
+                    typeWriter();
+                }, 1500);
+            }
+        } else {
+            const currentText = target.innerText;
+            target.innerHTML = currentText.slice(0, -1).replace("\n", "<br>");
+
+            if (index > 0) {
+                index--;
+                setTimeout(typeWriter, 50);
+            } else {
+                isDeleting = false;
+                setTimeout(typeWriter, 500);
+            }
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', typeWriter);
+</script>
