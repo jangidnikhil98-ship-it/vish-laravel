@@ -84,7 +84,10 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
   </nav>
 
   <div class="search-user">
+    <a href="" class="home_icon"> <i class="fa-regular fa-house"></i> </a>
+    
     <a href=""> <i class="fa-solid fa-magnifying-glass"></i> </a>
+    <a href="" class="plus_icon"> <i class="fa-solid fa-plus"></i> </a>
     <a href="{{ route('frontend.page.dashboard') }}"> <i class="fa-regular fa-user"></i> </a>
     <a class="shopping-bag nav-link position-relative"
       data-bs-toggle="offcanvas"
