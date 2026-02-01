@@ -12,7 +12,7 @@ class HomeController extends Controller
     public function index(Request $request)
     {
         // Get all products with images
-        $allProducts = Products::with('productImage')->where('status','active')
+        $allProducts = Products::with('productImage')->where('status', 'active')
             ->orderBy('created_at', 'desc')->with('sizes')
             ->get();
 
@@ -75,7 +75,7 @@ class HomeController extends Controller
                 ], 400);
             }
 
-            $results = Products::with('productImage')
+            $results = Products::with(['productImage', 'sizes'])
                 ->where(function ($query) use ($searchTerm) {
                     $query->where('product_name', 'like', "%{$searchTerm}%")
                         ->orWhere('description', 'like', "%{$searchTerm}%")
@@ -86,14 +86,26 @@ class HomeController extends Controller
                 ->limit(10)
                 ->get()
                 ->map(function ($product) {
+                    $image = optional($product->productImage->first())->image_url;
+                    $defaultSize = $product->sizes
+                        ->where('is_default', 1)->first()
+                        ?? $product->sizes->first();
+
                     return [
                         'title' => $product->product_name,
-                        'url' => route('frontend.page.productInnerPage', $product->slug), // Assuming you have a route named 'product.detail'
-                        'image' => $product->productImage->first()->image_path ?? null, // Get first image if exists
-                        'price' => $product->price,
-                        'type' => $product->product_type
+                        'url'   => route('frontend.page.productDetails', $product->product_name_slug),
+                        'image' => $image ? asset('storage/' . $image) : asset('img/no-image.png'),
+                        'price' => $defaultSize
+                            ? number_format($defaultSize->final_price, 2)
+                            : null,
+                        'price_withoutdiscount' => $defaultSize
+                            ? number_format($defaultSize->price, 2)
+                            : null,
+                        'type'  => $product->product_type,
+                        'desc'  => \Illuminate\Support\Str::limit(strip_tags($product->description), 60)
                     ];
                 });
+
 
             return response()->json([
                 'success' => true,

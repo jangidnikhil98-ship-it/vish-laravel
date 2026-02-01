@@ -24,6 +24,96 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
 });
 @endphp
 
+<style>
+  /* ================= FULLSCREEN SEARCH ================= */
+
+.fullscreen-search{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:#fff;
+    z-index:99999;
+    display:none;
+    flex-direction:column;
+}
+
+.fullscreen-search.visible{
+    display:flex;
+}
+
+.search-top{
+    display:flex;
+    padding:15px;
+    gap:10px;
+    border-bottom:1px solid #eee;
+}
+
+#search-input{
+    flex:1;
+    padding:14px;
+    font-size:16px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+}
+
+.search-close{
+    background:none;
+    border:none;
+    font-size:30px;
+    cursor:pointer;
+}
+
+#search-results{
+    flex:1;
+    overflow-y:auto;
+    padding:10px;
+}
+
+/* Results */
+.search-result-item{
+    padding:12px;
+    border-bottom:1px solid #f1f1f1;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.search-result-item:hover,
+.search-result-item.selected{
+    background:#f5f5f5;
+}
+
+/* Highlight text */
+.highlight{
+    color:#8B5A2B;
+    font-weight:600;
+}
+
+/* Loader */
+.loader{
+    width:30px;
+    height:30px;
+    border:3px solid #ddd;
+    border-top:3px solid #000;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:30px auto;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg)}
+    100%{transform:rotate(360deg)}
+}
+
+.no-results{
+    text-align:center;
+    padding:20px;
+    color:#999;
+}
+
+</style>
 <section class="main-header-new">
   <div class="container-fluid">
     <div class="row">
@@ -86,8 +176,8 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
   <div class="search-user">
     <a href="" class="home_icon"> <i class="fa-regular fa-house"></i> </a>
     
-    <a href=""> <i class="fa-solid fa-magnifying-glass"></i> </a>
-    <a href="" class="plus_icon"> <i class="fa-solid fa-plus"></i> </a>
+    <a href="javascript:void(0)" class="search-toggle"> <i class="fa-solid fa-magnifying-glass"></i> </a>
+    <a href="{{ route('frontend.page.products', ['type' => 'bestseller']) }}" class="plus_icon"> <i class="fa-solid fa-plus"></i> </a>
     <a href="{{ route('frontend.page.dashboard') }}"> <i class="fa-regular fa-user"></i> </a>
     <a class="shopping-bag nav-link position-relative"
       data-bs-toggle="offcanvas"
@@ -190,6 +280,23 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
     </div>
   </div>
 </section>
+
+<!-- ================= FULL SCREEN SEARCH OVERLAY ================= -->
+<div id="search-container" class="fullscreen-search">
+
+    <div class="search-top">
+        <input type="text" id="search-input" placeholder="Search products..." autocomplete="off">
+        <button class="search-close">&times;</button>
+    </div>
+
+    <div class="search-loading" style="display:none;">
+        <div class="loader"></div>
+    </div>
+
+    <div id="search-results"></div>
+
+</div>
+
 
 
 
@@ -464,3 +571,130 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
     });
   });
 </script>
+
+
+<script>
+$(document).ready(function(){
+
+    const $searchToggle = $(".search-toggle");
+    const $searchContainer = $("#search-container");
+    const $searchInput = $("#search-input");
+    const $searchResults = $("#search-results");
+    const $searchLoading = $(".search-loading");
+    const $searchClose = $(".search-close");
+
+    let searchTimeout;
+    const DEBOUNCE_DELAY = 300;
+
+    /* DEFAULT STATE */
+    $searchContainer.removeClass("visible");
+
+    /* OPEN */
+    $searchToggle.on("click", function(){
+        $searchContainer.addClass("visible");
+        $searchInput.val('');
+        $searchResults.html('');
+        $searchInput.focus();
+    });
+
+    /* CLOSE */
+    $searchClose.on("click", function(){
+        $searchContainer.removeClass("visible");
+    });
+
+    /* ESC CLOSE */
+    $(document).on("keydown", function(e){
+        if(e.key === "Escape"){
+            $searchContainer.removeClass("visible");
+        }
+    });
+
+    /* INPUT */
+    $searchInput.on("keyup", function(){
+
+        clearTimeout(searchTimeout);
+        const text = $(this).val().trim();
+
+        if(text.length < 2){
+            $searchResults.html('');
+            return;
+        }
+
+        searchTimeout = setTimeout(()=>{
+            performSearch(text);
+        }, DEBOUNCE_DELAY);
+
+    });
+
+    function performSearch(searchTerm){
+
+        $searchLoading.show();
+        $searchResults.html('');
+
+        $.ajax({
+            url:"{{ route('frontend.search') }}",
+            method:"POST",
+            data:{
+                _token:"{{ csrf_token() }}",
+                search:searchTerm
+            },
+            success:function(data){
+
+                if(data.success && data.results.length){
+
+                    data.results.forEach((item)=>{
+                        $searchResults.append(`
+                            
+
+
+
+                            <div class="row text-center justify-content-center g-4">
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+                <div class="category-item-annivesary">
+                    <a href="${item.url}">
+                        <div class="birthday-item">
+                            <img src="${item.image}" alt="${item.title}">
+                        </div>
+                    </a>
+                    <div class="artificial-engvraed">
+                        <a href="${item.url}">
+                            <p>${item.title}</p>
+                            <div class="product-price">
+                                <h2>₹${item.price || item.price || ''}</h2>
+                                <h6>₹${item.price_withoutdiscount ? item.price_withoutdiscount : ''}</h6>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+                        `);
+                    });
+
+                }else{
+                    $searchResults.html('<div class="no-results">No products found</div>');
+                }
+            },
+            complete:function(){
+                $searchLoading.hide();
+            }
+        });
+    }
+
+    function highlightText(text, term){
+        const reg = new RegExp(`(${term})`, 'gi');
+        return text.replace(reg, '<span class="highlight">$1</span>');
+    }
+
+    /* CLICK RESULT */
+    $searchResults.on("click",".search-card",function(){
+        window.location.href = $(this).data("url");
+    });
+
+});
+</script>
+
