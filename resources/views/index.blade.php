@@ -176,7 +176,7 @@
 </section>
 
 
-<section class="category-section py-5">
+<section class="category-section Bestsaller_section py-5">
     <div class="container">
         <div class="our-catgery-heading alltimebest">
             <h2>All Time Bestsellers <span></span> </h2>
