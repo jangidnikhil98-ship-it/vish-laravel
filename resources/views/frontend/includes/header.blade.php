@@ -293,7 +293,9 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
         <div class="loader"></div>
     </div>
 
-    <div id="search-results"></div>
+    <div id="search-results" class="row text-center justify-content-center g-4">
+    </div>
+    
 
 </div>
 
@@ -648,7 +650,7 @@ $(document).ready(function(){
 
 
 
-                            <div class="row text-center justify-content-center g-4">
+                            
             <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
                 <div class="category-item-annivesary">
                     <a href="${item.url}">
@@ -668,7 +670,6 @@ $(document).ready(function(){
                     </div>
                 </div>
             </div>
-        </div>
 
 
 
