@@ -14,7 +14,7 @@
                     <span>Choose the Perfect Personalized Wooden Gifts</span>
                     <h5>Create lasting memories with custom <br> wooden engraved gifts</h5>
                     <p>Shop beautifully handcrafted personalized wooden photo frames, plaques, and unique gifts <br> for birthdays, weddings, anniversaries, and special occasions.</p>
-                    <button>Shop Now</button>
+                    <button onclick="redirectToprodct()">Shop Now</button>
                 </div>
             </div>
             <div class="carousel-item">
@@ -23,7 +23,7 @@
                     <span>Choose the Perfect Personalized Wooden Gifts</span>
                     <h5>Create lasting memories with custom <br> wooden engraved gifts</h5>
                     <p>Shop beautifully handcrafted personalized wooden photo frames, plaques, and unique gifts <br> for birthdays, weddings, anniversaries, and special occasions.</p>
-                    <button>Shop Now</button>
+                    <button onclick="redirectToprodct()">Shop Now</button>
                 </div>
             </div>
             <div class="carousel-item">
@@ -32,7 +32,7 @@
                     <span>Choose the Perfect Personalized Wooden Gifts</span>
                     <h5>Create lasting memories with custom <br> wooden engraved gifts</h5>
                     <p>Shop beautifully handcrafted personalized wooden photo frames, plaques, and unique gifts <br> for birthdays, weddings, anniversaries, and special occasions.</p>
-                    <button>Shop Now</button>
+                    <button onclick="redirectToprodct()">Shop Now</button>
                 </div>
             </div>
         </div>
@@ -510,5 +510,8 @@ $(document).ready(function () {
     }
 
     window.addEventListener('DOMContentLoaded', typeWriter);
+    function redirectToprodct() {
+        window.location.href = "{{ route('frontend.page.productDetails', 'customizable-engraved-on-wood-photo-frame-round-shape') }}";
+    }
 </script>
 @endsection
