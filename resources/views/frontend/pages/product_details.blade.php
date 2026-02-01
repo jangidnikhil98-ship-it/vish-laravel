@@ -244,63 +244,48 @@
 </section>
 
 <section class="product-section container">
-    <div class="row g-4">
+    <div class="row text-center justify-content-center g-4">
         <h3 class="mb-4 similerpro">You may also like</h3>
 
-        @forelse($relatedProducts as $product)
-        @php
-        $images = $product->productImage;
-        $mainImage = $images->first();
-        $hoverImage = $images->count() > 1 ? $images->get(1) : null;
 
-        $discountedPrice = $product->discount > 0
-        ? $product->price - ($product->price * $product->discount / 100)
-        : $product->price;
-        @endphp
+            @if($relatedProducts->isNotEmpty())
+            @foreach ($relatedProducts as $bestsellersProduct)
 
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3" data-aos="fade-up">
-            <div class="product-card">
-                <a href="{{ route('frontend.page.productDetails', $product->product_name_slug) }}">
-                    <div class="product-image">
-                        @if($product->discount > 0)
-                        <span class="sale-badge">Sale</span>
-                        @endif
+            @php
+            $images = $bestsellersProduct->productImage ?? collect();
+            $mainImage = $images->first();
+            $hoverImage = $images->skip(1)->first();
+            @endphp
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+                <div class="category-item-annivesary">
+                    <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
+                        <div class="birthday-item">
+                            <img src="{{ $mainImage
+                        ? asset('storage/'.$mainImage->image_url)
+                        : asset('img/no-image.png') }}"
+                                class="default-img"
+                                alt="{{ $bestsellersProduct->product_name }}">
+                        </div>
+                    </a>
+                    <div class="artificial-engvraed">
+                        <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
+                            <p>{{ $bestsellersProduct->product_name }}</p>
+                            <div class="product-price">
+                                @php
+                                $defaultSize = $bestsellersProduct->sizes->where('is_default', 1)->first()
+                                ?? $bestsellersProduct->sizes->first();
+                                @endphp
+                                <h2>₹{{ number_format($defaultSize->final_price, 2) }}</h2>
+                                <h6>₹{{ number_format($defaultSize->price, 2) }}</h6>
 
-                        <img src="{{ $mainImage
-                            ? asset('storage/'.$mainImage->image_url)
-                            : asset('img/no-image.png') }}"
-                            class="default-img"
-                            alt="{{ $product->product_name }}">
-
-                        @if($hoverImage)
-                        <img src="{{ asset('storage/'.$hoverImage->image_url) }}"
-                            class="hover-img"
-                            alt="{{ $product->product_name }} Hover">
-                        @endif
+                            </div>
+                        </a>
                     </div>
-                </a>
-
-                <a href="{{ route('frontend.page.productDetails', $product->product_name_slug) }}">
-                    <h4>{{ $product->product_name }}</h4>
-
-                    <p class="price">
-                        <span class="discounted">
-                            Rs. {{ number_format($discountedPrice, 2) }}
-                        </span>
-
-                        @if($product->discount > 0)
-                        <span class="original">
-                            Rs. {{ number_format($product->price, 2) }}
-                        </span>
-                        @endif
-                    </p>
-                </a>
+                </div>
             </div>
+            @endforeach
+            @endif
         </div>
-        @empty
-        <p>No related products found.</p>
-        @endforelse
-    </div>
 </section>
 
 
