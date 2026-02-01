@@ -49,16 +49,16 @@
                     </div>
                     <div class="product-detailsimages">
                         @foreach($productDtails->productImage as $key => $img)
-                        @if($key > 0)
-                        <div class="product-detailsimages-list"
+                        <div class="product-detailsimages-list {{ $key == 0 ? 'active' : '' }}"
                             data-image="{{ asset('storage/'.$img->image_url) }}">
+
                             <img src="{{ asset('storage/'.$img->image_url) }}"
                                 class="default-img"
                                 alt="{{ $productDtails->product_name }}">
                         </div>
-                        @endif
                         @endforeach
                     </div>
+
 
 
                 </div>
