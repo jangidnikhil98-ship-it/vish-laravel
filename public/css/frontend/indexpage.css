@@ -2543,4 +2543,36 @@ section.category-section .row .col-12.col-sm-4.col-md-3.col-lg-3 {
     
   }
 
+  .whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 70px;
+    right: 30px;
+    background-color: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    color: #fff;
+    background-color: #1ebe5d;
+}
+.whatsapp-float i {
+    font-family: "Font Awesome 6 Brands" !important;
+    font-size: 32px;
+    color: #fff !important;
+}
+
+.artificial-engvraed a {
+    text-decoration: none;
+}
 
