@@ -107,8 +107,15 @@ class PaymentController extends Controller
             return response()->json(['success' => false]);
         }
 
+        $amountInPaise = 0;
 
-        $subtotal = $basketItems->sum(fn($i) => ($i->price ?? 0) * $i->quantity);
+        foreach ($basketItems as $item) {
+
+            $price = (float) $item->price; // force numeric
+            
+            $amountInPaise += (int) ($price * 100) * $item->quantity;
+        }
+
 
         DB::beginTransaction();
 
@@ -120,7 +127,7 @@ class PaymentController extends Controller
                 'user_id' => Auth::id(),
                 'order_number' => 'ORD-' . strtoupper(uniqid()),
                 'status' => 'pending',
-                'grand_total' => $subtotal,
+                'grand_total' => $amountInPaise,
                 'payment_status' => 'pending',
             ]);
 
@@ -147,7 +154,7 @@ class PaymentController extends Controller
 
             $razorpayOrder = $api->order->create([
                 'receipt'  => $order->order_number,
-                'amount'   => $subtotal * 100, // paise
+               'amount' => $amountInPaise,
                 'currency' => 'INR',
             ]);
 
@@ -164,7 +171,7 @@ class PaymentController extends Controller
             return response()->json([
                 'success' => true,
                 'order_id' => $razorpayOrder['id'],
-                'amount' => $subtotal * 100,
+                'amount' => $amountInPaise,
             ]);
         } catch (\Exception $e) {
             DB::rollBack();

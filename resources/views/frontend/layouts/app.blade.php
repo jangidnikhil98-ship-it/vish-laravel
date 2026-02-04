@@ -61,6 +61,7 @@
     <!-- End Google Tag Manager (noscript) -->
     @include('frontend.includes.header')
     @yield('content')
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     @yield('myjsfile')
     @include('frontend.includes.footer')
     <script>
