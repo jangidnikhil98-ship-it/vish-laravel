@@ -15,11 +15,4 @@ return [
         'Latest Products' => 'Latest Products',
     ],
 
-    // config/services.php
-    'razorpay' => [
-        'key' => env('RAZORPAY_KEY'),
-        'secret' => env('RAZORPAY_SECRET'),
-    ],
-
-
 ];

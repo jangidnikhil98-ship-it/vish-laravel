@@ -73,19 +73,6 @@
             }
         }
     </script>
-    <!-- WhatsApp Floating Button -->
-<a href="https://wa.me/918824942813?text=Hello%20there!"
-   target="_blank"
-   class="whatsapp-float"
-   aria-label="Chat on WhatsApp">
-    <i class="fa-brands fa-whatsapp"></i>
-</a>
-<!-- Bootstrap CSS -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<!-- Bootstrap JS (Required for slider) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 
 </html>

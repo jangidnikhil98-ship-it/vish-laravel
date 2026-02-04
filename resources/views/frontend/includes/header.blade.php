@@ -174,7 +174,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
   </nav>
 
   <div class="search-user">
-    <a href="{{ route('frontend.index') }}" class="home_icon"> <i class="fa-regular fa-house"></i> </a>
+    <a href="" class="home_icon"> <i class="fa-regular fa-house"></i> </a>
     
     <a href="javascript:void(0)" class="search-toggle"> <i class="fa-solid fa-magnifying-glass"></i> </a>
     <a href="{{ route('frontend.page.products', ['type' => 'bestseller']) }}" class="plus_icon"> <i class="fa-solid fa-plus"></i> </a>
@@ -436,6 +436,15 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
         success: function(data) {
           if (data.success && data.results && data.results.length) {
             currentResults = data.results;
+
+            // Display results
+            data.results.forEach((result, index) => {
+              $searchResults.append(
+                `<div class="search-result-item" data-index="${index}" data-url="${result.url}">
+                                ${highlightMatches(result.title, searchTerm)}
+                            </div>`
+              );
+            });
           } else {
             $searchResults.append(
               '<div class="no-results">No results found</div>'
