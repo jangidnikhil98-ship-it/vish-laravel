@@ -1,7 +1,8 @@
 @extends('frontend.layouts.app')
 @section('content')
 <section class="hero-banner">
-    <div id="carouselExampleCaptions" class="carousel slide">
+        <div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+
         <div class="carousel-indicators">
             <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
             <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
@@ -46,31 +47,6 @@
         </button>
     </div>
 </section>
-<a href="https://wa.me/918824942813?text=Hello%20there!"
-    target="_blank"
-    style="
-     position: fixed;
-     width: 60px;
-     height: 60px;
-     bottom: 40px;
-     right: 40px;
-     background-color: #25D366;
-     color: white;
-     border-radius: 50%;
-     text-align: center;
-     font-size: 30px;
-     box-shadow: 2px 2px 3px #999;
-     z-index: 1000;
-     display: flex;
-     align-items: center;
-     justify-content: center;
-     text-decoration: none;
-   ">
-    <i class="fab fa-whatsapp"></i>
-
-
-</a>
-
 
 <div class="shipping-system">
     <section class="shipping-categry">
