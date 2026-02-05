@@ -2747,7 +2747,6 @@ a.gobasket{
  }
 
  .prtyuj {
-    display: flex;
     align-items: self-start;
     flex-direction: column;
     width: 100%;
@@ -3922,4 +3921,65 @@ section.hero-banner .carousel-inner .carousel-caption button {
 
     .artificial-engvraed a {
     text-decoration: none;
+}
+
+@-webkit-keyframes spin {
+ 0% {
+ -webkit-transform: rotate(0deg);
+ -ms-transform: rotate(0deg);
+ transform: rotate(0deg)
+ }
+
+ 100% {
+ -webkit-transform: rotate(360deg);
+ -ms-transform: rotate(360deg);
+ transform: rotate(360deg)
+ }
+}
+
+@keyframes spin {
+ 0% {
+ -webkit-transform: rotate(0deg);
+ -ms-transform: rotate(0deg);
+ transform: rotate(0deg)
+ }
+
+ 100% {
+ -webkit-transform: rotate(360deg);
+  -ms-transform: rotate(360deg);
+    transform: rotate(360deg)
+  }
+}
+
+#loader-wrapper .loader-section {
+ position: fixed;
+ top: 0;
+ width: 51%;
+ height: 100%;
+ background: #222222;
+ z-index: 1000
+}
+
+#loader-wrapper .loader-section.section-left {
+ left: 0
+}
+
+#loader-wrapper .loader-section.section-right {
+ right: 0
+}
+
+.loaded #loader-wrapper .loader-section.section-left {
+ -webkit-transform: translateX(-100%);
+ -ms-transform: translateX(-100%);
+ transform: translateX(-100%)
+}
+
+.loaded #loader-wrapper .loader-section.section-right {
+ -webkit-transform: translateX(100%);
+ -ms-transform: translateX(100%);
+ transform: translateX(100%)
+}
+
+.loaded {
+ visibility: hidden
 }

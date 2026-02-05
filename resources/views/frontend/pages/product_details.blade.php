@@ -228,14 +228,33 @@
                         </div>
 
                         <div class="prtyuj">
+
                             <div class="practice-plus-minus">
                                 <button type="button" class="minus">-</button>
                                 <input type="number" id="mtr_quantity" value="1" min="1" class="valid"
                                     aria-invalid="false">
                                 <button type="button" class="plus">+</button>
                             </div>
-                            <button class="add-to-cart donate-btn" id="add-to-basket">Add to Cart</button>
+
+                            <!-- Buttons Row -->
+                            <div class="row mt-3">
+
+                                <!-- Add to Cart -->
+                                <div class="col-12 col-md-6 mb-2 mb-md-0">
+                                    <button class="add-to-cart donate-btn w-100" id="add-to-basket">
+                                        Add to Cart
+                                    </button>
+                                </div>
+
+                                <!-- Buy Now -->
+                                <div class="col-12 col-md-6">
+                                    <button class="buy-now-btn donate-btn w-100" id="buy-now">
+                                        Buy Now
+                                    </button>
+                                </div>
+                            </div>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -248,19 +267,19 @@
         <h3 class="mb-4 similerpro">You may also like</h3>
 
 
-            @if($relatedProducts->isNotEmpty())
-            @foreach ($relatedProducts as $bestsellersProduct)
+        @if($relatedProducts->isNotEmpty())
+        @foreach ($relatedProducts as $bestsellersProduct)
 
-            @php
-            $images = $bestsellersProduct->productImage ?? collect();
-            $mainImage = $images->first();
-            $hoverImage = $images->skip(1)->first();
-            @endphp
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
-                <div class="category-item-annivesary">
-                    <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
-                        <div class="birthday-item">
-                            <img src="{{ $mainImage
+        @php
+        $images = $bestsellersProduct->productImage ?? collect();
+        $mainImage = $images->first();
+        $hoverImage = $images->skip(1)->first();
+        @endphp
+        <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+            <div class="category-item-annivesary">
+                <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
+                    <div class="birthday-item">
+                        <img src="{{ $mainImage
                         ? asset('storage/'.$mainImage->image_url)
                         : asset('img/no-image.png') }}"
                                 class="default-img"
@@ -278,14 +297,14 @@
                                 <h2>₹{{ number_format($defaultSize->final_price, 2) }}</h2>
                                 <h6>₹{{ number_format($defaultSize->price, 2) }}</h6>
 
-                            </div>
-                        </a>
-                    </div>
+                        </div>
+                    </a>
                 </div>
             </div>
-            @endforeach
-            @endif
         </div>
+        @endforeach
+        @endif
+    </div>
 </section>
 
 
@@ -326,11 +345,89 @@
     </div>
 </section>
 
-
+    <div class="loaded loderClass">
+        <div id="loader-wrapper" style="visibility: visible;">
+            <div id="loader"></div>
+            <div class="loader-section section-left"></div>
+            <div class="loader-section section-right"></div>
+        </div>
+    </div>
 
 
 <script>
     $(document).ready(function() {
+
+
+        function validateAndPrepareForm() {
+
+            // Clear previous errors
+            $('.invalid-feedback').text('');
+            $('.form-control').removeClass('is-invalid');
+
+            let isValid = true;
+            const variation = $('#selected_variation').val();
+
+            const frontImage = $('#front_image')[0].files[0];
+            const backImage = $('#back_image')[0]?.files[0];
+            const frontMessage = $('#front_message').val().trim();
+            const backMessage = $('#back_message').val().trim();
+
+            // FRONT IMAGE
+            if (!frontImage) {
+                $('#front_image_error').text('Please upload the photo you want to customize.');
+                isValid = false;
+            }
+
+            // FRONT MESSAGE
+            if (!frontMessage) {
+                $('#front_message').addClass('is-invalid');
+                $('#front_message_error').text('Please enter the message you want to write on the frame.');
+                isValid = false;
+            }
+
+            // BOTH SIDES VALIDATION
+            if (variation === 'both_sides') {
+
+                if (!backImage) {
+                    $('#back_image_error').text('Please upload the back side photo.');
+                    isValid = false;
+                }
+
+                if (!backMessage) {
+                    $('#back_message').addClass('is-invalid');
+                    $('#back_message_error').text('Please enter the back side message.');
+                    isValid = false;
+                }
+            }
+
+            if (!isValid) {
+                return false;
+            }
+
+            // Prepare FormData
+            const formData = new FormData();
+
+            formData.append('product_id', $('#product_id').val());
+            formData.append('product_type', $('#product_type').val());
+            formData.append('size', $('#selected_size').val());
+            formData.append('variation', variation);
+            formData.append('gift_wrapping', $('#gift_wrapping').val());
+            formData.append('front_message', frontMessage);
+            formData.append('back_message', backMessage);
+            formData.append('quantity', $('#mtr_quantity').val());
+            formData.append('price', $('#discounted_price').val());
+            formData.append('front_image', frontImage);
+
+            if (variation === 'both_sides') {
+                formData.append('back_image', backImage);
+            }
+
+            formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
+
+            return formData;
+        }
+
+
         $('#front_message').on('input', function() {
             if ($(this).val().trim() !== '') {
                 $(this).removeClass('is-invalid');
@@ -480,72 +577,13 @@
         });
 
         // Add to cart functionality
+
         $('#add-to-basket').click(function(e) {
             e.preventDefault();
 
-            // Clear previous errors
-            $('.invalid-feedback').text('');
-            $('.form-control').removeClass('is-invalid');
+            const formData = validateAndPrepareForm();
 
-            let isValid = true;
-            const variation = $('#selected_variation').val();
-
-            const frontImage = $('#front_image')[0].files[0];
-            const backImage = $('#back_image')[0]?.files[0];
-            const frontMessage = $('#front_message').val().trim();
-            const backMessage = $('#back_message').val().trim();
-
-            // FRONT IMAGE
-            if (!frontImage) {
-                $('#front_image_error').text('Please upload the photo you want to customize.');
-                isValid = false;
-            }
-
-            // FRONT MESSAGE
-            if (!frontMessage) {
-                $('#front_message').addClass('is-invalid');
-                $('#front_message_error').text('Please enter the message you want to write on the frame.');
-                isValid = false;
-            }
-
-            // BOTH SIDES VALIDATION
-            if (variation === 'both_sides') {
-
-                if (!backImage) {
-                    $('#back_image_error').text('Please upload the back side photo.');
-                    isValid = false;
-                }
-
-                if (!backMessage) {
-                    $('#back_message').addClass('is-invalid');
-                    $('#back_message_error').text('Please enter the back side message.');
-                    isValid = false;
-                }
-            }
-
-            // STOP IF INVALID
-            if (!isValid) {
-                return;
-            }
-
-            // ✅ PROCEED WITH AJAX
-            const formData = new FormData();
-            formData.append('product_id', $('#product_id').val());
-            formData.append('product_type', $('#product_type').val());
-            formData.append('size', $('#selected_size').val());
-            formData.append('variation', variation);
-            formData.append('gift_wrapping', $('#gift_wrapping').val());
-            formData.append('front_message', frontMessage);
-            formData.append('back_message', backMessage);
-            formData.append('quantity', $('#mtr_quantity').val());
-            formData.append('price', $('#discounted_price').val());
-            formData.append('front_image', frontImage);
-
-            if (variation === 'both_sides') {
-                formData.append('back_image', backImage);
-            }
-
-            formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
+            if (!formData) return;
 
             $.ajax({
                 url: "{{ route('frontend.basket.basketDataSave') }}",
@@ -553,36 +591,85 @@
                 data: formData,
                 processData: false,
                 contentType: false,
+
                 success: function(response) {
+
                     if (response.success) {
                         toastr.success(response.message);
                         location.reload();
                     } else {
                         toastr.error(response.message);
                     }
+
                 },
+
                 error: function() {
                     toastr.error('Something went wrong.');
                 }
             });
         });
 
+        $('#buy-now').click(function(e) {
+            e.preventDefault();
 
-        $(document).on('click', '.product-detailsimages-list', function() {
-            const newImage = $(this).data('image');
+            const formData = validateAndPrepareForm();
 
-            if (!newImage) return;
+            if (!formData) return;
 
-            $('#mainProductImage').fadeOut(100, function() {
-                $(this).attr('src', newImage).fadeIn(100);
+            // ✅ Add buy_now flag
+            formData.append('buy_now', 1);
+
+            $.ajax({
+                url: "{{ route('frontend.basket.basketDataSave') }}",
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                beforeSend: function () {
+                $(".loderClass").show();
+                isRequestInProgress = true;
+                },
+                complete: function () {
+                $(".loderClass").hide();
+                isRequestInProgress = false;
+                },
+                success: function(response) {
+
+                    if (response.success) {
+
+                        // ✅ Redirect to checkout
+                        window.location.href = response.redirect_url;
+
+                    } else {
+                        toastr.error(response.message);
+                    }
+
+                },
+
+                error: function() {
+                    toastr.error('Something went wrong.');
+                }
             });
+        });
+    });
 
-            $('.product-detailsimages-list').removeClass('active');
-            $(this).addClass('active');
+
+
+
+    $(document).on('click', '.product-detailsimages-list', function() {
+        const newImage = $(this).data('image');
+
+        if (!newImage) return;
+
+        $('#mainProductImage').fadeOut(100, function() {
+            $(this).attr('src', newImage).fadeIn(100);
         });
 
-
+        $('.product-detailsimages-list').removeClass('active');
+        $(this).addClass('active');
     });
+
+
 
     $(document).on('click', '.size-btn', function() {
 

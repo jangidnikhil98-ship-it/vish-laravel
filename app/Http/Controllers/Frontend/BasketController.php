@@ -24,7 +24,7 @@ class BasketController extends Controller
             'variation' => 'required|in:one_side,both_sides',
             'front_message' => 'required|string|max:255',
             'back_message' => 'nullable|string|max:255',
-            'front_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'front_image' => 'required|image|mimes:jpeg,png,jpg,gif',
             'back_image' => 'nullable|required_if:variation,both_sides|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
@@ -75,11 +75,18 @@ class BasketController extends Controller
             }
 
             $basketItem->save();
+            $redirectUrl = null;
+
+            if ($request->has('buy_now') && $request->buy_now == 1) {
+                $redirectUrl = route('frontend.page.productCheckout');
+            }
 
             return response()->json([
                 'success' => true,
                 'message' => 'Product added to basket successfully',
+                'redirect_url' => $redirectUrl
             ]);
+
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
