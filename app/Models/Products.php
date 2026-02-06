@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Cache;
 
 class Products extends Model
 {
@@ -29,6 +30,14 @@ class Products extends Model
     protected $hidden = [];
     protected $casts = [];
 
+
+    protected static function booted()
+    {
+        static::saved(fn() => Cache::forget('homepage_html'));
+        static::deleted(fn() => Cache::forget('homepage_html'));
+    }
+
+
     public function productImage()
     {
         return $this->hasMany(ProductImages::class, 'product_id', 'id');
@@ -38,10 +47,14 @@ class Products extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
     public function mainImage()
     {
-        return $this->hasOne(ProductImages::class, 'product_id')->where('image_type', 1);
+        return $this->hasOne(ProductImages::class, 'product_id', 'id')
+            ->select('id', 'product_id', 'image_url')
+            ->where('image_type', 1);
     }
+
 
     public function productRatting()
     {
@@ -50,5 +63,12 @@ class Products extends Model
     public function sizes()
     {
         return $this->hasMany(ProductSize::class, 'product_id');
+    }
+
+    public function defaultSize()
+    {
+        return $this->hasOne(ProductSize::class, 'product_id', 'id')
+            ->select('id', 'product_id', 'price', 'final_price')
+            ->where('is_default', 1);
     }
 }

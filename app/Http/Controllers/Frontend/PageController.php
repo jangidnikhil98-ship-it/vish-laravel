@@ -8,6 +8,7 @@ use App\Models\Blogs;
 use App\Models\Products;
 use App\Models\Enquiry;
 use App\Models\Ratting;
+use Illuminate\Support\Facades\Cache;
 
 class PageController extends Controller
 {
@@ -60,70 +61,123 @@ class PageController extends Controller
     }
     public function productDetails(Request $request, $slug)
     {
-        $productDtails = Products::with(['productImage', 'sizes', 'productRatting'])
-            ->where('product_name_slug', $slug)
-            ->firstOrFail();
+        $cacheKey = "product_page_" . $slug;
 
-        // 🔹 Fetch 4 random products (exclude current)
-        $relatedProducts = Products::with('productImage')
-            ->where('id', '!=', $productDtails->id)
-            ->where('status', 'active')
-            ->inRandomOrder()
-            ->limit(4)
-            ->get();
+        $data = Cache::rememberForever($cacheKey, function () use ($slug) {
 
-        if ($productDtails->productRatting->count() > 0) {
+            /*
+        |--------------------------------------------------------------------------
+        | GET PRODUCT (Indexed Lookup)
+        |--------------------------------------------------------------------------
+        */
 
-            $reviews = $productDtails->productRatting;
-            $reviewCount = $reviews->count();
-            $avgRating = round($reviews->avg('rating'), 1);
-        } else {
+            $product = Products::select(
+                'id',
+                'product_name',
+                'product_name_slug',
+                'description',
+                'product_type'
+            )
+                ->with([
+                    'productImage:id,product_id,image_url',
+                    'defaultSize:id,product_id,price,final_price,discount',
+                    'sizes:id,product_id,label,price,discount,is_default',
+                    'productRatting:id,product_id,first_name,last_name,rating,comment'
+                ])
+                ->where('product_name_slug', $slug) // MUST BE INDEXED
+                ->where('status', 'active')
+                ->firstOrFail();
 
-            // ✅ Fallback: random global reviews
-            $reviews = Ratting::whereNull('product_id')
-                ->inRandomOrder()
-                ->limit(rand(6, 7))
+
+            /*
+        |--------------------------------------------------------------------------
+        | MAX ID (CACHED FOREVER)
+        |--------------------------------------------------------------------------
+        */
+
+            $maxId = Cache::rememberForever('products_max_id', function () {
+                return Products::max('id');
+            });
+
+            $rand = rand(1, $maxId);
+
+
+            /*
+        |--------------------------------------------------------------------------
+        | ULTRA FAST RELATED PRODUCTS
+        | Avoid inRandomOrder() -> table scan
+        |--------------------------------------------------------------------------
+        */
+
+            $relatedProducts = Products::select(
+                'id',
+                'product_name',
+                'product_name_slug'
+            )
+                ->with(['mainImage:id,product_id,image_url', 'defaultSize:id,product_id,final_price,price'])
+                ->where('status', 'active')
+                ->where('id', '!=', $product->id)
+                ->where('id', '>=', $rand)
+                ->limit(4)
                 ->get();
 
-            $reviewCount = $reviews->count();
-            $avgRating = round($reviews->avg('rating'), 1);
-        }
+
+            // ✅ Guarantee 4 products (VERY IMPORTANT)
+            if ($relatedProducts->count() < 4) {
+
+                $remaining = 4 - $relatedProducts->count();
+
+                $extra = Products::select(
+                    'id',
+                    'product_name',
+                    'product_name_slug'
+                )
+                    ->with(['mainImage:id,product_id,image_url', 'defaultSize:id,product_id,final_price,price'])
+                    ->where('status', 'active')
+                    ->where('id', '!=', $product->id)
+                    ->where('id', '<', $rand)
+                    ->limit($remaining)
+                    ->get();
+
+                $relatedProducts = $relatedProducts->merge($extra);
+            }
 
 
-        return view('frontend.pages.product_details', compact(
-            'productDtails',
-            'relatedProducts',
-            'reviews',
-            'avgRating',
-            'reviewCount'
-        ));
-    }
+            /*
+        |--------------------------------------------------------------------------
+        | REVIEWS (ZERO EXTRA QUERY)
+        |--------------------------------------------------------------------------
+        */
 
-    public function products(Request $request)
-    {
-        $query = Products::with('productImage', 'sizes')->with('sizes')
-            ->where('status', 'active');
+            $reviews = $product->productRatting;
 
-        // Category filter
-        // if ($request->filled('category')) {
-        //     $query->where('product_type', $request->category);
-        // }
+            if ($reviews->isEmpty()) {
 
-        // // Bestseller filter
-        // if ($request->filled('type') && $request->type === 'bestseller') {
-        //     $query->where('product_type', 1);
-        // }
+                $reviews = Cache::rememberForever('global_reviews', function () {
 
-        // // Shape filter
-        // if ($request->filled('shape')) {
-        //     $query->where('shape', $request->shape);
-        // }
+                    return Ratting::select(
+                        'first_name',
+                        'last_name',
+                        'rating',
+                        'comment'
+                    )
+                        ->whereNull('product_id')
+                        ->limit(6)
+                        ->get();
+                });
+            }
 
-        $allProducts = $query->orderBy('created_at', 'desc')
-            ->paginate(16)
-            ->withQueryString(); // 🔥 keep filters on pagination
 
-        return view('frontend.pages.all_products', compact('allProducts'));
+            return [
+                'productDtails'   => $product,
+                'relatedProducts' => $relatedProducts,
+                'reviews'         => $reviews,
+                'reviewCount'     => $reviews->count(),
+                'avgRating'       => round($reviews->avg('rating'), 1)
+            ];
+        });
+
+        return view('frontend.pages.product_details', $data);
     }
 
 

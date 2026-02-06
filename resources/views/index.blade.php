@@ -9,7 +9,7 @@
         </div>
         <div class="carousel-inner">
             <div class="carousel-item active">
-                <img src="{{ asset('img/frontend/banner.png')}}" class="d-block w-100" alt="...">
+                <img src="{{ asset('img/frontend/banner.webp')}}" class="d-block w-100" alt="Personalized Wooden Gifts" fetchpriority="high">
                 <div class="carousel-caption ">
                     <span>Choose the Perfect Personalized Wooden Gifts</span>
                     <h5>Create lasting memories with custom <br> wooden engraved gifts</h5>
@@ -18,7 +18,7 @@
                 </div>
             </div>
             <div class="carousel-item">
-                <img src="{{ asset('img/frontend/banner.png')}}" class="d-block w-100" alt="...">
+                <img src="{{ asset('img/frontend/banner.webp')}}" class="d-block w-100" alt="Personalized Wooden Gifts">
                 <div class="carousel-caption ">
                     <span>Choose the Perfect Personalized Wooden Gifts</span>
                     <h5>Create lasting memories with custom <br> wooden engraved gifts</h5>
@@ -27,7 +27,7 @@
                 </div>
             </div>
             <div class="carousel-item">
-                <img src="{{ asset('img/frontend/banner.png')}}" class="d-block w-100" alt="...">
+                <img src="{{ asset('img/frontend/banner.webp')}}" class="d-block w-100" alt="Personalized Wooden Gifts">
                 <div class="carousel-caption ">
                     <span>Choose the Perfect Personalized Wooden Gifts</span>
                     <h5>Create lasting memories with custom <br> wooden engraved gifts</h5>
@@ -131,7 +131,7 @@
         <div class="row">
             <div class="col-md-6" data-aos="fade-up" data-aos-duration="600">
                 <div class="there-many">
-                    <img src="{{ asset('img/frontend/about.png')}}" class="img-fluid" alt="many">
+                    <img src="{{ asset('img/frontend/about.webp')}}" class="img-fluid" alt="many">
                 </div>
             </div>
             <div class="col-md-6" data-aos="fade-up" data-aos-duration="500">
@@ -154,54 +154,72 @@
 <section class="category-section Bestsaller_section py-5">
     <div class="container">
         <div class="our-catgery-heading alltimebest">
-            <h2>All Time Bestsellers <span></span> </h2>
+            <h2>All Time Bestsellers <span></span></h2>
+
             <a href="{{ route('frontend.page.products', ['type' => 'bestseller']) }}"
-                class="view-all-btn">
+               class="view-all-btn">
                 View All Bestsellers
             </a>
-
         </div>
-        <div class="row text-center justify-content-center g-4">
-            @if($bestsellers->isNotEmpty())
-            @foreach ($bestsellers as $bestsellersProduct)
 
-            @php
-            $images = $bestsellersProduct->productImage ?? collect();
-            $mainImage = $images->first();
-            $hoverImage = $images->skip(1)->first();
-            @endphp
-            <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
+        <div class="row text-center justify-content-center g-4">
+
+            @forelse ($bestsellers as $product)
+
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3">
                 <div class="category-item-annivesary">
-                    <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
+
+                    <a href="{{ route('frontend.page.productDetails', $product->product_name_slug) }}">
                         <div class="birthday-item">
-                            <img src="{{ $mainImage
-                        ? asset('storage/'.$mainImage->image_url)
-                        : asset('img/no-image.png') }}"
+
+                            <img
+                                loading="lazy"
+                                src="{{ $product->mainImage 
+                                        ? asset('storage/'.$product->mainImage->image_url) 
+                                        : asset('img/no-image.png') }}"
                                 class="default-img"
-                                alt="{{ $bestsellersProduct->product_name }}">
+                                alt="{{ $product->product_name }}"
+                                width="300"
+                                height="300"
+                            >
+
                         </div>
                     </a>
+
                     <div class="artificial-engvraed">
-                        <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
-                            <p>{{ $bestsellersProduct->product_name }}</p>
+                        <a href="{{ route('frontend.page.productDetails', $product->product_name_slug) }}">
+                            
+                            <p>{{ $product->product_name }}</p>
+
                             <div class="product-price">
-                                @php
-                                $defaultSize = $bestsellersProduct->sizes->where('is_default', 1)->first()
-                                ?? $bestsellersProduct->sizes->first();
-                                @endphp
-                                <h2>₹{{ number_format($defaultSize->final_price, 2) }}</h2>
-                                <h6>₹{{ number_format($defaultSize->price, 2) }}</h6>
+
+                                <h2>
+                                    ₹{{ number_format($product->defaultSize?->final_price ?? 0, 2) }}
+                                </h2>
+
+                                @if(optional($product->defaultSize)->price)
+                                    <h6>
+                                        ₹{{ number_format($product->defaultSize->price, 2) }}
+                                    </h6>
+                                @endif
 
                             </div>
                         </a>
                     </div>
+
                 </div>
             </div>
-            @endforeach
-            @endif
+
+            @empty
+
+                <p>No products found.</p>
+
+            @endforelse
+
         </div>
     </div>
 </section>
+
 
 
 
@@ -220,7 +238,7 @@
                 <div class="testimonails-slider">
                     <div class="bcd-slider">
                         <div class="client-images">
-                            <img src="{{ asset('img/frontend/bhanu.png')}}" class="img-fluid" alt="client">
+                            <img src="{{ asset('img/frontend/bhanu.webp')}}" class="img-fluid" alt="client">
                         </div>
                         <div class="profile-name-t">
                             <h6>Bhanu Jangid</h6>
@@ -245,7 +263,7 @@
                 <div class="testimonails-slider">
                     <div class="bcd-slider">
                         <div class="client-images">
-                            <img src="{{ asset('img/frontend/krish.png')}}" class="img-fluid" alt="client">
+                            <img src="{{ asset('img/frontend/krish.webp')}}" class="img-fluid" alt="client">
                         </div>
                         <div class="profile-name-t">
                             <h6>Krishan Kumawat </h6>
@@ -270,7 +288,7 @@
                 <div class="testimonails-slider">
                     <div class="bcd-slider">
                         <div class="client-images">
-                            <img src="{{ asset('img/frontend/abhi.png')}}" class="img-fluid" alt="client">
+                            <img src="{{ asset('img/frontend/abhi.webp')}}" class="img-fluid" alt="client">
                         </div>
                         <div class="profile-name-t">
                             <h6>Abhishek</h6>
@@ -297,7 +315,7 @@
                 <div class="testimonails-slider">
                     <div class="bcd-slider">
                         <div class="client-images">
-                            <img src="{{ asset('img/frontend/abhi1.png')}}" class="img-fluid" alt="client">
+                            <img src="{{ asset('img/frontend/abhi1.webp')}}" class="img-fluid" alt="client">
                         </div>
                         <div class="profile-name-t">
                             <h6>Abhi</h6>
@@ -323,7 +341,7 @@
                 <div class="testimonails-slider">
                     <div class="bcd-slider">
                         <div class="client-images">
-                            <img src="{{ asset('img/frontend/ankit.png')}}" class="img-fluid" alt="client">
+                            <img src="{{ asset('img/frontend/ankit.webp')}}" class="img-fluid" alt="client">
                         </div>
                         <div class="profile-name-t">
                             <h6>Ankit</h6>
@@ -349,7 +367,7 @@
                 <div class="testimonails-slider">
                     <div class="bcd-slider">
                         <div class="client-images">
-                            <img src="{{ asset('img/frontend/sachin.png')}}" class="img-fluid" alt="client">
+                            <img src="{{ asset('img/frontend/sachin.webp')}}" class="img-fluid" alt="client">
                         </div>
                         <div class="profile-name-t">
                             <h6>Chinnu</h6>
@@ -373,7 +391,7 @@
                 <div class="testimonails-slider">
                     <div class="bcd-slider">
                         <div class="client-images">
-                            <img src="{{ asset('img/frontend/hema.png')}}" class="img-fluid" alt="client">
+                            <img src="{{ asset('img/frontend/hema.webp')}}" class="img-fluid" alt="client">
                         </div>
                         <div class="profile-name-t">
                             <h6>Hemant</h6>
@@ -396,9 +414,9 @@
         </div>
     </div>
 </section>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js" defer></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
 <script>
 $(document).ready(function () {
 

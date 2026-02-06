@@ -5,118 +5,186 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Products;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
 class HomeController extends Controller
 {
-    public function index(Request $request)
+
+    /*
+    |--------------------------------------------------------------------------
+    | SUPER FAST HOMEPAGE
+    |--------------------------------------------------------------------------
+    */
+
+    public function index()
     {
-        // Get all products with images
-        $allProducts = Products::with('productImage')->where('status', 'active')
-            ->orderBy('created_at', 'desc')->with('sizes')
-            ->get();
+        $html = Cache::remember('homepage_html', 3600, function () {
 
-        // 6 Birthday + 6 Anniversary
-        // 6 Round first
-        $roundProducts = $allProducts
-            ->where('product_for', 'round')
-            ->take(6);
+            // ONE MASTER QUERY
+            $products = Products::select(
+                    'id',
+                    'product_name',
+                    'product_name_slug',
+                    'product_type',
+                    'product_for'
+                )
+                ->with([
+                    'mainImage:id,product_id,image_url',
+                    'defaultSize:id,product_id,price,final_price'
+                ])
+                ->where('status','active')
+                ->latest()
+                ->take(120) // enough for homepage sections
+                ->get();
 
-        // then 6 Square
-        $squareProducts = $allProducts
-            ->where('product_for', 'square')
-            ->take(6);
-        // $ourCategory = $allProducts
 
-        // ✅ ROUND will appear first in Blade
-        $bestsellers = $roundProducts->merge($squareProducts);
+            /*
+            |--------------------------------------------------------------------------
+            | Slice Collections (NO DB HIT)
+            |--------------------------------------------------------------------------
+            */
 
+            $bestsellers = $products
+                ->whereIn('product_for', ['round','square'])
+                ->take(12)
+                ->values();
 
-        // Product sections
-        $productTypes = [
-            'birthdayProducts'     => 'Birthday',
-            'weddingProducts'      => 'Wedding',
-            'fathersDayProducts'   => 'FathersDay',
-            'mothersDayProducts'   => 'MothersDay',
-            'teachersDayProducts'  => 'TeachersDay',
-            'trendingProducts'     => 'Trending',
-            'framesProducts'       => 'Frame',
-            'slicesProducts'       => 'Slice',
-            'latestProducts'       => 'Latest',
-        ];
+            $sections = [
 
-        $filteredProducts = [];
-        foreach ($productTypes as $key => $type) {
-            $filteredProducts[$key] = $allProducts
-                ->where('product_type', $type)
-                ->take(8);
-        }
+                'birthdayProducts' => $products
+                    ->where('product_type','Birthday')
+                    ->take(8)
+                    ->values(),
 
-        // ✅ Pass data correctly
-        return view('index', array_merge(
-            $filteredProducts,
-            [
-                'bestsellers' => $bestsellers
-            ]
-        ));
+                'weddingProducts' => $products
+                    ->where('product_type','Wedding')
+                    ->take(8)
+                    ->values(),
+
+                'fathersDayProducts' => $products
+                    ->where('product_type','FathersDay')
+                    ->take(8)
+                    ->values(),
+
+                'mothersDayProducts' => $products
+                    ->where('product_type','MothersDay')
+                    ->take(8)
+                    ->values(),
+
+                'teachersDayProducts' => $products
+                    ->where('product_type','TeachersDay')
+                    ->take(8)
+                    ->values(),
+
+                'trendingProducts' => $products
+                    ->where('product_type','Trending')
+                    ->take(8)
+                    ->values(),
+
+                'framesProducts' => $products
+                    ->where('product_type','Frame')
+                    ->take(8)
+                    ->values(),
+
+                'slicesProducts' => $products
+                    ->where('product_type','Slice')
+                    ->take(8)
+                    ->values(),
+
+                'latestProducts' => $products
+                    ->take(8)
+                    ->values(),
+            ];
+
+            $data = array_merge(
+                $sections,
+                ['bestsellers' => $bestsellers]
+            );
+
+            // CACHE FINAL HTML (VERY FAST)
+            return view('index', $data)->render();
+        });
+
+        return response($html);
     }
 
 
 
+    /*
+    |--------------------------------------------------------------------------
+    | ULTRA FAST SEARCH (Optimized)
+    |--------------------------------------------------------------------------
+    */
+
     public function search(Request $request)
     {
-        try {
-            $searchTerm = $request->input('search');
+        $searchTerm = trim($request->input('search'));
 
-            if (empty($searchTerm)) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Search term is required'
-                ], 400);
-            }
-
-            $results = Products::with(['productImage', 'sizes'])
-                ->where(function ($query) use ($searchTerm) {
-                    $query->where('product_name', 'like', "%{$searchTerm}%")
-                        ->orWhere('description', 'like', "%{$searchTerm}%")
-                        ->orWhere('product_type', 'like', "%{$searchTerm}%");
-                })
-                ->where('status', 'active') // Only search active products
-                ->orderBy('created_at', 'desc')
-                ->limit(10)
-                ->get()
-                ->map(function ($product) {
-                    $image = optional($product->productImage->first())->image_url;
-                    $defaultSize = $product->sizes
-                        ->where('is_default', 1)->first()
-                        ?? $product->sizes->first();
-
-                    return [
-                        'title' => $product->product_name,
-                        'url'   => route('frontend.page.productDetails', $product->product_name_slug),
-                        'image' => $image ? asset('storage/' . $image) : asset('img/no-image.png'),
-                        'price' => $defaultSize
-                            ? number_format($defaultSize->final_price, 2)
-                            : null,
-                        'price_withoutdiscount' => $defaultSize
-                            ? number_format($defaultSize->price, 2)
-                            : null,
-                        'type'  => $product->product_type,
-                        'desc'  => \Illuminate\Support\Str::limit(strip_tags($product->description), 60)
-                    ];
-                });
-
-
-            return response()->json([
-                'success' => true,
-                'results' => $results
-            ]);
-        } catch (\Exception $e) {
+        if (!$searchTerm) {
             return response()->json([
                 'success' => false,
-                'message' => 'Error performing search',
-                'error' => $e->getMessage()
-            ], 500);
+                'message' => 'Search term is required'
+            ], 400);
         }
+
+        $products = Products::select(
+                'id',
+                'product_name',
+                'product_name_slug',
+                'description',
+                'product_type'
+            )
+            ->with([
+                'mainImage:id,product_id,image_url',
+                'defaultSize:id,product_id,price,final_price'
+            ])
+            ->where('status','active')
+            ->where(function ($query) use ($searchTerm) {
+
+                // indexed search fields
+                $query->where('product_name', 'LIKE', "%{$searchTerm}%")
+                      ->orWhere('product_type', 'LIKE', "%{$searchTerm}%");
+            })
+            ->latest()
+            ->limit(10)
+            ->get();
+
+
+        $results = $products->map(function ($product) {
+
+            return [
+                'title' => $product->product_name,
+
+                'url' => route(
+                    'frontend.page.productDetails',
+                    $product->product_name_slug
+                ),
+
+                'image' => $product->mainImage
+                    ? asset('storage/'.$product->mainImage->image_url)
+                    : asset('img/no-image.png'),
+
+                'price' => $product->defaultSize?->final_price
+                    ? number_format($product->defaultSize->final_price,2)
+                    : null,
+
+                'price_withoutdiscount' => $product->defaultSize?->price
+                    ? number_format($product->defaultSize->price,2)
+                    : null,
+
+                'type' => $product->product_type,
+
+                'desc' => Str::limit(
+                    strip_tags($product->description),
+                    60
+                ),
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'results' => $results
+        ]);
     }
 }
