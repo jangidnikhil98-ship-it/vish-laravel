@@ -1877,6 +1877,7 @@ nav#nav {
   background: #fff;
   border-radius: 12px;
   box-shadow: 0px 5px 30px 0px rgba(0, 0, 0, 0.15);
+  height: 100%;
 }
 .artificial-engvraed{
    padding: 15px;
@@ -3059,8 +3060,15 @@ button.add-to-cart.donate-btn {
     border: none;
     border: solid 1px rgb(97 57 22 / 52%);
     }
-
     
+    .from-typedrt input:focus{
+     box-shadow: 0 0 0 .25rem rgb(99 61 35 / 25%);
+     border-color:#623c21;
+ }
+      .from-typedrt select:focus{
+     box-shadow: 0 0 0 .25rem rgb(99 61 35 / 25%);
+     border-color:#623c21;
+ }
     .from-typedrt .form-check-input[type=checkbox]{
       width: 20px;
       height: 20px;

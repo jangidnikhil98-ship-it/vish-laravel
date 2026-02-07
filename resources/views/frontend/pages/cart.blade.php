@@ -19,48 +19,32 @@
     <!-- Left Column -->
     <div class="col-lg-7">
       <div class="p-4 bg-white border rounded mb-4">
-        <h5>Contact</h5>
+       
         <form method="POST" action="{{ route('frontend.payment.create') }}" id="checkout-form">
           @csrf
 
           <div class="from-typedrt">
+             <h5>Contact</h5>
             <input type="email" name="email"
               value="{{ old('email', $lastShipping->email ?? '') }}"
               class="form-control mb-0"
               placeholder="Email"
               required>
 
-            <h5>Delivery</h5>
-            <div class="row">
-              <div class="col-md-6 mb-3">
-                <select class="form-select">
-                  <option selected>India</option>
-                </select>
-              </div>
-            </div>
+            <h5 class="pt-2 pb-2">Delivery</h5>
             <div class="row mb-3">
               <div class="col-md-6">
                 <input type="text" name="first_name"
                   value="{{ old('first_name', $lastShipping->first_name ?? '') }}"
                   class="form-control"
-                  placeholder="First name"
-                  required>
-              </div>
-              <div class="col-md-6">
-                <input type="text" name="last_name"
-                  value="{{ old('last_name', $lastShipping->last_name ?? '') }}"
-                  class="form-control"
-                  placeholder="Last name"
+                  placeholder="First Name"
                   required>
               </div>
             </div>
-            <input type="text" name="address" class="form-control mb-3" placeholder="Address" value="{{ old('address', $lastShipping->address ?? '') }}" required />
+            {{-- <input type="text" name="address" class="form-control mb-3" placeholder="Address" value="{{ old('address', $lastShipping->address ?? '') }}" required /> --}}
             <input type="text" name="apartment" class="form-control mb-3"
               placeholder="Apartment, suite, etc. (optional)" value="{{ old('apartment', $lastShipping->apartment ?? '') }}" />
             <div class="row mb-3">
-              <div class="col-md-6">
-                <input type="text" name="city" class="form-control" placeholder="City" required value="{{ old('city', $lastShipping->city ?? '') }}" />
-              </div>
               <div class="col-md-4">
                 <select class="form-select" name="state" required>
                   @foreach($indianStates as $state)
@@ -73,7 +57,7 @@
 
 
               </div>
-              <div class="col-md-2">
+              <div class="col-md-2 mt-3">
 
                 <input type="text" name="pincode" id="pincode" class="form-control" placeholder="PIN code" maxlength="6" value="{{ old('pincode', $lastShipping->pincode ?? '') }}"
                   required />

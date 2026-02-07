@@ -2344,7 +2344,6 @@ header.main-header .logo {
 section.hero-banner .carousel-inner img {
     height: 450px;
     object-fit: cover;
-    object-position: -530px 0px;
 }
  
 section.hero-banner .carousel-inner .carousel-caption {
@@ -2502,46 +2501,7 @@ section.category-section .row .col-12.col-sm-4.col-md-3.col-lg-3 {
   }
 }
 
-    @media (max-width: 768px) {
-    .category-item {
-        width: 100%;
-        height: 250px;
-    }
-      .category-item img {
-        width: 100%;
-        height: 100%;
-      }
- 
-      .category-item p {
-        font-size: 13px;
-      }
-      .category-item p{
-        bottom: -14px;
-      }
-      .proud-premium h6{
-        padding-top: 19px;
-      }
-      .our-catgery-heading h2{
-        font-size: 23px;
-      }
-      .alltimebest{
-        flex-direction: column;
-        align-items: start;
-      }
-      .birthday-item {
-    width: 100%;
-    height: 150px;
-}
-.birthday-item img {
-    width: 100%;
-    height: 100%;
-}
-
-.view-all-btn{
-  margin-top: 16px;
-    }
-    
-  }
+  
 
   .whatsapp-float {
     position: fixed;
@@ -2576,3 +2536,83 @@ section.category-section .row .col-12.col-sm-4.col-md-3.col-lg-3 {
     text-decoration: none;
 }
 
+
+a.home_icon i{
+   display:none;
+}
+
+a.view-all-btn {
+    text-decoration: none;
+}
+
+
+
+
+
+
+  @media (max-width: 768px) {
+    .category-item {
+        width: 100%;
+        height: 250px;
+    }
+      .category-item img {
+        width: 100%;
+        height: 100%;
+      }
+       section.hero-banner .carousel-inner img {
+        height: 450px;
+        object-fit: cover;
+        object-position: -270px 0px;
+        width: 100%;
+        background-position: center;
+    }
+      .category-item p {
+        font-size: 13px;
+      }
+      .category-item p{
+        bottom: -14px;
+      }
+      .proud-premium h6{
+        padding-top: 19px;
+      }
+      .our-catgery-heading h2{
+        font-size: 23px;
+      }
+      .alltimebest{
+        flex-direction: column;
+        align-items: start;
+      }
+      .birthday-item {
+    width: 100%;
+    height: 150px;
+}
+.birthday-item img {
+    width: 100%;
+    height: 100%;
+}
+
+.view-all-btn{
+  margin-top: 16px;
+    }
+a.home_icon i{
+   display:block;
+}
+    
+  }
+
+
+
+@media(max-width:568px){
+   section.hero-banner .carousel-inner img {
+        height: 450px;
+        object-fit: cover;
+        object-position: -455px 0px;
+        width: 100%;
+        background-position: center;
+    }
+    .product-section h2 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #000;
+    }
+}
