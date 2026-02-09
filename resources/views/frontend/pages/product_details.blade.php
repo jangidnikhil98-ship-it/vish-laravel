@@ -42,7 +42,9 @@
                 <div class="product-details-outer">
                     <div class="image-wrapper-details">
                         <img id="mainProductImage"
-                            src="{{ asset('storage/'.$productDtails->productImage[0]->image_url) }}"
+                            src="{{ $productDtails->mainImage?->image_url 
+                                ? asset('storage/'.$productDtails->mainImage->image_url)
+                                : asset('img/no-image.png') }}"
                             class="default-img"
                             alt="{{ $productDtails->product_name }}">
 
@@ -57,6 +59,7 @@
                                 alt="{{ $productDtails->product_name }}">
                         </div>
                         @endforeach
+
                     </div>
 
 
@@ -269,21 +272,14 @@
 
         @if($relatedProducts->isNotEmpty())
         @foreach ($relatedProducts as $bestsellersProduct)
-
-        @php
-        $images = $bestsellersProduct->productImage ?? collect();
-        $mainImage = $images->first();
-        $hoverImage = $images->skip(1)->first();
-        @endphp
         <div class="col-6 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
             <div class="category-item-annivesary">
                 <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
                     <div class="birthday-item">
-                        <img src="{{ $mainImage
-                        ? asset('storage/'.$mainImage->image_url)
-                        : asset('img/no-image.png') }}"
-                                class="default-img"
-                                alt="{{ $bestsellersProduct->product_name }}">
+                        <img src="{{ $bestsellersProduct->mainImage?->image_url
+                            ? asset('storage/'.$bestsellersProduct->mainImage->image_url)
+                            : asset('img/no-image.png') }}">
+
                         </div>
                     </a>
                     <div class="artificial-engvraed">

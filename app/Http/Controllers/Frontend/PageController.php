@@ -79,6 +79,7 @@ class PageController extends Controller
                 'product_type'
             )
                 ->with([
+                    'mainImage:id,product_id,image_url',
                     'productImage:id,product_id,image_url',
                     'defaultSize:id,product_id,price,final_price,discount',
                     'sizes:id,product_id,label,price,discount,is_default',
@@ -179,6 +180,26 @@ class PageController extends Controller
 
         return view('frontend.pages.product_details', $data);
     }
+
+
+    public function products(Request $request)
+    {
+        $allProducts = Products::select(
+            'id',
+            'product_name',
+            'product_name_slug'
+        )
+            ->with([
+                'mainImage:id,product_id,image_url',
+                'defaultSize:id,product_id,price,final_price'
+            ])
+            ->where('status', 'active')
+            ->latest('id') // faster than created_at
+            ->paginate(16);
+
+        return view('frontend.pages.all_products', compact('allProducts'));
+    }
+
 
 
     public function contactusSubmit(Request $request)

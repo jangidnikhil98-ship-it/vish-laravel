@@ -40,7 +40,7 @@ class Products extends Model
 
     public function productImage()
     {
-        return $this->hasMany(ProductImages::class, 'product_id', 'id');
+        return $this->hasMany(ProductImages::class, 'product_id', 'id')->select('id', 'product_id', 'image_url')->where('image_type', 2);
     }
 
     public function user()
@@ -51,7 +51,7 @@ class Products extends Model
     public function mainImage()
     {
         return $this->hasOne(ProductImages::class, 'product_id', 'id')
-            ->select('id', 'product_id', 'image_url')
+            ->select('id', 'product_id', 'image_url','image_type')
             ->where('image_type', 1);
     }
 
