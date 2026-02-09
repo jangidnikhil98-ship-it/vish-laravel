@@ -202,6 +202,7 @@
                                         </div>
                                         <h6>Please upload the photo you want to customize.</h6>
                                         <input type="file" id="front_image" accept="image/*" required>
+                                        <input type="hidden" id="saved_front_image" value="">
                                         <span class="file-name"></span>
                                         <div class="invalid-feedback d-block" id="front_image_error"></div>
                                     </div>
@@ -353,6 +354,7 @@
         </div>
     </div>
 
+<script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
 
 <script>
     $(document).ready(function() {
@@ -416,7 +418,10 @@
             formData.append('back_message', backMessage);
             formData.append('quantity', $('#mtr_quantity').val());
             formData.append('price', $('#discounted_price').val());
-            formData.append('front_image', frontImage);
+            // formData.append('front_image', frontImage);
+            formData.append('front_image_url', $('#saved_front_image').val());
+            
+
 
             if (variation === 'both_sides') {
                 formData.append('back_image', backImage);
@@ -701,5 +706,64 @@
             $('.sale').remove();
         }
     });
+
+    $('#front_image').on('change', async function () {
+
+    const file = this.files[0];
+    if (!file) return;
+
+    const options = {
+        maxSizeMB: 0.3,
+        maxWidthOrHeight: 1200,
+        initialQuality: 0.6,
+        useWebWorker: true,
+        fileType: 'image/jpeg'
+    };
+
+    try {
+        $(".loderClass").show();
+
+        const compressedFile = await imageCompression(file, options);
+
+        console.log(
+            `Original: ${(file.size/1024/1024).toFixed(2)} MB → 
+             Compressed: ${(compressedFile.size/1024/1024).toFixed(2)} MB`
+        );
+
+        let formData = new FormData();
+        formData.append('image', compressedFile);
+        formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
+
+        $.ajax({
+            url: "{{ route('frontend.page.productcastImage') }}",
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+
+            success: function (res) {
+                $(".loderClass").hide();
+
+                if (res.success) {
+                    $('#saved_front_image').val(res.path);
+                    $('#mainProductImage').attr('src', res.url);
+                } else {
+                    toastr.error('Upload failed');
+                }
+            },
+            error: function () {
+                $(".loderClass").hide();
+                toastr.error('Upload error');
+            }
+        });
+
+    } catch (e) {
+        $(".loderClass").hide();
+        toastr.error('Compression failed');
+        console.error(e);
+    }
+});
+
+
 </script>
 @endsection

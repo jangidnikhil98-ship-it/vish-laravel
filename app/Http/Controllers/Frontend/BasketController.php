@@ -15,69 +15,74 @@ class BasketController extends Controller
 
     public function basketDataSave(Request $request)
     {
-        // Validate the incoming request
         $validatedData = $request->validate([
+
             'product_id' => 'required|exists:products,id',
             'product_type' => 'required',
             'quantity' => 'required|integer|min:1',
             'size' => 'required|exists:product_sizes,id',
+
             'variation' => 'required|in:one_side,both_sides',
+
             'front_message' => 'required|string|max:255',
             'back_message' => 'nullable|string|max:255',
-            'front_image' => 'required|image|mimes:jpeg,png,jpg,gif',
-            'back_image' => 'nullable|required_if:variation,both_sides|image|mimes:jpeg,png,jpg,gif|max:2048',
+
+            // ✅ Use URL instead of file
+            'front_image_url' => 'required|string',
+            'back_image_url' => 'nullable|string',
         ]);
 
         try {
 
             $size = ProductSize::findOrFail($validatedData['size']);
+
+            // Price calculation
             $finalPrice = $size->price;
+
             if ($size->discount > 0) {
-                $finalPrice = $size->price - ($size->price * $size->discount / 100);
+                $finalPrice -= ($size->price * $size->discount / 100);
             }
 
             $totalPrice = $finalPrice * $validatedData['quantity'];
-            // Handle file uploads
-            $frontImagePath = $request->file('front_image')->store('product_customizations', 'public');
 
-            $backImagePath = null;
-            if ($request->hasFile('back_image')) {
-                $backImagePath = $request->file('back_image')->store('product_customizations', 'public');
-            }
-
-            // Create new basket item
-            $basketItem = new Basket(); // Replace with your actual model name
-
+            // Guest ID
             $guest_id = Cookie::get('guest_id');
+
             if (!$guest_id) {
                 $guest_id = Str::uuid();
                 Cookie::queue('guest_id', $guest_id, 60 * 24 * 7);
             }
+
             if (Auth::check()) {
                 $guest_id = null;
             }
+
+            // Create basket
+            $basketItem = new Basket();
+
             $basketItem->product_id = $validatedData['product_id'];
             $basketItem->quantity = $validatedData['quantity'];
             $basketItem->price = $finalPrice;
+
             $basketItem->product_type = $validatedData['product_type'];
             $basketItem->product_size = $size->id;
-            $basketItem->front_image_url = $frontImagePath;
-            $basketItem->back_image_url = $backImagePath;
+
+            // ✅ Store path/URL only
+            $basketItem->front_image_url = $validatedData['front_image_url'];
+            $basketItem->back_image_url = $validatedData['back_image_url'] ?? null;
+
             $basketItem->front_print_text = $validatedData['front_message'];
             $basketItem->back_print_text = $validatedData['back_message'] ?? null;
+
             $basketItem->product_mode = 'basket';
             $basketItem->guest_id = $guest_id;
-            $basketItem->user_id = Auth::user()->id ?? null;
-
-            // If you have user authentication, associate with current user
-            if (auth()->check()) {
-                $basketItem->user_id = auth()->id();
-            }
+            $basketItem->user_id = Auth::id();
 
             $basketItem->save();
+
             $redirectUrl = null;
 
-            if ($request->has('buy_now') && $request->buy_now == 1) {
+            if ($request->buy_now == 1) {
                 $redirectUrl = route('frontend.page.productCheckout');
             }
 
@@ -86,14 +91,15 @@ class BasketController extends Controller
                 'message' => 'Product added to basket successfully',
                 'redirect_url' => $redirectUrl
             ]);
-
         } catch (\Exception $e) {
+
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to add product to basket: ' . $e->getMessage()
+                'message' => 'Error: ' . $e->getMessage()
             ], 500);
         }
     }
+
 
     public function updateQuantity(Request $request)
     {
@@ -180,5 +186,32 @@ class BasketController extends Controller
         }
 
         return response()->json(['success' => false]);
+    }
+
+    public function productcastImage(Request $request)
+    {
+        $request->validate([
+            'image' => 'required|image|max:512'
+        ]);
+
+        if ($request->hasFile('image')) {
+
+            $image = $request->file('image');
+
+            $name = time() . '_' . uniqid() . '.jpg';
+
+            $path = $image->storeAs('product_customizations', $name, 'public');
+
+            return response()->json([
+                'success' => true,
+                'path' => $path,
+                'url' => asset('storage/' . $path)
+            ]);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Upload failed'
+        ]);
     }
 }

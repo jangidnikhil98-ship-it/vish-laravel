@@ -45,6 +45,9 @@ Route::get('/dashboard', [PageController::class, 'dashboard'])->name('page.dashb
 
 Route::get('/fetch-products', [HomeController::class, 'fetchProducts'])->name('user.fetchProducts');
 Route::get('/products', [PageController::class, 'products'])->name('page.products');
+Route::post('/upload-product-image', [BasketController::class, 'productcastImage'])
+    ->name('page.productcastImage');
+
 Route::post('/search', [HomeController::class, 'search'])->name('search');
 
 Route::get('/get-latlong', function (Request $request) {
