@@ -74,25 +74,27 @@ class BasketController extends Controller
             $basketQuery = Basket::where('product_mode', 'basket')
                 ->when(Auth::check(), function ($q) {
                     $q->where('user_id', Auth::id());
-                }, function ($q) {
-                    $q->where('guest_id', Cookie::get('guest_id'));
+                }, function ($q) use ($guest_id) {   // ✅ use variable
+                    $q->where('guest_id', $guest_id);
                 });
+
 
             $basketCount = $basketQuery->count();
 
-            $totalAmount = $basketQuery->get()
-                ->sum(fn($item) => $item->price * $item->quantity);
+            $totalAmount = $basketQuery
+                ->selectRaw('SUM(price * quantity) as total')
+                ->value('total');
 
             $latestItem = Basket::with(['product.productImage', 'size'])
-                ->latest()
+                ->where('product_mode', 'basket')
                 ->where(function ($q) use ($guest_id) {
-                    if (Auth::check()) {
-                        $q->where('user_id', Auth::id());
-                    } else {
-                        $q->where('guest_id', $guest_id);
-                    }
+                    Auth::check()
+                        ? $q->where('user_id', Auth::id())
+                        : $q->where('guest_id', $guest_id);
                 })
+                ->orderByDesc('id')
                 ->first();
+
 
             return response()->json([
                 'success' => true,
