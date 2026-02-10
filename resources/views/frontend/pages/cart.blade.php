@@ -37,7 +37,7 @@
                 <input type="text" name="first_name"
                   value="{{ old('first_name', $lastShipping->first_name ?? '') }}"
                   class="form-control"
-                  placeholder="First Name"
+                  placeholder="Full Name"
                   required>
               </div>
             </div>
@@ -253,17 +253,6 @@
           required: true,
           minlength: 2
         },
-        last_name: {
-          required: true,
-          minlength: 2
-        },
-        address: {
-          required: true,
-          minlength: 5
-        },
-        city: {
-          required: true
-        },
         state: {
           required: true
         },
@@ -283,9 +272,6 @@
       messages: {
         email: "Please enter a valid email address",
         first_name: "Please enter your first name",
-        last_name: "Please enter your last name",
-        address: "Please enter your address",
-        city: "Please enter your city",
         state: "Please select a state",
         pincode: {
           required: "Please enter your PIN code",

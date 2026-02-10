@@ -183,7 +183,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
       data-bs-toggle="offcanvas"
       href="#offcanvasExample">
       <i class="fa-solid fa-cart-shopping"></i>
-      <span class="badge rounded-pill bg-danger position-absolute">
+      <span id="basket-count" class="badge rounded-pill bg-danger position-absolute">
         {{ $basketCount }}
       </span>
     </a>
@@ -267,7 +267,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
       <div class="basket-box">
         <div class="total-price d-flex justify-content-between">
           <h2>Estimated Total:</h2>
-          <h2>Rs {{ number_format($totalAmount, 2) }}</h2>
+          <h2 id="basket-total">Rs {{ number_format($totalAmount, 2) }}</h2>
         </div>
 
         <div class="go-basket mt-3">
@@ -508,7 +508,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
     }
 
     // Plus button
-    $('.plus').click(function() {
+    $(document).on('click', '.plus', function () {
       const basketId = $(this).data('id');
       const input = $(this).siblings('.quantity-input');
       input.val(parseInt(input.val()) + 1);
@@ -516,7 +516,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
     });
 
     // Minus button
-    $('.minus').click(function() {
+   $(document).on('click', '.minus', function () {
       const basketId = $(this).data('id');
       const input = $(this).siblings('.quantity-input');
       if (parseInt(input.val()) > 1) {
@@ -528,7 +528,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
 
   $(document).ready(function() {
     // Delete product from basket
-    $('.delete-product button').click(function() {
+    $(document).on('click', '.delete-product button', function () {
       const basketItem = $(this).closest('.addproduct-list');
       const basketId = basketItem.find('.quantity-input').data('id');
 

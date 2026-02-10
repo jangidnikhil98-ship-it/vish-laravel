@@ -52,7 +52,7 @@
     <script src="{{ asset('js/frontend/toastr.min.js') }}"></script>
     <script src="{{ asset('js/frontend/owl.carousel.min.js') }}"></script>
 </head>
-
+    
 
 <body>
     <!-- Google Tag Manager (noscript) -->
@@ -80,11 +80,6 @@
         aria-label="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap JS (Required for slider) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 
 </body>

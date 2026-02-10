@@ -88,9 +88,6 @@ class PaymentController extends Controller
         $validated = $request->validate([
             'email'      => 'required|email',
             'first_name' => 'required',
-            'last_name'  => 'required',
-            'address'    => 'required',
-            'city'       => 'required',
             'state'      => 'required',
             'pincode'    => 'required|digits:6',
             'phone'      => 'required',
@@ -143,7 +140,7 @@ class PaymentController extends Controller
                 'phone'      => $request->phone,
                 'address'    => $request->address,
                 'apartment'  => $request->apartment,
-                'city'       => $request->city,
+                'city'       => $request->city ?? '',
                 'state'      => $request->state,
                 'pincode'    => $request->pincode,
                 'is_save'    => $request->has('is_save') ? 1 : 0,
