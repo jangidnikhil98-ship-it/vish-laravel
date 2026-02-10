@@ -698,18 +698,7 @@
 
 
 
-    $(document).on('click', '.product-detailsimages-list', function() {
-        const newImage = $(this).data('image');
 
-        if (!newImage) return;
-
-        $('#mainProductImage').fadeOut(100, function() {
-            $(this).attr('src', newImage).fadeIn(100);
-        });
-
-        $('.product-detailsimages-list').removeClass('active');
-        $(this).addClass('active');
-    });
 
 
 
@@ -798,7 +787,6 @@
 
                 if (res.success) {
                     $('#saved_front_image').val(res.path);
-                    $('#mainProductImage').attr('src', res.url);
                 } else {
                     toastr.error('Upload failed');
                 }
