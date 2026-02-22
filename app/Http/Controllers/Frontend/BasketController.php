@@ -16,18 +16,13 @@ class BasketController extends Controller
     public function basketDataSave(Request $request)
     {
         $validatedData = $request->validate([
-
             'product_id' => 'required|exists:products,id',
             'product_type' => 'required',
             'quantity' => 'required|integer|min:1',
             'size' => 'required|exists:product_sizes,id',
-
             'variation' => 'required|in:one_side,both_sides',
-
             'front_message' => 'required|string|max:255',
             'back_message' => 'nullable|string|max:255',
-
-            // ✅ Use URL instead of file
             'front_image_url' => 'required|string',
             'back_image_url' => 'nullable|string',
         ]);
@@ -36,16 +31,13 @@ class BasketController extends Controller
 
             $size = ProductSize::findOrFail($validatedData['size']);
 
-            // Price calculation
             $finalPrice = $size->price;
 
             if ($size->discount > 0) {
                 $finalPrice -= ($size->price * $size->discount / 100);
             }
 
-            $totalPrice = $finalPrice * $validatedData['quantity'];
-
-            // Guest ID
+            // Guest logic
             $guest_id = Cookie::get('guest_id');
 
             if (!$guest_id) {
@@ -57,28 +49,20 @@ class BasketController extends Controller
                 $guest_id = null;
             }
 
-            // Create basket
-            $basketItem = new Basket();
-
-            $basketItem->product_id = $validatedData['product_id'];
-            $basketItem->quantity = $validatedData['quantity'];
-            $basketItem->price = $finalPrice;
-
-            $basketItem->product_type = $validatedData['product_type'];
-            $basketItem->product_size = $size->id;
-
-            // ✅ Store path/URL only
-            $basketItem->front_image_url = $validatedData['front_image_url'];
-            $basketItem->back_image_url = $validatedData['back_image_url'] ?? null;
-
-            $basketItem->front_print_text = $validatedData['front_message'];
-            $basketItem->back_print_text = $validatedData['back_message'] ?? null;
-
-            $basketItem->product_mode = 'basket';
-            $basketItem->guest_id = $guest_id;
-            $basketItem->user_id = Auth::id();
-
-            $basketItem->save();
+            Basket::create([
+                'product_id' => $validatedData['product_id'],
+                'quantity' => $validatedData['quantity'],
+                'price' => $finalPrice,
+                'product_type' => $validatedData['product_type'],
+                'product_size' => $size->id,
+                'front_image_url' => $validatedData['front_image_url'],
+                'back_image_url' => $validatedData['back_image_url'] ?? null,
+                'front_print_text' => $validatedData['front_message'],
+                'back_print_text' => $validatedData['back_message'] ?? null,
+                'product_mode' => 'basket',
+                'guest_id' => $guest_id,
+                'user_id' => Auth::id(),
+            ]);
 
             $redirectUrl = null;
 
@@ -86,19 +70,61 @@ class BasketController extends Controller
                 $redirectUrl = route('frontend.page.productCheckout');
             }
 
+            // ✅ Recalculate basket
+            $basketQuery = Basket::where('product_mode', 'basket')
+                ->when(Auth::check(), function ($q) {
+                    $q->where('user_id', Auth::id());
+                }, function ($q) use ($guest_id) {   // ✅ use variable
+                    $q->where('guest_id', $guest_id);
+                });
+
+
+            $basketCount = $basketQuery->count();
+
+            $totalAmount = $basketQuery
+                ->selectRaw('SUM(price * quantity) as total')
+                ->value('total');
+
+            $latestItem = Basket::with(['product.productImage', 'size'])
+                ->where('product_mode', 'basket')
+                ->where(function ($q) use ($guest_id) {
+                    Auth::check()
+                        ? $q->where('user_id', Auth::id())
+                        : $q->where('guest_id', $guest_id);
+                })
+                ->orderByDesc('id')
+                ->first();
+
+
             return response()->json([
                 'success' => true,
-                'message' => 'Product added to basket successfully',
-                'redirect_url' => $redirectUrl
+                'redirect_url' => $redirectUrl,
+                'message' => 'Product added to basket',
+                'basketCount' => $basketCount,
+                'totalAmount' => number_format($totalAmount, 2),
+
+                // ✅ NEW ITEM DATA
+                'item' => [
+                    'id' => $latestItem->id,
+                    'name' => $latestItem->product->product_name,
+                    'price' => number_format($latestItem->price, 2),
+                    'quantity' => $latestItem->quantity,
+                    'total' => number_format($latestItem->price * $latestItem->quantity, 2),
+                    'size' => $latestItem->size->label ?? 'N/A',
+                    'image' => optional($latestItem->product->productImage->first())->image_url
+                        ? asset('storage/' . $latestItem->product->productImage->first()->image_url)
+                        : asset('img/no-image.png')
+                ]
             ]);
         } catch (\Exception $e) {
 
             return response()->json([
                 'success' => false,
-                'message' => 'Error: ' . $e->getMessage()
+                'message' => $e->getMessage()
             ], 500);
         }
     }
+
 
 
     public function updateQuantity(Request $request)

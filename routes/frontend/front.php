@@ -38,6 +38,9 @@ Route::get('/shipping-policy', [PageController::class, 'shippingPolicy'])->name(
 Route::get('/terms-and-service', [PageController::class, 'termsAndService'])->name('page.termsAndService');
 Route::get('/returns-Policy', [PageController::class, 'returnsPolicy'])->name('page.returnsPolicy');
 Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('page.privacyPolicy');
+Route::get('/ajax/products', [PageController::class, 'ajaxSearch'])
+        ->name('page.ajaxSearch');
+
 Route::get('/blogs', [PageController::class, 'blogsPage'])->name('page.blogsPage');
 Route::get('blogs/{slug}', [PageController::class, 'innerBlog'])->name('page.innerBlog');
 Route::get('product/product-details/{id}', [PageController::class, 'productDetails'])->name('page.productDetails');
@@ -46,7 +49,7 @@ Route::get('/dashboard', [PageController::class, 'dashboard'])->name('page.dashb
 Route::get('/fetch-products', [HomeController::class, 'fetchProducts'])->name('user.fetchProducts');
 Route::get('/products', [PageController::class, 'products'])->name('page.products');
 Route::post('/upload-product-image', [BasketController::class, 'productcastImage'])
-    ->name('page.productcastImage');
+    ->name('basket.productcastImage');
 
 Route::post('/search', [HomeController::class, 'search'])->name('search');
 

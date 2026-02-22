@@ -261,4 +261,62 @@ class PageController extends Controller
             'message' => 'Thank you! Your enquiry has been submitted successfully.'
         ]);
     }
+
+
+    public function ajaxSearch(Request $request)
+    {
+        $search = $request->search;
+
+        $allProducts = Products::query()
+            ->when($search, function ($q) use ($search) {
+                $q->where('product_name', 'LIKE', "%{$search}%")
+                    ->orWhere('description', 'LIKE', "%{$search}%");
+            })
+            ->with(['mainImage', 'defaultSize'])
+            ->latest()
+            ->take(20)
+            ->get();
+
+        $html = '';
+
+        if ($allProducts->isNotEmpty()) {
+
+            foreach ($allProducts as $product) {
+
+                $image = $product->mainImage?->image_url
+                    ? asset('storage/' . $product->mainImage->image_url)
+                    : asset('img/no-image.png');
+
+                $url = route('frontend.page.productDetails', $product->product_name_slug);
+
+                $html .= '
+            <div class="col-6 col-sm-4 col-md-3 col-lg-3">
+                <div class="category-item-annivesary">
+                    <a href="' . $url . '">
+                        <div class="birthday-item">
+                            <img src="' . $image . '" class="default-img" alt="' . $product->product_name . '">
+                        </div>
+                    </a>
+
+                    <div class="artificial-engvraed">
+                        <a href="' . $url . '">
+                            <p>' . $product->product_name . '</p>
+
+                            <div class="product-price">
+                                <h2>₹' . number_format($product->defaultSize->final_price, 2) . '</h2>
+                                <h6>₹' . number_format($product->defaultSize->price, 2) . '</h6>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>';
+            }
+        } else {
+            $html = "<h4>No products found</h4>";
+        }
+
+        return response()->json([
+            'html' => $html
+        ]);
+    }
 }

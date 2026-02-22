@@ -34,6 +34,10 @@
         font-size: 12px;
         border-radius: 4px;
     }
+    button:disabled {
+    cursor: not-allowed;
+}
+
 </style>
 <section class="product-inner-page-content">
     <div class="container">
@@ -41,11 +45,9 @@
             <div class="col-md-6">
                 <div class="product-details-outer">
                     <div class="image-wrapper-details">
-                        <img id="mainProductImage"
-                            src="{{ $productDtails->mainImage?->image_url 
+                        <img id="mainProductImage" src="{{ $productDtails->mainImage?->image_url 
                                 ? asset('storage/'.$productDtails->mainImage->image_url)
-                                : asset('img/no-image.png') }}"
-                            class="default-img"
+                                : asset('img/no-image.png') }}" class="default-img"
                             alt="{{ $productDtails->product_name }}">
 
                     </div>
@@ -54,8 +56,7 @@
                         <div class="product-detailsimages-list {{ $key == 0 ? 'active' : '' }}"
                             data-image="{{ asset('storage/'.$img->image_url) }}">
 
-                            <img src="{{ asset('storage/'.$img->image_url) }}"
-                                class="default-img"
+                            <img src="{{ asset('storage/'.$img->image_url) }}" class="default-img"
                                 alt="{{ $productDtails->product_name }}">
                         </div>
                         @endforeach
@@ -73,21 +74,13 @@
                     <div class="rating text-warning">
 
                         {{-- FULL STARS --}}
-                        @for ($i = 1; $i <= floor($avgRating); $i++)
-                            ★
-                            @endfor
-
-                            {{-- HALF STAR --}}
-                            @if($avgRating - floor($avgRating)>= 0.5)
+                        @for ($i = 1; $i <= floor($avgRating); $i++) ★ @endfor {{-- HALF STAR --}} @if($avgRating -
+                            floor($avgRating)>= 0.5)
                             ☆
                             @endif
 
                             {{-- EMPTY STARS --}}
-                            @for ($i = ceil($avgRating); $i < 5; $i++)
-                                ☆
-                                @endfor
-
-                                <span class="text-dark">
+                            @for ($i = ceil($avgRating); $i < 5; $i++) ☆ @endfor <span class="text-dark">
                                 ({{ $avgRating }} / 5 • {{ $reviewCount }} reviews)
                                 </span>
                     </div>
@@ -102,11 +95,11 @@
                     <p class="price">
                         <span class="discounted" id="display_discounted_price">
                             Rs. {{ number_format(
-            $defaultSize
-                ? ($defaultSize->price - ($defaultSize->price * $defaultSize->discount / 100))
-                : $productDtails->price,
-            2
-        ) }}
+                            $defaultSize
+                            ? ($defaultSize->price - ($defaultSize->price * $defaultSize->discount / 100))
+                            : $productDtails->price,
+                            2
+                            ) }}
                         </span>
 
                         @if($defaultSize && $defaultSize->discount > 0)
@@ -135,10 +128,8 @@
 
                         <button type="button"
                             class="size-btn {{ $size->id === optional($defaultSize)->id ? 'best-value active' : '' }}"
-                            data-size-id="{{ $size->id }}"
-                            data-price="{{ $size->price }}"
-                            data-discount="{{ $size->discount }}"
-                            data-final-price="{{ $finalPrice }}">
+                            data-size-id="{{ $size->id }}" data-price="{{ $size->price }}"
+                            data-discount="{{ $size->discount }}" data-final-price="{{ $finalPrice }}">
                             {{ $size->label }}
                         </button>
                         @endforeach
@@ -150,8 +141,7 @@
                     <input type="hidden" id="product_id" value="{{ $productDtails->id }}">
                     <input type="hidden" id="product_type" value="{{ $productDtails->product_type }}">
                     <input type="hidden" id="product_price" value="{{ $productDtails->price }}">
-                    <input type="hidden" id="discounted_price"
-                        value="{{ $defaultSize
+                    <input type="hidden" id="discounted_price" value="{{ $defaultSize
         ? ($defaultSize->price - ($defaultSize->price * $defaultSize->discount / 100))
         : $productDtails->price }}">
 
@@ -188,8 +178,9 @@
 
                     <div class="customize-section">
                         <p>Customize Your Product Before Order! 🎉</p>
-                        <input type="text" id="front_message" placeholder="Please enter the message you want to write on the frame" class="form-control mb-2"
-                            required>
+                        <input type="text" id="front_message"
+                            placeholder="Please enter the message you want to write on the frame"
+                            class="form-control mb-2" required>
                         <div class="invalid-feedback" id="front_message_error"></div>
                         <input type="text" id="back_message" placeholder="Back Side Message" class="form-control mb-2"
                             style="display:none;">
@@ -281,18 +272,18 @@
                             ? asset('storage/'.$bestsellersProduct->mainImage->image_url)
                             : asset('img/no-image.png') }}">
 
-                        </div>
-                    </a>
-                    <div class="artificial-engvraed">
-                        <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
-                            <p>{{ $bestsellersProduct->product_name }}</p>
-                            <div class="product-price">
-                                @php
-                                $defaultSize = $bestsellersProduct->sizes->where('is_default', 1)->first()
-                                ?? $bestsellersProduct->sizes->first();
-                                @endphp
-                                <h2>₹{{ number_format($defaultSize->final_price, 2) }}</h2>
-                                <h6>₹{{ number_format($defaultSize->price, 2) }}</h6>
+                    </div>
+                </a>
+                <div class="artificial-engvraed">
+                    <a href="{{ route('frontend.page.productDetails', $bestsellersProduct->product_name_slug) }}">
+                        <p>{{ $bestsellersProduct->product_name }}</p>
+                        <div class="product-price">
+                            @php
+                            $defaultSize = $bestsellersProduct->sizes->where('is_default', 1)->first()
+                            ?? $bestsellersProduct->sizes->first();
+                            @endphp
+                            <h2>₹{{ number_format($defaultSize->final_price, 2) }}</h2>
+                            <h6>₹{{ number_format($defaultSize->price, 2) }}</h6>
 
                         </div>
                     </a>
@@ -320,8 +311,7 @@
 
             {{-- ⭐ STAR RATING --}}
             <div class="text-warning mb-1">
-                @for ($i = 1; $i <= 5; $i++)
-                    @if ($i <=floor($review->rating))
+                @for ($i = 1; $i <= 5; $i++) @if ($i <=floor($review->rating))
                     ★
                     @elseif ($review->rating >= $i - 0.5)
                     ☆
@@ -342,13 +332,13 @@
     </div>
 </section>
 
-    <div class="loaded loderClass">
-        <div id="loader-wrapper" style="visibility: visible;">
-            <div id="loader"></div>
-            <div class="loader-section section-left"></div>
-            <div class="loader-section section-right"></div>
-        </div>
+<div class="loaded loderClass">
+    <div id="loader-wrapper" style="visibility: visible;">
+        <div id="loader"></div>
+        <div class="loader-section section-left"></div>
+        <div class="loader-section section-right"></div>
     </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
 
@@ -595,12 +585,63 @@
 
                 success: function(response) {
 
-                    if (response.success) {
-                        toastr.success(response.message);
-                        location.reload();
-                    } else {
-                        toastr.error(response.message);
-                    }
+                    toastr.success(response.message);
+                    $('#basket-count').text(response.basketCount);
+                    $('#basket-total').text('Rs ' + response.totalAmount);
+                    let itemHtml = `
+                        <div class="addproduct-list">
+
+                            <div class="product-image-cart">
+                                <img src="${response.item.image}" class="img-fluid">
+                            </div>
+
+                            <div class="pr-price">
+                                <h2>${response.item.name}</h2>
+
+                                <p>Size:
+                                    <strong>${response.item.size}</strong>
+                                </p>
+
+                                <h6>Rs. ${response.item.price}</h6>
+
+                                <div class="prty-count">
+                                    <div class="practice-plus-minus">
+                                        <button class="minus" data-id="${response.item.id}">-</button>
+                                        <input type="number"
+                                            class="quantity-input"
+                                            data-id="${response.item.id}"
+                                            value="${response.item.quantity}"
+                                            min="1">
+                                        <button class="plus" data-id="${response.item.id}">+</button>
+                                    </div>
+
+                                    <div class="delete-product">
+                                        <button><i class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pr-price-yut">
+                                <h2>Rs ${response.item.total}</h2>
+                            </div>
+
+                        </div>
+                    `;
+
+                    // ✅ Remove empty message if exists
+                    $('.pd-list .text-center').remove();
+                    $('.pd-list .empty-basket').remove();
+                    $('.empty-basket').remove();
+
+
+                    // ✅ Add item to cart UI
+                    $('.pd-list').prepend(itemHtml);
+
+                    // ✅ Open cart
+                    let offcanvas = new bootstrap.Offcanvas(
+                        document.getElementById('offcanvasExample')
+                    );
+                    offcanvas.show();
 
                 },
 
@@ -657,18 +698,7 @@
 
 
 
-    $(document).on('click', '.product-detailsimages-list', function() {
-        const newImage = $(this).data('image');
 
-        if (!newImage) return;
-
-        $('#mainProductImage').fadeOut(100, function() {
-            $(this).attr('src', newImage).fadeIn(100);
-        });
-
-        $('.product-detailsimages-list').removeClass('active');
-        $(this).addClass('active');
-    });
 
 
 
@@ -705,6 +735,19 @@
 
     $('#front_image').on('change', async function () {
 
+    function toggleCartButtons(disabled = true) {
+        $('#add-to-basket').prop('disabled', disabled);
+        $('#buy-now').prop('disabled', disabled);
+
+        if(disabled){
+            $('#add-to-basket').css('opacity', '0.6');
+            $('#buy-now').css('opacity', '0.6');
+        }else{
+            $('#add-to-basket').css('opacity', '1');
+            $('#buy-now').css('opacity', '1');
+        }
+    }
+
     const file = this.files[0];
     if (!file) return;
 
@@ -718,6 +761,7 @@
 
     try {
         $(".loderClass").show();
+        toggleCartButtons(true);
 
         const compressedFile = await imageCompression(file, options);
 
@@ -731,7 +775,7 @@
         formData.append('_token', $('meta[name="csrf-token"]').attr('content'));
 
         $.ajax({
-            url: "{{ route('frontend.page.productcastImage') }}",
+            url: "{{ route('frontend.basket.productcastImage') }}",
             type: "POST",
             data: formData,
             processData: false,
@@ -739,16 +783,17 @@
 
             success: function (res) {
                 $(".loderClass").hide();
+                toggleCartButtons(false);
 
                 if (res.success) {
                     $('#saved_front_image').val(res.path);
-                    $('#mainProductImage').attr('src', res.url);
                 } else {
                     toastr.error('Upload failed');
                 }
             },
             error: function () {
                 $(".loderClass").hide();
+                toggleCartButtons(false);
                 toastr.error('Upload error');
             }
         });
