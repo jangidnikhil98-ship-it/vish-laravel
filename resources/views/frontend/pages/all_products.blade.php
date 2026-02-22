@@ -6,36 +6,8 @@ if(request('category')) $title = request('category').' Wooden Gifts';
 if(request('type') == 'bestseller') $title = 'Bestseller Wooden Gifts';
 @endphp
 <div class="search-bar">
-    <h2>Product Search</h2>
+    <h2>Products</h2>
 
-</div>
-<div class="container">
-    <div class="filter-sort">
-        <div class="filter-sort-price">
-            <h6> Filter: Availability | Price </h6>
-        </div>
-        <div class="search-result">
-            <input type="text" value="Search your products" readonly>
-        </div>
-        <div class="filter-sort-price">
-            <h6> Sort by: Relevance | 14 results </h6>
-            <div class="discover-more">
-                <div class="produc-type appearnc-arrow">
-                    <label for="exampleInputEmail1" class="form-label">Filter by</label>
-                    <select class="form-select inspiration-filter">
-                        <option value="">All Products</option>
-                        <option value="section-1">Birthday</option>
-                        <option value="section-2">Wedding & Anniversary</option>
-                        <option value="section-3">Bestseller</option>
-                        <option value="section-4">PROCURECIRCULAR</option>
-                        <option value="section-5">OIZA</option>
-                    </select>
-                </div>
-            </div>
-            <div>
-            </div>
-        </div>
-    </div>
 </div>
 <section class="products-section">
     <div class="container">

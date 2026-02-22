@@ -57,9 +57,8 @@
 
 
               </div>
-              <div class="col-md-2 mt-3">
-
-                <input type="text" name="pincode" id="pincode" class="form-control" placeholder="PIN code" maxlength="6" value="{{ old('pincode', $lastShipping->pincode ?? '') }}"
+              <div class="col-md-2">
+                <input type="text" name="pincode" id="pincode" class="form-control pincoe" placeholder="PIN code" maxlength="6" value="{{ old('pincode', $lastShipping->pincode ?? '') }}"
                   required />
                 <small id="pincode-error" class="text-danger d-none">Invalid PIN code</small>
 

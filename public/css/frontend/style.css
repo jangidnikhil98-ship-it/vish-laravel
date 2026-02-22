@@ -182,11 +182,12 @@ a {
     background: linear-gradient(to bottom right, #f9f7fc, #ffffff);
     padding: 20px;
     position: relative;
-    background: url(../../img/frontend/testimonails.png) no-repeat;
+    /* background: url(../../img/frontend/testimonails.png) no-repeat; */
     background-size: cover;
     width: 100%;
     height: auto;
     padding: 50px 0px;
+    background: #e3dfdf40;
     }
 
     .login-container {
@@ -590,6 +591,7 @@ header.header {
 .call-data a{
   color: #fff;
   font-size: 16px;
+  text-decoration: none;
 }
 
 
@@ -1514,21 +1516,13 @@ li.nav-item a i {
   z-index: 999;
 }
 
-.dropdown-menu li {
-  padding: 10px 20px;
-  color: #333;
-  transition: background 0.3s;
-  font-size: 14px;
-}
+
 nav#nav {
     display: flex;
     align-items: center;
     column-gap: 50px;
 }
-.dropdown-menu li:hover {
-    background-color: #623a18;
-    color: #fff;
-}
+
 
 .dropdown:hover .dropdown-menu {
   display: block;
@@ -3302,6 +3296,124 @@ button.add-to-cart.donate-btn {
     height: calc(100vh - 400px);
 }
 
+.artificial-engvraed a {
+    text-decoration: none;
+}
+
+@-webkit-keyframes spin {
+ 0% {
+ -webkit-transform: rotate(0deg);
+ -ms-transform: rotate(0deg);
+ transform: rotate(0deg)
+ }
+
+ 100% {
+ -webkit-transform: rotate(360deg);
+ -ms-transform: rotate(360deg);
+ transform: rotate(360deg)
+ }
+}
+
+@keyframes spin {
+ 0% {
+ -webkit-transform: rotate(0deg);
+ -ms-transform: rotate(0deg);
+ transform: rotate(0deg)
+ }
+
+ 100% {
+ -webkit-transform: rotate(360deg);
+  -ms-transform: rotate(360deg);
+    transform: rotate(360deg)
+  }
+}
+
+#loader-wrapper .loader-section {
+ position: fixed;
+ top: 0;
+ width: 51%;
+ height: 100%;
+ background: #222222;
+ z-index: 1000
+}
+
+#loader-wrapper .loader-section.section-left {
+ left: 0
+}
+
+#loader-wrapper .loader-section.section-right {
+ right: 0
+}
+
+.loaded #loader-wrapper .loader-section.section-left {
+ -webkit-transform: translateX(-100%);
+ -ms-transform: translateX(-100%);
+ transform: translateX(-100%)
+}
+
+.loaded #loader-wrapper .loader-section.section-right {
+ -webkit-transform: translateX(100%);
+ -ms-transform: translateX(100%);
+ transform: translateX(100%)
+}
+
+.loaded {
+ visibility: hidden
+}
+
+.dropdown-menu li a {
+    padding: 10px 20px;
+    color: #333;
+    transition: background 0.3s;
+    font-size: 14px;
+    width: 100%;
+    display: inline-block;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #623a18;
+    color: #fff;
+}
+
+.main-header .search-user a.home_icon {
+    display: none;
+}
+ 
+.main-header .search-user a.plus_icon {
+    display: none;
+}
+
+.contact-box p a {
+    color: #505050;
+    text-decoration: none;
+}
+
+.policy-section h2 span {
+    display: inline-flex;
+}
+.terms-section h2 span {
+    display: inline-flex;
+}
+
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 70px;
+    right: 30px;
+    background-color: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
 
 
 
@@ -3572,8 +3684,7 @@ button.add-to-cart.donate-btn {
         font-size: 27px;
     }
       .srch-g {
-        display: flex
-;
+        display: flex;
         align-items: center;
         column-gap: 10px;
         position: absolute;
@@ -3764,6 +3875,13 @@ section.hero-banner .carousel-inner .carousel-caption button {
     padding: 10px 25px;
     font-size: 14px;
 }
+.main-header .search-user a.home_icon {
+    display: block;
+}
+ 
+.main-header .search-user a.plus_icon {
+    display: block;
+}
 }
 
 @media(max-width:767px){
@@ -3885,6 +4003,9 @@ section.hero-banner .carousel-inner .carousel-caption button {
      .produc-type.appearnc-arrow {
     padding-top: 10px;
      }
+     .pincoe{
+      margin-top: 10px;
+     }
   } 
 
    
@@ -3927,67 +4048,4 @@ section.hero-banner .carousel-inner .carousel-caption button {
  }
     }
 
-    .artificial-engvraed a {
-    text-decoration: none;
-}
-
-@-webkit-keyframes spin {
- 0% {
- -webkit-transform: rotate(0deg);
- -ms-transform: rotate(0deg);
- transform: rotate(0deg)
- }
-
- 100% {
- -webkit-transform: rotate(360deg);
- -ms-transform: rotate(360deg);
- transform: rotate(360deg)
- }
-}
-
-@keyframes spin {
- 0% {
- -webkit-transform: rotate(0deg);
- -ms-transform: rotate(0deg);
- transform: rotate(0deg)
- }
-
- 100% {
- -webkit-transform: rotate(360deg);
-  -ms-transform: rotate(360deg);
-    transform: rotate(360deg)
-  }
-}
-
-#loader-wrapper .loader-section {
- position: fixed;
- top: 0;
- width: 51%;
- height: 100%;
- background: #222222;
- z-index: 1000
-}
-
-#loader-wrapper .loader-section.section-left {
- left: 0
-}
-
-#loader-wrapper .loader-section.section-right {
- right: 0
-}
-
-.loaded #loader-wrapper .loader-section.section-left {
- -webkit-transform: translateX(-100%);
- -ms-transform: translateX(-100%);
- transform: translateX(-100%)
-}
-
-.loaded #loader-wrapper .loader-section.section-right {
- -webkit-transform: translateX(100%);
- -ms-transform: translateX(100%);
- transform: translateX(100%)
-}
-
-.loaded {
- visibility: hidden
-}
+ 

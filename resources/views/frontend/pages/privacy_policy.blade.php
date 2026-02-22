@@ -3,7 +3,7 @@
 @section('content')
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-lg-10 col-xl-9">
+        <div class="col-lg-12 col-xl-12">
 
             <!-- Page Header -->
             <div class="text-center mb-5">

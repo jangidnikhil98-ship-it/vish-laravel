@@ -8,7 +8,9 @@ use App\Models\Blogs;
 use App\Models\Products;
 use App\Models\Enquiry;
 use App\Models\Ratting;
+use App\Models\Orders;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Auth;
 
 class PageController extends Controller
 {
@@ -53,7 +55,14 @@ class PageController extends Controller
 
     public function dashboard(Request $request)
     {
-        return view('frontend.pages.dashboard');
+        $user = Auth::user();
+
+        $orders = Orders::with(['items', 'shipping'])
+            ->where('user_id', $user->id)
+            ->latest()
+            ->get();
+
+        return view('frontend.pages.dashboard',compact('user', 'orders'));
     }
     public function circulerFreemium(Request $request)
     {
@@ -184,7 +193,7 @@ class PageController extends Controller
 
     public function products(Request $request)
     {
-        $allProducts = Products::select(
+        $baseQuery = Products::select(
             'id',
             'product_name',
             'product_name_slug'
@@ -193,8 +202,37 @@ class PageController extends Controller
                 'mainImage:id,product_id,image_url',
                 'defaultSize:id,product_id,price,final_price'
             ])
-            ->where('status', 'active')
-            ->latest('id') // faster than created_at
+            ->where('status', 'active');
+
+        $query = clone $baseQuery; // clone original query
+
+        if ($request->has('type')) {
+
+            $type = $request->type;
+
+            if (in_array($type, [
+                'birthday',
+                'wedding-anniversary',
+                'mothers-day',
+                'fathers-day',
+                'teachers-day'
+            ])) {
+
+                $query->where('product_name', 'LIKE', '%' . str_replace('-', ' ', $type) . '%');
+            }
+            if ($type == 'natural-wooden-slice') {
+                $query->where('product_for', 'round');
+            }
+            if ($type == 'rectangle-wooden-frame') {
+                $query->where('product_for', 'square');
+            }
+            if (!$query->exists()) {
+                $query = clone $baseQuery;
+            }
+        }
+
+        $allProducts = $query
+            ->latest('id')
             ->paginate(16);
 
         return view('frontend.pages.all_products', compact('allProducts'));

@@ -3,13 +3,13 @@
 <style>
     /* Dashboard specific styles */
     .dashboard-hero {
-        background: #feedf7;
+        background: #6f4b2a;
         padding: 60px 0;
         text-align: center;
     }
 
     .dashboard-hero h1 {
-        color: #160e4b;
+        color: #fff;
         font-size: 40px;
         margin-bottom: 10px;
     }
@@ -52,7 +52,7 @@
 
     .dashboard-sidebar ul li a:hover,
     .dashboard-sidebar ul li a.active {
-        background: #f82ba9;
+        background: #6f4b2a;
         color: #fff;
     }
 
@@ -82,7 +82,7 @@
     }
 
     .logout-button {
-        background: #f82ba9;
+        background: #6f4b2a;
         color: #fff;
         font-size: 16px;
         padding: 10px 20px;
@@ -93,7 +93,7 @@
     }
 
     .logout-button:hover {
-        background: #e22594;
+        background: #6f4b2a;
     }
 
     /* Responsive styles */
@@ -124,29 +124,88 @@
             <li><a href="#account-details" class="active">Account Details</a></li>
             <li><a href="#order-history">Order History</a></li>
             <li><a href="#address">View Address</a></li>
-            <li><a href="{{route('frontend.auth.logout')}}" class="logout-button">Logout</a></li>
+            <li><a href="{{route('frontend.auth.logout')}}" class="logout-link">Logout</a></li>
         </ul>
     </div>
 
     <!-- Main Content -->
     <div class="dashboard-content">
         <div id="account-details" class="dashboard-section">
-            <h2>Account Details</h2>
-            <p>Welcome, [User Name]! Here you can view and update your account details.</p>
+            <p>Welcome, <strong>{{ $user->first_name }} {{ $user->last_name }}</strong>!</p>
+            <p>Email: {{ $user->email }}</p>
             <!-- Add form or account info here -->
         </div>
 
         <div id="order-history" class="dashboard-section">
             <h2>Order History</h2>
-            <p>You haven’t placed any orders yet.</p>
-            <!-- Add order history table here -->
+
+            @if($orders->count() > 0)
+            <table border="1" width="100%" cellpadding="10">
+                <thead>
+                    <tr>
+                        <th>Order Id</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($orders as $order)
+                    <tr>
+                        <td>{{ $order->order_number }}</td>
+                        <td>{{ $order->status }}</td>
+                        <td>₹{{ $order->grand_total }}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            @else
+            <p>No orders found.</p>
+            @endif
+
+            <!-- Order Details Container -->
+            <div id="order-details-container" style="margin-top:20px;"></div>
         </div>
 
         <div id="address" class="dashboard-section">
-            <h2>View Address</h2>
-            <p>Your address details are displayed here.</p>
-            <!-- Add address details here -->
+            <h2>Shipping Address</h2>
+
+            @if($orders->count() > 0 && $orders->first()->shipping)
+            <p><strong>Name:</strong>
+                {{ $orders->first()->shipping->first_name }}
+                {{ $orders->first()->shipping->last_name }}
+            </p>
+            <p><strong>Phone:</strong> {{ $orders->first()->shipping->phone }}</p>
+            <p><strong>Address:</strong> {{ $orders->first()->shipping->address }}</p>
+            <p><strong>City:</strong> {{ $orders->first()->shipping->city }}</p>
+            <p><strong>State:</strong> {{ $orders->first()->shipping->state }}</p>
+            <p><strong>Pincode:</strong> {{ $orders->first()->shipping->pincode }}</p>
+            @else
+            <p>No address found.</p>
+            @endif
         </div>
     </div>
 </div>
+
+<script>
+    $(document).ready(function() {
+
+        $('.dashboard-sidebar a').click(function(e) {
+            if ($(this).hasClass('logout-link')) {
+                return true; // don't block
+            }
+            e.preventDefault();
+
+            var target = $(this).attr('href');
+
+            $('.dashboard-sidebar a').removeClass('active');
+            $(this).addClass('active');
+
+            $('.dashboard-section').hide();
+            $(target).fadeIn();
+        });
+
+        $('.dashboard-section').hide();
+        $('#account-details').show(); // default show
+    });
+</script>
 @endsection

@@ -159,7 +159,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
         <ul class="dropdown-menu">
           <li><a href="{{ route('frontend.page.products', ['type' => 'bestseller']) }}">Bestseller</a></li>
           <li><a href="{{ route('frontend.page.products', ['type' => 'birthday']) }}">Birthday</a></li>
-          <li><a href="{{ route('frontend.page.products', ['type' => 'wedding-anniversay']) }}">Wedding & Anniversay</a></li>
+          <li><a href="{{ route('frontend.page.products', ['type' => 'wedding-anniversary']) }}">Wedding & Anniversary</a></li>
           <li><a href="{{ route('frontend.page.products', ['type' => 'mothers-day']) }}">Mothers Day</a></li>
           <li><a href="{{ route('frontend.page.products', ['type' => 'fathers-day']) }}">Fathers Day</a></li>
           <li><a href="{{ route('frontend.page.products', ['type' => 'teachers-day']) }}">Teachers Day</a></li>

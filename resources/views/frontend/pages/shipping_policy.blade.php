@@ -61,7 +61,7 @@
 </style>
 <div class="container my-5">
     <div class="row justify-content-center">
-        <div class="col-lg-9 col-xl-8">
+        <div class="col-lg-12 col-xl-12">
 
             <div class="policy-wrapper">
 
