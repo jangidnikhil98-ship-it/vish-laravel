@@ -168,7 +168,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
         </ul>
       </li>
       <li class="nav-item"><a href="{{ route('frontend.page.blogsPage') }}">News & Blogs</a></li>
-      <li class="nav-item"><span>Wedding & Anniversary</span></li>
+      <li class="nav-item"><a href="{{ route('frontend.page.products', ['type' => 'wedding-anniversary']) }}">Wedding & Anniversary</a></li>
       <li class="nav-item"><a href="{{route('frontend.page.contactUs')}}">Contact us</a></li>
     </ul>
   </nav>
