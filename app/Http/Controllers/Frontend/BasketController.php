@@ -19,7 +19,7 @@ class BasketController extends Controller
             'product_id' => 'required|exists:products,id',
             'product_type' => 'required',
             'quantity' => 'required|integer|min:1',
-            'size' => 'required|exists:product_sizes,id',
+            'size_id' => 'required|exists:product_sizes,id',
             'variation' => 'required|in:one_side,both_sides',
             'front_message' => 'required|string|max:255',
             'back_message' => 'nullable|string|max:255',
@@ -29,7 +29,9 @@ class BasketController extends Controller
 
         try {
 
-            $size = ProductSize::findOrFail($validatedData['size']);
+            $size = ProductSize::where('id', $validatedData['size_id'])
+                ->where('product_id', $validatedData['product_id']) // 🔥 VERY IMPORTANT SECURITY FIX
+                ->firstOrFail();
 
             $finalPrice = $size->price;
 
@@ -54,7 +56,7 @@ class BasketController extends Controller
                 'quantity' => $validatedData['quantity'],
                 'price' => $finalPrice,
                 'product_type' => $validatedData['product_type'],
-                'product_size' => $size->id,
+                'product_size' => $size->value,
                 'front_image_url' => $validatedData['front_image_url'],
                 'back_image_url' => $validatedData['back_image_url'] ?? null,
                 'front_print_text' => $validatedData['front_message'],

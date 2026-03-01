@@ -145,24 +145,6 @@
         ? ($defaultSize->price - ($defaultSize->price * $defaultSize->discount / 100))
         : $productDtails->price }}">
 
-                    {{-- {{dd($productDtails->product_type);}} --}}
-                    @if($productDtails->product_type === 'frame')
-                    <div class="size-options">
-                        <button type="button" data-size="5x4">5x4 Inch</button>
-                        <button type="button" class="best-value" data-size="6x4">6x4 Inch</button>
-                        <button type="button" data-size="8x6">8x6 Inch</button>
-                        <button type="button" data-size="10x8">10x8 Inch</button>
-                        <button type="button" data-size="12x9">12x9 Inch</button>
-                    </div>
-                    <input type="hidden" id="selected_size" value="6x4"> <!-- Default selected size -->
-                    @elseif($productDtails->product_type === 'slice')
-                    <div class="size-options">
-                        <button type="button" class="best-value" data-size="6">6 inches</button>
-                        <button type="button" data-size="8">8 inches</button>
-                    </div>
-                    <input type="hidden" id="selected_size" value="6"> <!-- Default selected size -->
-                    @endif
-
                     <div class="variation-options">
                         <button type="button" class="most-popular" data-variation="one_side">One Side Photo &
                             Message</button>
@@ -397,7 +379,7 @@
 
             formData.append('product_id', $('#product_id').val());
             formData.append('product_type', $('#product_type').val());
-            formData.append('size', $('#selected_size').val());
+            formData.append('size_id', $('#selected_size').val());
             formData.append('variation', variation);
             formData.append('gift_wrapping', $('#gift_wrapping').val());
             formData.append('front_message', frontMessage);
@@ -476,18 +458,6 @@
 
         });
 
-        $('.size-options button').click(function() {
-            $('.size-options button').removeClass('active');
-            $(this).addClass('active');
-            $('#selected_size').val($(this).data('size'));
-        });
-        $('.size-options button').click(function() {
-            $(this).siblings().removeClass('best-value');
-            $(this).addClass('best-value');
-            const selectedSize = $(this).data('size');
-            $('#selected_size').val(selectedSize);
-        });
-
         $('.gift-wrap button').click(function() {
             $(this).siblings().removeClass('gift-wrap-active');
             $(this).addClass('gift-wrap-active');
@@ -497,7 +467,6 @@
 
         // Trigger click on the default selected button
         $('.gift-wrap .gift-wrap-active').trigger('click');
-        $('.size-options .best-value').trigger('click');
 
         $('.variation-options button').click(function() {
             $(this).siblings().removeClass('most-popular');
@@ -694,13 +663,6 @@
             });
         });
     });
-
-
-
-
-
-
-
 
     $(document).on('click', '.size-btn', function() {
 
