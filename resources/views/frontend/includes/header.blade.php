@@ -222,7 +222,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
 
             <p>
               Size:
-              <strong>{{ $item->size->label ?? 'N/A' }}</strong>
+              <strong>{{ $item->product_size ?? 'N/A' }} inches</strong>
             </p>
 
             <h6>
