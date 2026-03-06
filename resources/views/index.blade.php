@@ -100,7 +100,7 @@
             <div class="col-12 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="500">
                 <div class="category-item">
                     <a href="{{ route('frontend.page.products', ['type' => 'Birthday']) }}">
-                    <img src="{{ asset('img/frontend/brithday.png')}}" alt="Birthday" class="img-fluid mb-2" />
+                    <img src="{{ asset('img/frontend/brithday.webp')}}" alt="Birthday" class="img-fluid mb-2" />
                     <p>Birthday</p>
                     </a>
                 </div>
@@ -108,7 +108,7 @@
             <div class="col-12 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="600">
                 <div class="category-item">
                     <a href="{{ route('frontend.page.products', ['type' => 'bestseller']) }}">
-                    <img src="{{ asset('img/frontend/manichurimage.png')}}" alt="Miniature Frame" class="img-fluid mb-2" />
+                    <img src="{{ asset('img/frontend/manichurimage.webp')}}" alt="Miniature Frame" class="img-fluid mb-2" />
                     <p>Miniature Frame</p>
                     </a>
                 </div>
@@ -116,7 +116,7 @@
             <div class="col-12 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="700">
                 <div class="category-item">
                     <a href="{{ route('frontend.page.products', ['type' => 'Wedding']) }}">
-                    <img src="{{ asset('img/frontend/anniversyimag.png')}}" alt="Wedding & Anniversary" class="img-fluid mb-2" />
+                    <img src="{{ asset('img/frontend/anniversyimag.webp')}}" alt="Wedding & Anniversary" class="img-fluid mb-2" />
                     <p>Wedding & Anniversary</p>
                     </a>
                 </div>
@@ -124,7 +124,7 @@
             <div class="col-12 col-sm-4 col-md-3 col-lg-3" data-aos="fade-up" data-aos-duration="800">
                 <div class="category-item">
                     <a href="{{ route('frontend.page.products', ['type' => 'MothersDay']) }}">
-                    <img src="{{ asset('img/frontend/gift-image.jpg')}}" alt="Mother's Day" class="img-fluid mb-2" />
+                    <img src="{{ asset('img/frontend/gift-image.webp')}}" alt="Mother's Day" class="img-fluid mb-2" />
                     <p>Mother's Day</p>
                     </a>
                 </div>
