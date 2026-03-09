@@ -19,94 +19,90 @@ class HomeController extends Controller
 
     public function index()
     {
-        $html = Cache::remember('homepage_html', 3600, function () {
+        // CACHE PRODUCTS ONLY
+        $products = Cache::remember('homepage_products', 3600, function () {
 
-            // ONE MASTER QUERY
-            $products = Products::select(
-                    'id',
-                    'product_name',
-                    'product_name_slug',
-                    'product_type',
-                    'product_for'
-                )
+            return Products::select(
+                'id',
+                'product_name',
+                'product_name_slug',
+                'product_type',
+                'product_for'
+            )
                 ->with([
                     'mainImage:id,product_id,image_url',
                     'defaultSize:id,product_id,price,final_price'
                 ])
-                ->where('status','active')
+                ->where('status', 'active')
                 ->latest()
-                ->take(120) // enough for homepage sections
+                ->take(120)
                 ->get();
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | Slice Collections (NO DB HIT)
-            |--------------------------------------------------------------------------
-            */
-
-            $bestsellers = $products
-                ->whereIn('product_for', ['round','square'])
-                ->take(12)
-                ->values();
-
-            $sections = [
-
-                'birthdayProducts' => $products
-                    ->where('product_type','Birthday')
-                    ->take(8)
-                    ->values(),
-
-                'weddingProducts' => $products
-                    ->where('product_type','Wedding')
-                    ->take(8)
-                    ->values(),
-
-                'fathersDayProducts' => $products
-                    ->where('product_type','FathersDay')
-                    ->take(8)
-                    ->values(),
-
-                'mothersDayProducts' => $products
-                    ->where('product_type','MothersDay')
-                    ->take(8)
-                    ->values(),
-
-                'teachersDayProducts' => $products
-                    ->where('product_type','TeachersDay')
-                    ->take(8)
-                    ->values(),
-
-                'trendingProducts' => $products
-                    ->where('product_type','Trending')
-                    ->take(8)
-                    ->values(),
-
-                'framesProducts' => $products
-                    ->where('product_type','Frame')
-                    ->take(8)
-                    ->values(),
-
-                'slicesProducts' => $products
-                    ->where('product_type','Slice')
-                    ->take(8)
-                    ->values(),
-
-                'latestProducts' => $products
-                    ->take(8)
-                    ->values(),
-            ];
-
-            $data = array_merge(
-                $sections,
-                ['bestsellers' => $bestsellers]
-            );
-
-            // CACHE FINAL HTML (VERY FAST)
-            return view('index', $data)->render();
         });
 
-        return response($html);
+        /*
+    |--------------------------------------------------------------------------
+    | Slice Collections (NO DB HIT)
+    |--------------------------------------------------------------------------
+    */
+
+        $bestsellers = $products
+            ->whereIn('product_for', ['round', 'square'])
+            ->take(12)
+            ->values();
+
+        $sections = [
+
+            'birthdayProducts' => $products
+                ->where('product_type', 'Birthday')
+                ->take(8)
+                ->values(),
+
+            'weddingProducts' => $products
+                ->where('product_type', 'Wedding')
+                ->take(8)
+                ->values(),
+
+            'fathersDayProducts' => $products
+                ->where('product_type', 'FathersDay')
+                ->take(8)
+                ->values(),
+
+            'mothersDayProducts' => $products
+                ->where('product_type', 'MothersDay')
+                ->take(8)
+                ->values(),
+
+            'teachersDayProducts' => $products
+                ->where('product_type', 'TeachersDay')
+                ->take(8)
+                ->values(),
+
+            'trendingProducts' => $products
+                ->where('product_type', 'Trending')
+                ->take(8)
+                ->values(),
+
+            'framesProducts' => $products
+                ->where('product_type', 'Frame')
+                ->take(8)
+                ->values(),
+
+            'slicesProducts' => $products
+                ->where('product_type', 'Slice')
+                ->take(8)
+                ->values(),
+
+            'latestProducts' => $products
+                ->take(8)
+                ->values(),
+        ];
+
+        $data = array_merge(
+            $sections,
+            ['bestsellers' => $bestsellers]
+        );
+
+        return view('index', $data);
     }
 
 
@@ -129,22 +125,22 @@ class HomeController extends Controller
         }
 
         $products = Products::select(
-                'id',
-                'product_name',
-                'product_name_slug',
-                'description',
-                'product_type'
-            )
+            'id',
+            'product_name',
+            'product_name_slug',
+            'description',
+            'product_type'
+        )
             ->with([
                 'mainImage:id,product_id,image_url',
                 'defaultSize:id,product_id,price,final_price'
             ])
-            ->where('status','active')
+            ->where('status', 'active')
             ->where(function ($query) use ($searchTerm) {
 
                 // indexed search fields
                 $query->where('product_name', 'LIKE', "%{$searchTerm}%")
-                      ->orWhere('product_type', 'LIKE', "%{$searchTerm}%");
+                    ->orWhere('product_type', 'LIKE', "%{$searchTerm}%");
             })
             ->latest()
             ->limit(10)
@@ -162,15 +158,15 @@ class HomeController extends Controller
                 ),
 
                 'image' => $product->mainImage
-                    ? asset('storage/'.$product->mainImage->image_url)
+                    ? asset('storage/' . $product->mainImage->image_url)
                     : asset('img/no-image.png'),
 
                 'price' => $product->defaultSize?->final_price
-                    ? number_format($product->defaultSize->final_price,2)
+                    ? number_format($product->defaultSize->final_price, 2)
                     : null,
 
                 'price_withoutdiscount' => $product->defaultSize?->price
-                    ? number_format($product->defaultSize->price,2)
+                    ? number_format($product->defaultSize->price, 2)
                     : null,
 
                 'type' => $product->product_type,
