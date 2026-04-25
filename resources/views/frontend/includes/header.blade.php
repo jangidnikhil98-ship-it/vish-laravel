@@ -227,7 +227,7 @@ return ($item->price ?? 0) * ($item->quantity ?? 1);
 
             <h6>
               Rs. {{ number_format($item->price, 2) }}
-            </h6>
+            </h6> 
 
             <div class="prty-count">
               <div class="practice-plus-minus">
