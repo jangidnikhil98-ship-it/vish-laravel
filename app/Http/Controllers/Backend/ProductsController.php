@@ -62,7 +62,7 @@ class ProductsController extends Controller
     {
         $products = Products::with(['productImage', 'sizes'])->findOrFail($id);
 
-        $products->mainImage = $products->productImage->where('image_type', 1)->first();
+        $productsMainImage = $products->productImage->where('image_type', 1)->first();
         $products->additionalImages = $products->productImage->where('image_type', 2);
 
         return view('backend.products.edit', compact('products'));

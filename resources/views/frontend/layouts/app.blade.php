@@ -30,11 +30,7 @@
     <link href="{{ asset('css/frontend/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/toastr.min.css') }}" rel="stylesheet">
 
-    @if (Route::is('frontend.index'))
-    <link href="{{ asset('css/frontend/indexpage.css') }}" rel="stylesheet">
-    @else
     <link href="{{ asset('css/frontend/style.css') }}" rel="stylesheet">
-    @endif
     <link href="{{ asset('css/frontend/owl.carousel.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/frontend/owl.theme.default.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" type="text/css"
